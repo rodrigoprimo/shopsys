@@ -21,6 +21,7 @@ import { TypeCustomerUserRoleEnum, TypeOrderItemTypeEnum } from 'graphql/types';
 import useTranslation from 'next-translate/useTranslation';
 import { useRouter } from 'next/router';
 import { PaymentTypeEnum } from 'types/payment';
+import { getBasePathWithLocale } from 'utils/domain/domainUtils';
 import { getStringFromUrlQuery } from 'utils/parsing/getStringFromUrlQuery';
 import { getServerSidePropsWrapper } from 'utils/serverSide/getServerSidePropsWrapper';
 import { initServerSideProps, ServerSidePropsType } from 'utils/serverSide/initServerSideProps';
@@ -160,7 +161,7 @@ export const getServerSideProps = getServerSidePropsWrapper(({ redisClient, doma
     if (orderUuid === '') {
         return {
             redirect: {
-                destination: '/',
+                destination: getBasePathWithLocale('/', domainConfig.defaultLocale),
                 statusCode: 301,
             },
         };

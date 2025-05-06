@@ -52,7 +52,7 @@ export const AppPageContent: FC<AppPageContentProps> = ({ Component, pageProps }
             <PageHeadScripts />
             <Fonts />
             <DeferredLoaders />
-            <DeferredGtmHeadScript />
+            <DeferredGtmHeadScript gtmId={pageProps.domainConfig.gtmId} />
             <ToastContainer autoClose={6000} position="top-center" theme="colored" />
             <Component {...pageProps} />
             <DeferredSymfonyDebugToolbar />

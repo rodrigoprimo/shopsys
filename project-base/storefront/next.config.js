@@ -73,6 +73,22 @@ const nextConfig = {
                 isLuigisBoxActive: (process.env.LUIGIS_BOX_ENABLED_DOMAIN_IDS ?? '').split(',').includes('2'),
                 type: 'B2B',
             },
+            {
+                publicGraphqlEndpoint: process.env.PUBLIC_GRAPHQL_ENDPOINT_HOSTNAME_3,
+                url: process.env.DOMAIN_HOSTNAME_3,
+                defaultLocale: 'cs',
+                currencyCode: 'EUR',
+                fallbackTimezone: 'Europe/Prague',
+                domainId: 3,
+                mapSetting: {
+                    latitude: 49.8175,
+                    longitude: 15.473,
+                    zoom: 7,
+                },
+                gtmId: process.env.GTM_ID,
+                isLuigisBoxActive: (process.env.LUIGIS_BOX_ENABLED_DOMAIN_IDS ?? '').split(',').includes('3'),
+                type: 'B2C',
+            },
         ],
     },
     eslint: {
