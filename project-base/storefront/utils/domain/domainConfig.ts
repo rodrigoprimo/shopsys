@@ -1,7 +1,8 @@
+import { getBaseUrlWithLocale } from './domainUtils';
 import getConfig from 'next/config';
 import { CustomerUserAreaEnum } from 'types/customer';
 
-type PublicRuntimeConfig = { publicRuntimeConfig: { domains: DomainConfigType[]; cdnDomain: string } };
+export type PublicRuntimeConfig = { publicRuntimeConfig: { domains: DomainConfigType[]; cdnDomain: string } };
 
 const {
     publicRuntimeConfig: { domains: domainsConfig, cdnDomain },
@@ -24,22 +25,42 @@ export type DomainConfigType = {
     type: CustomerUserAreaEnum;
 };
 
-export function getDomainConfig(domainUrl: string): DomainConfigType {
+export function getDomainConfig(domainUrl: string, locale: string | undefined): DomainConfigType {
     const replacedDomain = domainUrl.replace(':3000', ':8000');
+    const host = getBaseUrlWithLocale(replacedDomain, locale);
 
     for (const domain of domainsConfig) {
+        const isDefaultLocale = locale === 'default';
         const publicDomainUrl = new URL(domain.url || '').host;
 
-        if (publicDomainUrl === replacedDomain) {
+        if (!isDefaultLocale && domain.defaultLocale === locale) {
+            if (publicDomainUrl !== replacedDomain) {
+                // eslint-disable-next-line no-console
+//                 console.warn(`
+// 🚨 Please check the domain config of domain: ${replacedDomain} for the locale: ${locale}
+// 🚨 It is possible that you have two domains with the same locale: ${locale}
+// 🚨 The config domain url is: ${publicDomainUrl}
+// 🚨 The current domain url is: ${replacedDomain}
+//                 `);
+                continue;
+            }
             return domain;
+        }
+
+        if (isDefaultLocale) {
+            // on default locale, compare host with replacedDomain to select the correct config
+            if (publicDomainUrl === replacedDomain) {
+                return domain;
+            }
         }
     }
 
     // Return first domain for CDN domain to properly render error page
-    const cdnDomainHost = new URL(cdnDomain).host;
-    if (replacedDomain === cdnDomainHost) {
+    const cdnDomainHost = getBaseUrlWithLocale(new URL(cdnDomain).host, locale);
+
+    if (host === cdnDomainHost) {
         return domainsConfig[0];
     }
 
-    throw new Error('Domain `' + replacedDomain + '` is not known domain');
+    throw new Error('Domain `' + host + '` is not known domain');
 }
