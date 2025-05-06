@@ -139,7 +139,7 @@ class ImageExtension extends AbstractExtension
      */
     protected function getEmptyImageUrl(): string
     {
-        return $this->domain->getUrl() . $this->frontDesignImageUrlPrefix . '/' . static::NOIMAGE_FILENAME;
+        return $this->domain->getCurrentDomainConfig()->getBaseUrl() . $this->frontDesignImageUrlPrefix . '/' . static::NOIMAGE_FILENAME;
     }
 
     /**
