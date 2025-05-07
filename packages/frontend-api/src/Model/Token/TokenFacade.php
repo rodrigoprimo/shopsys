@@ -23,6 +23,7 @@ use Shopsys\FrameworkBundle\Model\Customer\User\CustomerUserFacade;
 use Shopsys\FrontendApiBundle\Model\Token\Exception\ExpiredTokenUserMessageException;
 use Shopsys\FrontendApiBundle\Model\Token\Exception\InvalidTokenUserMessageException;
 use Shopsys\FrontendApiBundle\Model\Token\Exception\NotVerifiedTokenUserMessageException;
+use Shopsys\FrontendApiBundle\Model\Token\JwtConfigurationProvider;
 use Shopsys\FrontendApiBundle\Model\User\FrontendApiUser;
 use Throwable;
 use function date_default_timezone_get;
@@ -105,9 +106,10 @@ class TokenFacade
         $currentTime = new DateTimeImmutable();
         $expirationTime = $currentTime->add(new DateInterval('PT' . $expiration . 'S'));
 
-        return $this->jwtConfigurationProvider->getConfiguration()->builder(ChainedFormatter::withUnixTimestampDates())
-            ->issuedBy($this->domain->getUrl())
-            ->permittedFor($this->domain->getUrl())
+        return $this->jwtConfigurationProvider->getConfiguration()
+            ->builder(ChainedFormatter::withUnixTimestampDates())
+            ->issuedBy($this->domain->getBaseUrl())
+            ->permittedFor($this->domain->getBaseUrl())
             ->issuedAt($currentTime)
             ->canOnlyBeUsedAfter($currentTime)
             ->expiresAt($expirationTime);
@@ -153,8 +155,8 @@ class TokenFacade
 
         if (!$validator->validate(
             $token,
-            new IssuedBy($this->domain->getUrl()),
-            new PermittedFor($this->domain->getUrl()),
+            new IssuedBy($this->domain->getBaseUrl()),
+            new PermittedFor($this->domain->getBaseUrl()),
         )
         ) {
             throw new InvalidTokenUserMessageException();

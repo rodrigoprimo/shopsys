@@ -185,7 +185,7 @@ class DomainRouter extends ChainRouter
     {
         $url = parent::generate($name, $parameters, $referenceType === static::SLUG ? UrlGeneratorInterface::ABSOLUTE_PATH : $referenceType);
 
-        if ($referenceType === static::SLUG) {
+        if ($referenceType === static::SLUG && $this->domainConfig->getPostfix() !== null) {
             $url = $this->transformStringHelper->removeStringFromStart($url, $this->domainConfig->getPostfix());
         }
 
