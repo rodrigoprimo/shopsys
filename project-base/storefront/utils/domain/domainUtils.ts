@@ -39,7 +39,6 @@ export const getInternalGraphqlEndpoint = (internalEndpoint: string | undefined,
 
 const isDifferentHost = () => {
     const domainsUrl = Object.keys(STATIC_REWRITE_PATHS);
-    console.log("🚀 -> isDifferentHost -> domainsUrl:", domainsUrl)
     const firstDomainHost = new URL(domainsUrl[0]).host;
 
     const isDifferentHost = domainsUrl.some((domainUrl) => {

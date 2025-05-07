@@ -198,7 +198,7 @@ export const initServerSideProps = async <VariablesType extends Variables>({
     if (isMaintenance) {
         context.res.statusCode = 503;
     }
-    console.log("🚀 -> domainConfig.defaultLocale:", domainConfig)
+    console.log("🚀 -> domainConfig:", domainConfig)
     return {
         props: {
             ...(await loadNamespaces({
