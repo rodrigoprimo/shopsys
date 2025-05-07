@@ -15,6 +15,9 @@ const MIDDLEWARE_STATUS_MESSAGE_KEY = 'middleware-status-message';
 
 export const middleware: NextMiddleware = async (request) => {
     const { host, domainId, currentLocale } = getHostAndDomainFromRequest(request);
+    console.log("🚀 -> constmiddleware:NextMiddleware= -> host:", host)
+    console.log("🚀 -> constmiddleware:NextMiddleware= -> domainId:", domainId)
+    console.log("🚀 -> constmiddleware:NextMiddleware= -> currentLocale:", currentLocale)
     const { search, origin: baseOrigin } = new URL(request.url);
     const origin = getBaseUrlWithLocale(baseOrigin, currentLocale);
     console.log("🚀 -> constmiddleware:NextMiddleware= -> origin:", origin)
@@ -33,7 +36,7 @@ export const middleware: NextMiddleware = async (request) => {
 
             addQueryParametersToRewriteUrlObject(rewriteUrlObject, request.nextUrl.search);
 
-            console.log("🚀 -> constmiddleware:NextMiddleware= -> rewriteUrlObject:", rewriteUrlObject)
+            console.log("🚀 -> constmiddleware:NextMiddleware= -> rewriteUrlObject:", rewriteUrlObject.toString())
             return NextResponse.rewrite(rewriteUrlObject);
         }
 
@@ -126,7 +129,6 @@ export const middleware: NextMiddleware = async (request) => {
 export const config = {
     matcher: [
         '/((?!api|_next|favicon.ico|fonts|svg|images|locales|icons|grapesjs-template|grapesjs-homepage-article-template|grapesjs-article-template|robots).*)',
-        '/',
     ],
 };
 

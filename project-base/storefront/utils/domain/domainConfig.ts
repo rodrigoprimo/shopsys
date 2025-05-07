@@ -36,12 +36,12 @@ export function getDomainConfig(domainUrl: string, locale: string | undefined): 
         if (!isDefaultLocale && domain.defaultLocale === locale) {
             if (publicDomainUrl !== replacedDomain) {
                 // eslint-disable-next-line no-console
-//                 console.warn(`
-// 🚨 Please check the domain config of domain: ${replacedDomain} for the locale: ${locale}
-// 🚨 It is possible that you have two domains with the same locale: ${locale}
-// 🚨 The config domain url is: ${publicDomainUrl}
-// 🚨 The current domain url is: ${replacedDomain}
-//                 `);
+                //                 console.warn(`
+                // 🚨 Please check the domain config of domain: ${replacedDomain} for the locale: ${locale}
+                // 🚨 It is possible that you have two domains with the same locale: ${locale}
+                // 🚨 The config domain url is: ${publicDomainUrl}
+                // 🚨 The current domain url is: ${replacedDomain}
+                //                 `);
                 continue;
             }
             return domain;

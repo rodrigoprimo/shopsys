@@ -18,6 +18,8 @@ export const getServerSidePropsWrapper =
     ): any =>
     async (context: GetServerSidePropsContext) => {
         const cookiesStoreState = getCookiesStoreState(context);
+        console.log("🚀 -> context.locale:", context.locale)
+        console.log("🚀 -> context.req.headers.host:", context.req.headers.host)
         const domainConfig = getDomainConfig(context.req.headers.host!, context.locale);
         const createRedisClient = (await import('redis')).createClient;
         const redisClient = createRedisClient({
