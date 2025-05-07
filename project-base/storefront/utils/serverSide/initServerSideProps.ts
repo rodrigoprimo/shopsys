@@ -164,6 +164,7 @@ export const initServerSideProps = async <VariablesType extends Variables>({
         };
     }
 
+    console.log("🚀 -> domainConfig.defaultLocale:", domainConfig.defaultLocale)
     if (authenticationConfig.authenticationRequired) {
         const isUserLoggedIn = isUserLoggedInSSR(currentClient);
 
@@ -197,7 +198,7 @@ export const initServerSideProps = async <VariablesType extends Variables>({
     if (isMaintenance) {
         context.res.statusCode = 503;
     }
-
+    console.log("🚀 -> domainConfig.defaultLocale:", domainConfig)
     return {
         props: {
             ...(await loadNamespaces({
