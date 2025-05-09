@@ -26,41 +26,33 @@ export type DomainConfigType = {
 };
 
 export function getDomainConfig(domainUrl: string, locale: string | undefined): DomainConfigType {
-    const replacedDomain = domainUrl.replace(':3000', ':8000');
-    const host = getBaseUrlWithLocale(replacedDomain, locale);
+    const normalizedDomain = domainUrl.replace(':3000', ':8000');
+    const hostWithLocale = getBaseUrlWithLocale(normalizedDomain, locale);
+    const isDefaultLocale = locale === 'default';
 
-    for (const domain of domainsConfig) {
-        const isDefaultLocale = locale === 'default';
-        const publicDomainUrl = new URL(domain.url || '').host;
+    // Try to find matching domain config
+    for (const domainConfig of domainsConfig) {
+        const configDomainHost = new URL(domainConfig.url || '').host;
 
-        if (!isDefaultLocale && domain.defaultLocale === locale) {
-            if (publicDomainUrl !== replacedDomain) {
-                // eslint-disable-next-line no-console
-                //                 console.warn(`
-                // 🚨 Please check the domain config of domain: ${replacedDomain} for the locale: ${locale}
-                // 🚨 It is possible that you have two domains with the same locale: ${locale}
-                // 🚨 The config domain url is: ${publicDomainUrl}
-                // 🚨 The current domain url is: ${replacedDomain}
-                //                 `);
-                continue;
+        // Handle non-default locale case
+        if (!isDefaultLocale && domainConfig.defaultLocale === locale) {
+            if (configDomainHost === normalizedDomain) {
+                return domainConfig;
             }
-            return domain;
+            // Skip if domain hosts don't match to avoid locale conflicts
+            continue;
         }
 
-        if (isDefaultLocale) {
-            // on default locale, compare host with replacedDomain to select the correct config
-            if (publicDomainUrl === replacedDomain) {
-                return domain;
-            }
+        // Handle default locale case
+        if (isDefaultLocale && configDomainHost === normalizedDomain) {
+            return domainConfig;
         }
     }
 
-    // Return first domain for CDN domain to properly render error page
     const cdnDomainHost = getBaseUrlWithLocale(new URL(cdnDomain).host, locale);
-
-    if (host === cdnDomainHost) {
+    if (hostWithLocale === cdnDomainHost) {
         return domainsConfig[0];
     }
 
-    throw new Error('Domain `' + host + '` is not known domain');
+    throw new Error(`Domain '${hostWithLocale}' is not configured`);
 }
