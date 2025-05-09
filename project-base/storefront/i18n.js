@@ -33,7 +33,7 @@ module.exports = {
     pages: {
         '*': ['common'],
     },
-    locales: ['default', 'en', 'cs', 'hu'],
+    locales: ['default', 'en', 'cs'],
     defaultLocale: 'default',
     localeDetection: false,
     serializeConfig: false,
