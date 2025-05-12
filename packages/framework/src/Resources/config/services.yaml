@@ -415,6 +415,7 @@ services:
         arguments:
             $routerConfiguration: 'kernel::loadRoutesAdministration'
             $cacheDir: '%shopsys.router.domain.cache_dir%'
+            $routerConfigurationDir: '%kernel.project_dir%/config/routes-administration/*.yaml'
 
     Shopsys\FrameworkBundle\Component\Router\CurrentDomainRouter:
         tags:

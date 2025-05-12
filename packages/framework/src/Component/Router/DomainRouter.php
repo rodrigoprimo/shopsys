@@ -111,6 +111,7 @@ class DomainRouter extends ChainRouter
      */
     protected function rebuildRequestByCurrentDomainConfig(string $pathinfo): Request
     {
+        d('rebuildRequestByCurrentDomainConfig');
         $pathinfo = $this->rebuildPathInfoByCurrentDomainConfig($pathinfo);
         $context = $this->getContext();
         $uri = $pathinfo;

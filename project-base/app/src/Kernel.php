@@ -87,13 +87,15 @@ class Kernel extends BaseKernel
         d('configureRoutesApp');
         $configDir = $this->getConfigDir();
 
-        $routes->import($configDir . '/{routes}/*' . self::CONFIG_EXTS);
-        $routes->import($configDir . '/{routes}/' . $this->environment . '/**/*' . self::CONFIG_EXTS);
-        $routes->import($configDir . '/{routes}' . self::CONFIG_EXTS);
+        $routes->import($configDir . '/routes/*' . self::CONFIG_EXTS);
+        $routes->import($configDir . '/routes/' . $this->environment . '/**/*' . self::CONFIG_EXTS);
+        $routes->import($configDir . '/routes' . self::CONFIG_EXTS);
     }
 
     public function loadRoutes(LoaderInterface $loader): RouteCollection
     {
+        d('loadRoutesApp');
+//        d(debug_backtrace(2));
         return $this->loadRoutesForConfiguration($loader, 'configureRoutesApp');
     }
 
@@ -102,6 +104,7 @@ class Kernel extends BaseKernel
      */
     protected function configureRoutesAdministration(RoutingConfigurator $routes): void
     {
+        d('configureRoutesAdministration');
         $configDir = $this->getConfigDir();
 
         $routes->import($configDir . '/routes-administration/*' . self::CONFIG_EXTS);
@@ -111,7 +114,7 @@ class Kernel extends BaseKernel
 
     public function loadRoutesAdministration(LoaderInterface $loader): RouteCollection
     {
-        d('configureRoutesAdministration');
+        d('loadRoutesAdministration');
         return $this->loadRoutesForConfiguration($loader, 'configureRoutesAdministration');
     }
 
