@@ -10,6 +10,7 @@ use ReflectionFunction;
 use ReflectionMethod;
 use ReflectionObject;
 use Shopsys\FrameworkBundle\Component\AttributeRouteControllerLoader;
+use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Translation\Translator;
 use Shopsys\FrameworkBundle\Model\Security\Filesystem\FilemanagerAccess;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
@@ -84,7 +85,6 @@ class Kernel extends BaseKernel
      */
     protected function configureRoutesApp(RoutingConfigurator $routes): void
     {
-        d('configureRoutesApp');
         $configDir = $this->getConfigDir();
 
         $routes->import($configDir . '/routes/*' . self::CONFIG_EXTS);
@@ -94,8 +94,12 @@ class Kernel extends BaseKernel
 
     public function loadRoutes(LoaderInterface $loader): RouteCollection
     {
-        d('loadRoutesApp');
-//        d(debug_backtrace(2));
+        /* @var \Shopsys\FrameworkBundle\Component\Domain\Domain $domain */
+        $domain = $this->getContainer()->get(Domain::class);
+        if ($domain->isDomainResolvedByFallback()) {
+            return $this->loadRoutesForConfiguration($loader, 'configureRoutesAdministration');
+        }
+
         return $this->loadRoutesForConfiguration($loader, 'configureRoutesApp');
     }
 
@@ -104,18 +108,11 @@ class Kernel extends BaseKernel
      */
     protected function configureRoutesAdministration(RoutingConfigurator $routes): void
     {
-        d('configureRoutesAdministration');
         $configDir = $this->getConfigDir();
 
         $routes->import($configDir . '/routes-administration/*' . self::CONFIG_EXTS);
         $routes->import($configDir . '/routes-administration/' . $this->environment . '/**/*' . self::CONFIG_EXTS);
         $routes->import($configDir . '/routes-administration' . self::CONFIG_EXTS);
-    }
-
-    public function loadRoutesAdministration(LoaderInterface $loader): RouteCollection
-    {
-        d('loadRoutesAdministration');
-        return $this->loadRoutesForConfiguration($loader, 'configureRoutesAdministration');
     }
 
     /**

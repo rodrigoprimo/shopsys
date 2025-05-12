@@ -41,8 +41,6 @@ class AdministrationRouterFactory extends AbstractRouterFactory
         $requestContext->setBaseUrl('/');
         $requestContext->setPathInfo(str_replace('/en', '', $requestContext->getPathInfo()));
 
-        d('admin router', $this->routerConfiguration);
-
         return new AdministrationRouter(
             $this->container,
             $this->routerConfigurationDir,

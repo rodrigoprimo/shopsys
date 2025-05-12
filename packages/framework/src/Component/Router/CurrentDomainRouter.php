@@ -92,11 +92,10 @@ class CurrentDomainRouter implements ChainRouterInterface
     protected function getDomainRouter(): RouterInterface
     {
         if ($this->domain->isDomainResolvedByFallback()) {
-            d('using administration router');
+            d($this->administrationRouter->getRouteCollection());
             return $this->administrationRouter;
         }
 
-        d('using application router');
         return $this->domainRouterFactory->getRouter($this->domain->getId());
     }
 

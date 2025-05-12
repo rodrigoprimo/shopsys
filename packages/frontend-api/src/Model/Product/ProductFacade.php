@@ -79,8 +79,6 @@ class ProductFacade
             $filterQuery = $filterQuery->search($search);
         }
 
-        d($filterQuery);
-
         $productsResult = $this->productElasticsearchRepository->getSortedProductsResultByFilterQuery($filterQuery);
 
         return $productsResult->getHits();

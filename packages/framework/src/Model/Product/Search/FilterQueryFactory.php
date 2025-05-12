@@ -107,7 +107,6 @@ class FilterQueryFactory
      */
     public function getIndexName(): string
     {
-        d($this->domain->getId());
         return $this->indexDefinitionLoader->getIndexDefinition(
             ProductIndex::getName(),
             $this->domain->getId(),

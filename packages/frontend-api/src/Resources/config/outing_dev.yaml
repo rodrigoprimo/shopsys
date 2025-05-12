@@ -1,3 +1,4 @@
+
 overblog_graphiql_endpoint:
     path: /graphiql/
     defaults:

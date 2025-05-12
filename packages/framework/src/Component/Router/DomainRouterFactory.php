@@ -81,7 +81,6 @@ class DomainRouterFactory extends AbstractRouterFactory
      */
     protected function getBasicRouter(DomainConfig $domainConfig): RouterInterface
     {
-        d($this->routerConfiguration);
         return new Router(
             $this->container,
             $this->routerConfiguration,
