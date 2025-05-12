@@ -14,17 +14,23 @@ const MIDDLEWARE_STATUS_CODE_KEY = 'middleware-status-code';
 const MIDDLEWARE_STATUS_MESSAGE_KEY = 'middleware-status-message';
 
 export const middleware: NextMiddleware = async (request) => {
-    const { host, domainId, currentLocale } = getHostAndDomainFromRequest(request);
-    console.log("🚀 -> constmiddleware:NextMiddleware= -> host:", host)
-    console.log("🚀 -> constmiddleware:NextMiddleware= -> domainId:", domainId)
-    console.log("🚀 -> constmiddleware:NextMiddleware= -> currentLocale:", currentLocale)
-    const { search, origin: baseOrigin } = new URL(request.url);
-    const origin = getBaseUrlWithLocale(baseOrigin, currentLocale);
-    console.log("🚀 -> constmiddleware:NextMiddleware= -> origin:", origin)
-
     try {
         if (request.url.includes('_next/data')) {
             return new NextResponse(null, { status: 404 });
+        }
+
+        const { host, domainId, currentLocale } = getHostAndDomainFromRequest(request);
+        const { search, origin: baseOrigin } = new URL(request.url);
+        const origin = getBaseUrlWithLocale(baseOrigin, currentLocale);
+
+        let pathname = request.nextUrl.pathname;
+        if (pathname.startsWith('/')) {
+            pathname = pathname.substring(1);
+        }
+
+        if (domainId < 1) {
+            const defaultDomainUrl = Object.keys(STATIC_REWRITE_PATHS)[0];
+            return NextResponse.redirect(new URL(`${defaultDomainUrl}${pathname}${search}`));
         }
 
         const domainUrlFromStaticUrls = getDomainUrlFromStaticUrls(host);
@@ -36,7 +42,6 @@ export const middleware: NextMiddleware = async (request) => {
 
             addQueryParametersToRewriteUrlObject(rewriteUrlObject, request.nextUrl.search);
 
-            console.log("🚀 -> constmiddleware:NextMiddleware= -> rewriteUrlObject:", rewriteUrlObject.toString())
             return NextResponse.rewrite(rewriteUrlObject);
         }
 
@@ -50,11 +55,6 @@ export const middleware: NextMiddleware = async (request) => {
                 search,
                 currentLocale,
             );
-        }
-
-        let pathname = request.nextUrl.pathname;
-        if (pathname.startsWith('/')) {
-            pathname = pathname.substring(1);
         }
 
         const pageTypeResponse = await fetch(`${process.env.INTERNAL_ENDPOINT}resolve-friendly-url`, {
@@ -84,20 +84,12 @@ export const middleware: NextMiddleware = async (request) => {
             });
         }
 
-        // TODO: fix redirecting with SOLSOL or custom solution
         const pageTypeParsedResponse: { route: FriendlyPageTypesValue; redirectTo: string; redirectCode: number } =
             await pageTypeResponse.json();
-        console.log('🚀 -> constmiddleware:NextMiddleware= -> pageTypeParsedResponse:', pageTypeParsedResponse);
 
         if (pageTypeParsedResponse.redirectTo && pageTypeParsedResponse.redirectTo !== request.url) {
-            // Ensure redirects maintain the locale prefix
-            let redirectPath = pageTypeParsedResponse.redirectTo;
-            if (currentLocale && !redirectPath.startsWith(`/${currentLocale}/`)) {
-                redirectPath = `/${currentLocale}${redirectPath}`;
-            }
-
             return NextResponse.redirect(
-                new URL(`${redirectPath}${queryParams.toString() !== '' ? `?${queryParams}` : ''}`, request.url).href,
+                new URL(`${pageTypeParsedResponse.redirectTo}${search}`, request.url).href,
                 pageTypeParsedResponse.redirectCode,
             );
         }
@@ -128,6 +120,7 @@ export const middleware: NextMiddleware = async (request) => {
 
 export const config = {
     matcher: [
+        '/', // Explicitly match the homepage
         '/((?!api|_next|favicon.ico|fonts|svg|images|locales|icons|grapesjs-template|grapesjs-homepage-article-template|grapesjs-article-template|robots).*)',
     ],
 };

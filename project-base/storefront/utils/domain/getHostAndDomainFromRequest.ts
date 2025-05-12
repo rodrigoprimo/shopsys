@@ -11,10 +11,11 @@ export type LocaleInfo = {
 export const getHostAndDomainFromRequest = (
     request: NextRequest,
 ): { host: string; domainId: number; currentLocale: string | undefined } => {
-    let domainId = 1;
+    let domainId = -1;
     const requestHeaders = new Headers(request.headers);
     const availableLocales = Object.keys(STATIC_REWRITE_PATHS).map((domainUrl) => {
-        const urlSegments = domainUrl.split('/');
+        const normalizedDomainUrl = removeTrailingSlash(domainUrl);
+        const urlSegments = normalizedDomainUrl.split('/');
         const locale = urlSegments[urlSegments.length - 1];
 
         return locale.length > 0 ? locale : DEFAULT_LOCALE;
@@ -40,4 +41,12 @@ export const getHostAndDomainFromRequest = (
     const host = getBaseUrlWithLocale(requestHeaders.get('host')!, currentLocale);
 
     return { host, domainId, currentLocale };
+};
+
+const removeTrailingSlash = (url: string) => {
+    if (url.endsWith('/')) {
+        return url.slice(0, -1);
+    }
+
+    return url;
 };
