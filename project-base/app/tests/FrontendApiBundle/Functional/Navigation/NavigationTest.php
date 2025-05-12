@@ -8,7 +8,6 @@ use App\DataFixtures\Demo\CategoryDataFixture;
 use App\Model\Category\Category;
 use Shopsys\FrameworkBundle\Component\Router\DomainRouter;
 use Shopsys\FrameworkBundle\Component\Translation\Translator;
-use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Tests\FrontendApiBundle\Test\GraphQlTestCase;
 
 class NavigationTest extends GraphQlTestCase

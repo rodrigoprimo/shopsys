@@ -29,7 +29,7 @@ class Kernel extends BaseKernel
 {
     use MicroKernelTrait;
 
-    private const CONFIG_EXTS = '.{php,xml,yaml,yml}';
+    private const string CONFIG_EXTS = '.{php,xml,yaml,yml}';
 
     #[Override]
     public function boot(): void
@@ -82,8 +82,9 @@ class Kernel extends BaseKernel
     /**
      * @param \Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator $routes
      */
-    protected function configureRoutes(RoutingConfigurator $routes): void
+    protected function configureRoutesApp(RoutingConfigurator $routes): void
     {
+        d('configureRoutesApp');
         $configDir = $this->getConfigDir();
 
         $routes->import($configDir . '/{routes}/*' . self::CONFIG_EXTS);
@@ -91,11 +92,35 @@ class Kernel extends BaseKernel
         $routes->import($configDir . '/{routes}' . self::CONFIG_EXTS);
     }
 
+    public function loadRoutes(LoaderInterface $loader): RouteCollection
+    {
+        return $this->loadRoutesForConfiguration($loader, 'configureRoutesApp');
+    }
+
+    /**
+     * @param \Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator $routes
+     */
+    protected function configureRoutesAdministration(RoutingConfigurator $routes): void
+    {
+        $configDir = $this->getConfigDir();
+
+        $routes->import($configDir . '/routes-administration/*' . self::CONFIG_EXTS);
+        $routes->import($configDir . '/routes-administration/' . $this->environment . '/**/*' . self::CONFIG_EXTS);
+        $routes->import($configDir . '/routes-administration' . self::CONFIG_EXTS);
+    }
+
+    public function loadRoutesAdministration(LoaderInterface $loader): RouteCollection
+    {
+        d('configureRoutesAdministration');
+        return $this->loadRoutesForConfiguration($loader, 'configureRoutesAdministration');
+    }
+
     /**
      * @param \Symfony\Component\Config\Loader\LoaderInterface $loader
+     * @param string $configuration
      * @return \Symfony\Component\Routing\RouteCollection
      */
-    public function loadRoutes(LoaderInterface $loader): RouteCollection
+    public function loadRoutesForConfiguration(LoaderInterface $loader, string $configuration): RouteCollection
     {
         $file = (new ReflectionObject($this))->getFileName();
         /** @var \Symfony\Component\Routing\Loader\PhpFileLoader $kernelLoader */
@@ -103,7 +128,7 @@ class Kernel extends BaseKernel
         $kernelLoader->setCurrentDir(dirname($file));
         $collection = new RouteCollection();
 
-        $configureRoutes = new ReflectionMethod($this, 'configureRoutes');
+        $configureRoutes = new ReflectionMethod($this, $configuration);
         $configureRoutes->getClosure($this)(new RoutingConfigurator($collection, $kernelLoader, $file, $file, $this->getEnvironment()));
 
         foreach ($collection as $routeName => $route) {
