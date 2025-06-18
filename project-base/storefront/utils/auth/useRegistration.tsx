@@ -4,6 +4,7 @@ import { TypeLoginResult, TypeRegistrationByOrderInput, TypeRegistrationDataInpu
 import { GtmFormType } from 'gtm/enums/GtmFormType';
 import { onGtmSendFormEventHandler } from 'gtm/handlers/onGtmSendFormEventHandler';
 import { useRouter } from 'next/router';
+import { startTransition } from 'react';
 import { usePersistStore } from 'store/usePersistStore';
 import { useSessionStore } from 'store/useSessionStore';
 import { setTokensToCookies } from 'utils/auth/setTokensToCookies';
@@ -56,16 +57,19 @@ export const useRegistration = () => {
         const refreshToken = registerResultData.tokens.refreshToken;
 
         setTokensToCookies(accessToken, refreshToken);
-        updateCartUuid(null);
-        updateProductListUuids({});
 
-        updateAuthLoadingState(
-            registerResultData.showCartMergeInfo
-                ? 'registration-loading-with-cart-modifications'
-                : 'registration-loading',
-        );
-        updatePageLoadingState({ isPageLoading: true, redirectPageType: 'homepage' });
-        updateUserEntryState('registration');
+        startTransition(() => {
+            updateCartUuid(null);
+            updateProductListUuids({});
+            updateAuthLoadingState(
+                registerResultData.showCartMergeInfo
+                    ? 'registration-loading-with-cart-modifications'
+                    : 'registration-loading',
+            );
+            updatePageLoadingState({ isPageLoading: true, redirectPageType: 'homepage' });
+            updateUserEntryState('registration');
+        });
+
         onGtmSendFormEventHandler(GtmFormType.registration);
         router.replace('/').then(() => router.reload());
 

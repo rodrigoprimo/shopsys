@@ -4,6 +4,7 @@ import {
     useLoginMutation,
 } from 'graphql/requests/auth/mutations/LoginMutation.generated';
 import { useRouter } from 'next/router';
+import { startTransition } from 'react';
 import { usePersistStore } from 'store/usePersistStore';
 import { OperationResult } from 'urql';
 import { setTokensToCookies } from 'utils/auth/setTokensToCookies';
@@ -48,11 +49,12 @@ export const useHandleActionsAfterLogin = () => {
     const updateProductListUuids = usePersistStore((s) => s.updateProductListUuids);
 
     const handleActionsAfterLogin = (showCartMergeInfo: boolean, rewriteUrl: string | undefined) => {
-        updateCartUuid(null);
-        updateProductListUuids({});
-
-        updateAuthLoadingState(showCartMergeInfo ? 'login-loading-with-cart-modifications' : 'login-loading');
-        updateUserEntryState('login');
+        startTransition(() => {
+            updateCartUuid(null);
+            updateProductListUuids({});
+            updateAuthLoadingState(showCartMergeInfo ? 'login-loading-with-cart-modifications' : 'login-loading');
+            updateUserEntryState('login');
+        });
 
         dispatchBroadcastChannel('reloadPage');
         if (rewriteUrl) {

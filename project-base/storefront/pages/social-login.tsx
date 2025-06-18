@@ -1,5 +1,5 @@
 import { useRouter } from 'next/router';
-import { useEffect } from 'react';
+import { useEffect, startTransition } from 'react';
 import { AuthLoadingStatus } from 'store/slices/createAuthLoadingSlice';
 import { usePersistStore } from 'store/usePersistStore';
 import { useHandleActionsAfterLogin } from 'utils/auth/useLogin';
@@ -22,11 +22,18 @@ const SocialLoginPage: FC<ServerSidePropsType> = () => {
                 authLoadingStatus: 'social-login-fail',
                 socialNetworkType: getStringFromUrlQuery(query.socialNetwork),
             };
-            updateAuthLoadingState(authLoadingStatus);
+
+            startTransition(() => {
+                updateAuthLoadingState(authLoadingStatus);
+            });
+
             router.replace(replaceUrl).then(() => router.reload());
         } else {
             handleActionsAfterLogin(query.showCartMergeInfo === 'true', replaceUrl);
-            updateUserEntryState(query.isRegistration === 'true' ? 'registration' : 'login');
+
+            startTransition(() => {
+                updateUserEntryState(query.isRegistration === 'true' ? 'registration' : 'login');
+            });
         }
     }, []);
 

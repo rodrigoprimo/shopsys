@@ -11,7 +11,7 @@ import {
 } from 'graphql/requests/productLists/queries/ProductListQuery.generated';
 import { TypeProductListTypeEnum } from 'graphql/types';
 import useTranslation from 'next-translate/useTranslation';
-import { useEffect } from 'react';
+import { useEffect, startTransition } from 'react';
 import { usePersistStore } from 'store/usePersistStore';
 import { useSessionStore } from 'store/useSessionStore';
 import { useClient } from 'urql';
@@ -68,12 +68,16 @@ export const useProductList = (
     };
 
     useEffect(() => {
-        updatePageLoadingState({ isProductListHydrated: true });
+        startTransition(() => {
+            updatePageLoadingState({ isProductListHydrated: true });
+        });
     }, []);
 
     useEffect(() => {
         if (productListData?.productList?.uuid) {
-            updateProductListUuid(productListData.productList.uuid);
+            startTransition(() => {
+                updateProductListUuid(productListData.productList!.uuid);
+            });
         }
     }, [productListData?.productList?.uuid]);
 

@@ -2,7 +2,7 @@ import { useAuthorization } from 'components/providers/AuthorizationProvider';
 import { useCartQuery } from 'graphql/requests/cart/queries/CartQuery.generated';
 import { TypeTransportWithAvailablePaymentsAndStoresFragment } from 'graphql/requests/transports/fragments/TransportWithAvailablePaymentsAndStoresFragment.generated';
 import { Maybe } from 'graphql/types';
-import { useEffect } from 'react';
+import { useEffect, startTransition } from 'react';
 import { usePersistStore } from 'store/usePersistStore';
 import { useSessionStore } from 'store/useSessionStore';
 import { CurrentCartType } from 'types/cart';
@@ -21,7 +21,9 @@ export const useCurrentCart = (fromCache = true): CurrentCartType => {
     const { canCreateOrder } = useAuthorization();
 
     useEffect(() => {
-        updatePageLoadingState({ isCartHydrated: true });
+        startTransition(() => {
+            updatePageLoadingState({ isCartHydrated: true });
+        });
     }, []);
 
     const [{ data: fetchedCartData, fetching: isCartFetching }, fetchCart] = useCartQuery({

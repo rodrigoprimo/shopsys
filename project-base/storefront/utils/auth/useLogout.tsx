@@ -1,5 +1,6 @@
 import { useLogoutMutation } from 'graphql/requests/auth/mutations/LogoutMutation.generated';
 import { useRouter } from 'next/router';
+import { startTransition } from 'react';
 import { usePersistStore } from 'store/usePersistStore';
 import { useSessionStore } from 'store/useSessionStore';
 import { removeTokensFromCookies } from 'utils/auth/removeTokensFromCookies';
@@ -19,11 +20,15 @@ export const useLogout = () => {
         const logoutResult = await logoutMutation({});
 
         if (logoutResult.data?.Logout) {
-            resetContactInformation();
-            updateProductListUuids({});
             removeTokensFromCookies();
-            updatePageLoadingState({ isPageLoading: true, redirectPageType: 'homepage' });
-            updateAuthLoadingState('logout-loading');
+
+            // Wrap state updates in startTransition to prevent hydration conflicts
+            startTransition(() => {
+                resetContactInformation();
+                updateProductListUuids({});
+                updatePageLoadingState({ isPageLoading: true, redirectPageType: 'homepage' });
+                updateAuthLoadingState('logout-loading');
+            });
 
             dispatchBroadcastChannel('reloadPage');
             router.reload();

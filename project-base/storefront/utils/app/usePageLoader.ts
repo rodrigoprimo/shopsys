@@ -1,6 +1,6 @@
 import { useRouter } from 'next/router';
 import Nprogress from 'nprogress';
-import { useEffect } from 'react';
+import { useEffect, startTransition } from 'react';
 import { useSessionStore } from 'store/useSessionStore';
 
 export const usePageLoader = () => {
@@ -9,14 +9,18 @@ export const usePageLoader = () => {
     const updatePortalContent = useSessionStore((s) => s.updatePortalContent);
 
     const onRouteChangeStart = (_targetUrl: string, { shallow }: { shallow: boolean }) => {
-        updatePortalContent(null);
-        updatePageLoadingState({ hadClientSideNavigation: true });
+        startTransition(() => {
+            updatePortalContent(null);
+            updatePageLoadingState({ hadClientSideNavigation: true });
+        });
         if (!shallow) {
             Nprogress.start();
         }
     };
     const onRouteChangeStop = (_targetUrl: string, { shallow }: { shallow: boolean }) => {
-        updatePageLoadingState({ isPageLoading: false });
+        startTransition(() => {
+            updatePageLoadingState({ isPageLoading: false });
+        });
 
         if (!shallow) {
             Nprogress.done();

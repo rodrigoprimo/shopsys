@@ -1,7 +1,7 @@
 import { getCookies } from 'cookies-next';
 import useTranslation from 'next-translate/useTranslation';
 import { useRouter } from 'next/router';
-import { useEffect } from 'react';
+import { useEffect, startTransition } from 'react';
 import { usePersistStore } from 'store/usePersistStore';
 import { useIsUserLoggedIn } from 'utils/auth/useIsUserLoggedIn';
 import { getUrlWithoutGetParameters } from 'utils/parsing/getUrlWithoutGetParameters';
@@ -60,6 +60,8 @@ export const useAuthLoader = () => {
             showInfoMessage(t('Your cart has been modified. Please check the changes.'));
         }
 
-        updateAuthLoadingState(null);
+        startTransition(() => {
+            updateAuthLoadingState(null);
+        });
     }, []);
 };

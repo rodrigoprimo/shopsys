@@ -19,6 +19,7 @@ import {
     takeSnapshotAndCompare,
 } from 'support';
 import { TIDs } from 'tids';
+import { startTransition } from 'react';
 
 const SUBGROUP_INDEX = 1;
 const getSnapshotFullIndexAsString = getSnapshotIndexingFunction(SNAPSHOT_GROUP.CART, SUBGROUP_INDEX);
