@@ -6,12 +6,13 @@ namespace Shopsys\FrameworkBundle\Controller\Admin;
 
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Router\DomainRouterFactory;
+use Shopsys\FrameworkBundle\Component\Security\Attribute\PublicAccess;
+use Shopsys\FrameworkBundle\Component\Security\Attribute\RequireRole;
+use Shopsys\FrameworkBundle\Component\Security\Role\SystemRole;
 use Shopsys\FrameworkBundle\Form\Admin\Login\LoginFormType;
 use Shopsys\FrameworkBundle\Model\Administrator\Security\Exception\InvalidTokenException;
-use Shopsys\FrameworkBundle\Model\Security\AccessControl\AccessControlRule;
 use Shopsys\FrameworkBundle\Model\Security\AdministratorLoginFacade;
 use Shopsys\FrameworkBundle\Model\Security\Exception\LoginWithDefaultPasswordException;
-use Shopsys\FrameworkBundle\Model\Security\Roles;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -51,7 +52,7 @@ class LoginController extends AdminBaseController
     {
         $currentDomainId = $this->domain->getId();
 
-        if ($currentDomainId !== Domain::MAIN_ADMIN_DOMAIN_ID && !$this->isGranted(Roles::ROLE_ADMIN)) {
+        if ($currentDomainId !== Domain::MAIN_ADMIN_DOMAIN_ID && !$this->isGranted(SystemRole::ADMIN)) {
             $mainAdminDomainRouter = $this->domainRouterFactory->getRouter(Domain::MAIN_ADMIN_DOMAIN_ID);
             $redirectTo = $mainAdminDomainRouter->generate(
                 'admin_login_sso',
@@ -65,7 +66,7 @@ class LoginController extends AdminBaseController
             return $this->redirect($redirectTo);
         }
 
-        if ($this->isGranted(Roles::ROLE_ADMIN)) {
+        if ($this->isGranted(SystemRole::ADMIN)) {
             return $this->redirectToRoute('admin_default_dashboard');
         }
 
@@ -107,7 +108,7 @@ class LoginController extends AdminBaseController
      * @return \Symfony\Component\HttpFoundation\Response
      */
     #[Route(path: '/sso/{originalDomainId}', requirements: ['originalDomainId' => '\d+'])]
-    #[AccessControlRule([Roles::ROLE_ADMIN])]
+    #[RequireRole(SystemRole::ADMIN)]
     public function ssoAction(Request $request, int $originalDomainId): Response
     {
         $multidomainToken = $this->administratorLoginFacade->generateMultidomainLoginTokenWithExpiration(
@@ -131,7 +132,7 @@ class LoginController extends AdminBaseController
      * @return \Symfony\Component\HttpFoundation\Response
      */
     #[Route(path: '/authorization/')]
-    #[AccessControlRule(['PUBLIC_ACCESS'])]
+    #[PublicAccess]
     public function authorizationAction(Request $request): Response
     {
         $multidomainLoginToken = $request->get(static::MULTIDOMAIN_LOGIN_TOKEN_PARAMETER_NAME);
