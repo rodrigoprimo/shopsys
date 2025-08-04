@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Controller\Admin;
 
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Domain\AdminDomainTabsFacade;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
 use Shopsys\FrameworkBundle\Component\Grid\QueryBuilderDataSource;
@@ -23,7 +24,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[ForRole('ROLE_PARAMETER_VALUE')]
+#[ForRole(CoreAdminRoleProvider::ROLE_PARAMETER_VALUE)]
 class ParameterValueController extends AdminBaseController
 {
     /**
@@ -58,7 +59,7 @@ class ParameterValueController extends AdminBaseController
         $queryBuilder = $this->parameterRepository->getQueryBuilderParameterValuesUsedByProductsByLocaleAndType($domainConfig->getLocale(), Parameter::PARAMETER_TYPE_COLOR);
         $dataSource = new QueryBuilderDataSource($queryBuilder, 'pv.id');
 
-        $grid = $this->gridFactory->create('parameterValues', $dataSource, 'ROLE_PARAMETER_VALUE');
+        $grid = $this->gridFactory->create('parameterValues', $dataSource, CoreAdminRoleProvider::ROLE_PARAMETER_VALUE);
 
         $grid->addColumn('text', 'pv.text', t('Parameter value'));
         $grid->addColumn('rgbHex', 'pv.rgbHex', t('RGB Hex'));

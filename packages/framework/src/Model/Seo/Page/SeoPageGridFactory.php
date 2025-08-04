@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Model\Seo\Page;
 
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Grid\Grid;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
 use Shopsys\FrameworkBundle\Component\Grid\QueryBuilderDataSource;
@@ -35,7 +36,7 @@ class SeoPageGridFactory
             'sp.id',
         );
 
-        $grid = $this->gridFactory->create('seo_page', $dataSource, 'ROLE_SEO');
+        $grid = $this->gridFactory->create('seo_page', $dataSource, CoreAdminRoleProvider::ROLE_SEO);
         $grid->enablePaging();
 
         $grid->addColumn('pageName', 'sp.pageName', t('Page name'), true);

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrontendApiBundle\Controller\Admin;
 
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Security\Attribute\CanEdit;
 use Shopsys\FrameworkBundle\Controller\Admin\AdminBaseController;
 use Shopsys\FrameworkBundle\Model\Customer\Exception\CustomerUserNotFoundException;
@@ -28,7 +29,7 @@ class CustomerUserController extends AdminBaseController
      * @return \Symfony\Component\HttpFoundation\Response
      */
     #[Route(path: '/login-as-customer-user/{customerUserId}')]
-    #[CanEdit('ROLE_CUSTOMER')]
+    #[CanEdit(CoreAdminRoleProvider::ROLE_CUSTOMER)]
     public function loginAsCustomerUserAction(int $customerUserId): Response
     {
         try {

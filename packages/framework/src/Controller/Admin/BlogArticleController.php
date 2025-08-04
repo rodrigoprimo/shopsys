@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Controller\Admin;
 
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\ConfirmDelete\ConfirmDeleteResponseFactory;
 use Shopsys\FrameworkBundle\Component\Domain\AdminDomainFilterTabsFacade;
 use Shopsys\FrameworkBundle\Component\HttpFoundation\HttpMethod;
@@ -25,7 +26,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[ForRole('ROLE_BLOG_ARTICLE')]
+#[ForRole(CoreAdminRoleProvider::ROLE_BLOG_ARTICLE)]
 class BlogArticleController extends AdminBaseController
 {
     /**

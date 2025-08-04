@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Shopsys\FrameworkBundle\Model\Order\PromoCode\Grid;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Grid\Grid;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
 use Shopsys\FrameworkBundle\Component\Grid\QueryBuilderDataSource;
@@ -36,7 +37,7 @@ class PromoCodeMassGeneratedBatchGridFactory
 
         $dataSource = new QueryBuilderDataSource($queryBuilder, 'pc.id');
 
-        $grid = $this->gridFactory->create('promoCodeList', $dataSource, 'ROLE_PROMO_CODE');
+        $grid = $this->gridFactory->create('promoCodeList', $dataSource, CoreAdminRoleProvider::ROLE_PROMO_CODE);
         $grid->setDefaultOrder('batchId');
         $grid->addColumn('code', 'batchId', t('Batch ID'), true);
         $grid->addColumn('prefix', 'pc.prefix', t('Promo code prefix'), true);

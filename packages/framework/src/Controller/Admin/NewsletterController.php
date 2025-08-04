@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Controller\Admin;
 
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Domain\AdminDomainTabsFacade;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
 use Shopsys\FrameworkBundle\Component\Grid\QueryBuilderDataSource;
@@ -21,7 +22,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[ForRole('ROLE_NEWSLETTER')]
+#[ForRole(CoreAdminRoleProvider::ROLE_NEWSLETTER)]
 class NewsletterController extends AdminBaseController
 {
     /**
@@ -53,7 +54,7 @@ class NewsletterController extends AdminBaseController
         );
 
         $dataSource = new QueryBuilderDataSource($queryBuilder, 'u.id');
-        $grid = $this->gridFactory->create('customerList', $dataSource, 'ROLE_NEWSLETTER');
+        $grid = $this->gridFactory->create('customerList', $dataSource, CoreAdminRoleProvider::ROLE_NEWSLETTER);
         $grid->enablePaging();
 
         $grid->addColumn('email', 'email', 'Email');

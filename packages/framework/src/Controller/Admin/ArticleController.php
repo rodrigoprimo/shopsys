@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Controller\Admin;
 
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\ConfirmDelete\ConfirmDeleteResponseFactory;
 use Shopsys\FrameworkBundle\Component\Domain\AdminDomainTabsFacade;
 use Shopsys\FrameworkBundle\Component\Grid\Grid;
@@ -29,7 +30,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[ForRole('ROLE_ARTICLE')]
+#[ForRole(CoreAdminRoleProvider::ROLE_ARTICLE)]
 class ArticleController extends AdminBaseController
 {
     /**
@@ -249,7 +250,7 @@ class ArticleController extends AdminBaseController
         $dataSource = new QueryBuilderDataSource($queryBuilder, 'a.id');
 
         $gridId = $articlePlacement;
-        $grid = $this->gridFactory->create($gridId, $dataSource, 'ROLE_ARTICLE');
+        $grid = $this->gridFactory->create($gridId, $dataSource, CoreAdminRoleProvider::ROLE_ARTICLE);
         $grid->setDefaultOrder('position');
 
         $grid->addColumn('name', 'a.name', t('Name'));

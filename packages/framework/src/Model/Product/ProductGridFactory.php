@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Shopsys\FrameworkBundle\Model\Product;
 
 use Doctrine\ORM\QueryBuilder;
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Cache\InMemoryCache;
 use Shopsys\FrameworkBundle\Component\Grid\Grid;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
@@ -35,7 +36,7 @@ class ProductGridFactory
     public function getProductControllerGrid(QueryBuilder $queryBuilder): Grid
     {
         $dataSource = $this->getGridDataSource($queryBuilder);
-        $grid = $this->gridFactory->create('productList', $dataSource, 'ROLE_PRODUCT');
+        $grid = $this->gridFactory->create('productList', $dataSource, CoreAdminRoleProvider::ROLE_PRODUCT);
         $grid->enablePaging();
         $grid->enableSelecting();
         $grid->setDefaultOrder('name');
@@ -69,7 +70,7 @@ class ProductGridFactory
     {
         $dataSource = $this->getGridDataSource($queryBuilder);
 
-        $grid = $this->gridFactory->create('productPicker', $dataSource, 'ROLE_PRODUCT');
+        $grid = $this->gridFactory->create('productPicker', $dataSource, CoreAdminRoleProvider::ROLE_PRODUCT);
         $grid->enablePaging();
         $grid->setDefaultOrder('name');
 

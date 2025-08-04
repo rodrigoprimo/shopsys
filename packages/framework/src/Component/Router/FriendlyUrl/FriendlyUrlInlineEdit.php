@@ -6,6 +6,7 @@ namespace Shopsys\FrameworkBundle\Component\Router\FriendlyUrl;
 
 use LogicException;
 use Override;
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Domain\AdminDomainTabsFacade;
 use Shopsys\FrameworkBundle\Component\Grid\Grid;
 use Shopsys\FrameworkBundle\Component\Grid\InlineEdit\AbstractGridInlineEdit;
@@ -124,6 +125,6 @@ class FriendlyUrlInlineEdit extends AbstractGridInlineEdit
     #[Override]
     protected function getRoleConstant(): string
     {
-        return 'ROLE_FRIENDLY_URL';
+        return CoreAdminRoleProvider::ROLE_FRIENDLY_URL;
     }
 }

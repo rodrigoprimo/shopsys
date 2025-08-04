@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Shopsys\FrameworkBundle\Controller\Admin;
 
 use DateTime;
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Grid\ArrayDataSource;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
@@ -21,7 +22,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[ForRole('ROLE_FEED')]
+#[ForRole(CoreAdminRoleProvider::ROLE_FEED)]
 class FeedController extends AdminBaseController
 {
     /**
@@ -142,7 +143,7 @@ class FeedController extends AdminBaseController
 
         $dataSource = new ArrayDataSource($feedsData, 'label');
 
-        $grid = $this->gridFactory->create('feedsList', $dataSource, 'ROLE_FEED');
+        $grid = $this->gridFactory->create('feedsList', $dataSource, CoreAdminRoleProvider::ROLE_FEED);
 
         $grid->addColumn('label', 'feedLabel', t('Feed'));
         $grid->addColumn('created', 'created', t('Generated'));

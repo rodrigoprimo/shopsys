@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Shopsys\FrameworkBundle\Controller\Admin;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Domain\AdminDomainTabsFacade;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
 use Shopsys\FrameworkBundle\Component\Grid\QueryBuilderWithRowManipulatorDataSource;
@@ -28,7 +29,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[ForRole('ROLE_ADVERT')]
+#[ForRole(CoreAdminRoleProvider::ROLE_ADVERT)]
 class AdvertController extends AdminBaseController
 {
     /**
@@ -128,7 +129,7 @@ class AdvertController extends AdminBaseController
             },
         );
 
-        $grid = $this->gridFactory->create('advertList', $dataSource, 'ROLE_ADVERT');
+        $grid = $this->gridFactory->create('advertList', $dataSource, CoreAdminRoleProvider::ROLE_ADVERT);
         $grid->enablePaging();
         $grid->setDefaultOrder('name');
 

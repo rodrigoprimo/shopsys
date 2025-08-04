@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Shopsys\FrameworkBundle\Form\Admin\Administrator;
 
 use Override;
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FormTypesBundle\ActionBarType;
 use Shopsys\FrameworkBundle\Component\Context\AdminContext;
 use Shopsys\FrameworkBundle\Component\Router\Security\RouteCsrfProtector;
@@ -170,7 +171,7 @@ final class AdministratorFormType extends AbstractType
     private function canWorkWithRoles(Administrator|null $adminToEdit): bool
     {
         if ($adminToEdit === null) {
-            return $this->accessChecker->canCreate('ROLE_ADMINISTRATOR');
+            return $this->accessChecker->canCreate(CoreAdminRoleProvider::ROLE_ADMINISTRATOR);
         }
 
         if ($adminToEdit->isSuperadmin()) {
@@ -184,7 +185,7 @@ final class AdministratorFormType extends AbstractType
             return false;
         }
 
-        return $this->accessChecker->canEdit('ROLE_ADMINISTRATOR');
+        return $this->accessChecker->canEdit(CoreAdminRoleProvider::ROLE_ADMINISTRATOR);
     }
 
     /**

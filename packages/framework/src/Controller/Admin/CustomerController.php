@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Controller\Admin;
 
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Domain\AdminDomainTabsFacade;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Grid\ActionColumn;
@@ -38,7 +39,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[ForRole('ROLE_CUSTOMER')]
+#[ForRole(CoreAdminRoleProvider::ROLE_CUSTOMER)]
 class CustomerController extends AdminBaseController
 {
     /**
@@ -211,7 +212,7 @@ class CustomerController extends AdminBaseController
         );
         $dataSource = new MoneyConvertingDataSourceDecorator($innerDataSource, ['ordersSumPrice']);
 
-        $grid = $this->gridFactory->create('customerList', $dataSource, 'ROLE_CUSTOMER');
+        $grid = $this->gridFactory->create('customerList', $dataSource, CoreAdminRoleProvider::ROLE_CUSTOMER);
         $grid->enablePaging();
         $grid->setDefaultOrder('name');
 

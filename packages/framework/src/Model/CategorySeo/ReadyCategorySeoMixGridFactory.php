@@ -7,6 +7,7 @@ namespace Shopsys\FrameworkBundle\Model\CategorySeo;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query\Expr\Join;
 use Doctrine\ORM\QueryBuilder;
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Grid\Grid;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
 use Shopsys\FrameworkBundle\Component\Grid\QueryBuilderDataSource;
@@ -38,7 +39,7 @@ class ReadyCategorySeoMixGridFactory
 
         $dataSource = new QueryBuilderDataSource($queryBuilder, 'rcsmId');
 
-        $grid = $this->gridFactory->create('ready_category_seo_mix', $dataSource, 'ROLE_CATEGORY_SEO');
+        $grid = $this->gridFactory->create('ready_category_seo_mix', $dataSource, CoreAdminRoleProvider::ROLE_CATEGORY_SEO);
 
         $grid->addColumn('categoryName', 'categoryName', t('Category name'));
         $grid->addColumn('friendlyUrlSlug', 'fuSlug', t('Main URL'));

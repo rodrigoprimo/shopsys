@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Shopsys\FrameworkBundle\Controller\Admin;
 
 use League\Csv\Writer;
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\HttpFoundation\HttpMethod;
 use Shopsys\FrameworkBundle\Component\Router\Security\Annotation\CsrfProtection;
 use Shopsys\FrameworkBundle\Component\Security\Attribute\CanCreate;
@@ -27,7 +28,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[ForRole('ROLE_PROMO_CODE')]
+#[ForRole(CoreAdminRoleProvider::ROLE_PROMO_CODE)]
 class PromoCodeController extends AdminBaseController
 {
     /**
@@ -59,7 +60,7 @@ class PromoCodeController extends AdminBaseController
         $quickSearchForm = $this->createForm(QuickSearchFormType::class, new QuickSearchFormData());
         $quickSearchForm->handleRequest($request);
 
-        $grid = $this->promoCodeGridFactory->create('ROLE_PROMO_CODE', search: $quickSearchForm->getData()->text);
+        $grid = $this->promoCodeGridFactory->create(CoreAdminRoleProvider::ROLE_PROMO_CODE, search: $quickSearchForm->getData()->text);
         $grid->enablePaging();
 
         $this->administratorGridFacade->restoreAndRememberGridLimit($this->getCurrentAdministrator(), $grid);

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Shopsys\FrameworkBundle\Controller\Admin;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Domain\AdminDomainTabsFacade;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
 use Shopsys\FrameworkBundle\Component\Grid\QueryBuilderDataSource;
@@ -25,7 +26,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[ForRole('ROLE_SLIDER_ITEM')]
+#[ForRole(CoreAdminRoleProvider::ROLE_SLIDER_ITEM)]
 class SliderController extends AdminBaseController
 {
     /**
@@ -62,7 +63,7 @@ class SliderController extends AdminBaseController
             ->addOrderBy('s.id');
         $dataSource = new QueryBuilderDataSource($queryBuilder, 's.id');
 
-        $grid = $this->gridFactory->create('sliderItemList', $dataSource, 'ROLE_SLIDER_ITEM');
+        $grid = $this->gridFactory->create('sliderItemList', $dataSource, CoreAdminRoleProvider::ROLE_SLIDER_ITEM);
         $grid->enableDragAndDrop(SliderItem::class);
 
         $grid->addColumn('name', 's.name', t('Name'));

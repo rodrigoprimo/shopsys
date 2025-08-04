@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Shopsys\FrameworkBundle\Model\Inquiry;
 
 use Doctrine\ORM\QueryBuilder;
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Grid\DataSourceInterface;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
 use Shopsys\FrameworkBundle\Component\Grid\GridView;
@@ -35,7 +36,7 @@ class InquiryGridFactory
     ): GridView {
         $dataSource = new QueryBuilderDataSource($queryBuilder, 'i.id');
 
-        $grid = $this->gridFactory->create('inquiryList', $dataSource, 'ROLE_INQUIRY');
+        $grid = $this->gridFactory->create('inquiryList', $dataSource, CoreAdminRoleProvider::ROLE_INQUIRY);
 
         $grid->enablePaging();
         $grid->setDefaultOrder('createdAt', DataSourceInterface::ORDER_DESC);

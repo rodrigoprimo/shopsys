@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Controller\Admin;
 
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\HttpFoundation\HttpMethod;
 use Shopsys\FrameworkBundle\Component\Security\Attribute\CanCreate;
@@ -19,7 +20,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[ForRole('ROLE_COUNTRY')]
+#[ForRole(CoreAdminRoleProvider::ROLE_COUNTRY)]
 class CountryController extends AdminBaseController
 {
     /**
@@ -45,7 +46,7 @@ class CountryController extends AdminBaseController
     #[CanView]
     public function listAction(): Response
     {
-        $grid = $this->countryGridFactory->create('ROLE_COUNTRY');
+        $grid = $this->countryGridFactory->create(CoreAdminRoleProvider::ROLE_COUNTRY);
 
         return $this->render('@ShopsysFramework/Admin/Content/Country/list.html.twig', [
             'gridView' => $grid->createView(),

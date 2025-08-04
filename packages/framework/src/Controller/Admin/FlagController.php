@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Controller\Admin;
 
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\ConfirmDelete\ConfirmDeleteResponseFactory;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\HttpFoundation\HttpMethod;
@@ -23,7 +24,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[ForRole('ROLE_FLAG')]
+#[ForRole(CoreAdminRoleProvider::ROLE_FLAG)]
 class FlagController extends AdminBaseController
 {
     /**
@@ -51,7 +52,7 @@ class FlagController extends AdminBaseController
     #[CanView]
     public function listAction(): Response
     {
-        $grid = $this->flagGridFactory->create('ROLE_FLAG');
+        $grid = $this->flagGridFactory->create(CoreAdminRoleProvider::ROLE_FLAG);
 
         return $this->render('@ShopsysFramework/Admin/Content/Flag/list.html.twig', [
             'gridView' => $grid->createView(),

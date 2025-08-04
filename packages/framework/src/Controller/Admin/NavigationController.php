@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Controller\Admin;
 
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Domain\AdminDomainTabsFacade;
 use Shopsys\FrameworkBundle\Component\Grid\Grid;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
@@ -24,7 +25,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[ForRole('ROLE_NAVIGATION')]
+#[ForRole(CoreAdminRoleProvider::ROLE_NAVIGATION)]
 class NavigationController extends AdminBaseController
 {
     /**
@@ -181,7 +182,7 @@ class NavigationController extends AdminBaseController
 
         $dataSource = new QueryBuilderDataSource($queryBuilder, 'ni.id');
 
-        $grid = $this->gridFactory->create('navigationItemsList', $dataSource, 'ROLE_NAVIGATION');
+        $grid = $this->gridFactory->create('navigationItemsList', $dataSource, CoreAdminRoleProvider::ROLE_NAVIGATION);
 
         $grid->addColumn('name', 'ni.name', t('Name'));
 

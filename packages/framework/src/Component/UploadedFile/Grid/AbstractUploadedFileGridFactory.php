@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Component\UploadedFile\Grid;
 
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Grid\DataSourceInterface;
 use Shopsys\FrameworkBundle\Component\Grid\Grid;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
@@ -24,7 +25,7 @@ class AbstractUploadedFileGridFactory
      */
     protected function createInstance(string $gridName, DataSourceInterface $dataSource): Grid
     {
-        $grid = $this->gridFactory->create($gridName, $dataSource, 'ROLE_FILES');
+        $grid = $this->gridFactory->create($gridName, $dataSource, CoreAdminRoleProvider::ROLE_FILES);
 
         $grid->enablePaging();
 

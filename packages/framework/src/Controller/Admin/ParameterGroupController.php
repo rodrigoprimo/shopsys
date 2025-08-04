@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Controller\Admin;
 
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Grid\Grid;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
@@ -25,7 +26,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[ForRole('ROLE_PARAMETER_GROUP')]
+#[ForRole(CoreAdminRoleProvider::ROLE_PARAMETER_GROUP)]
 class ParameterGroupController extends AdminBaseController
 {
     /**
@@ -171,7 +172,7 @@ class ParameterGroupController extends AdminBaseController
 
         $dataSource = new QueryBuilderDataSource($queryBuilder, 'pg.id');
 
-        $grid = $this->gridFactory->create('parameterGroupsList', $dataSource, 'ROLE_PARAMETER_GROUP');
+        $grid = $this->gridFactory->create('parameterGroupsList', $dataSource, CoreAdminRoleProvider::ROLE_PARAMETER_GROUP);
 
         $grid->addColumn('name', 'pgt.name', t('Name'));
         $grid->setDefaultOrder('pg.position');

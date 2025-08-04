@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Model\LanguageConstant;
 
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Grid\ArrayWithPaginationDataSource;
 use Shopsys\FrameworkBundle\Component\Grid\Grid;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
@@ -33,7 +34,7 @@ class LanguageConstantGridFactory
             ? $this->getTranslationsWithSearch($originalTranslations, $userTranslations, $locale, mb_strtolower($search))
             : $this->getTranslations($originalTranslations, $userTranslations, $locale);
 
-        $grid = $this->gridFactory->create('languageConstantList', new ArrayWithPaginationDataSource($translations, 'key'), 'ROLE_LANGUAGE_CONSTANTS');
+        $grid = $this->gridFactory->create('languageConstantList', new ArrayWithPaginationDataSource($translations, 'key'), CoreAdminRoleProvider::ROLE_LANGUAGE_CONSTANTS);
         $grid->setDefaultOrder('key');
         $grid->enablePaging();
 

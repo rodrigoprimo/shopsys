@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Shopsys\FrameworkBundle\Model\Blog\Article;
 
 use Doctrine\ORM\QueryBuilder;
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Grid\Grid;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
@@ -32,7 +33,7 @@ class BlogArticleGridFactory
     {
         $dataSource = new QueryBuilderDataSource($queryBuilder, 'ba.id');
 
-        $grid = $this->gridFactory->create('blog_article', $dataSource, 'ROLE_BLOG_ARTICLE');
+        $grid = $this->gridFactory->create('blog_article', $dataSource, CoreAdminRoleProvider::ROLE_BLOG_ARTICLE);
         $grid->setDefaultOrder('createdAt DESC');
         $grid->enablePaging();
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Controller\Admin;
 
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\HttpFoundation\HttpMethod;
 use Shopsys\FrameworkBundle\Component\Router\Security\Annotation\CsrfProtection;
 use Shopsys\FrameworkBundle\Component\Security\Attribute\CanCreate;
@@ -22,7 +23,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[ForRole('ROLE_TRANSPORT_AND_PAYMENT')]
+#[ForRole(CoreAdminRoleProvider::ROLE_TRANSPORT_AND_PAYMENT)]
 class TransportController extends AdminBaseController
 {
     /**
@@ -160,7 +161,7 @@ class TransportController extends AdminBaseController
     #[CanView]
     public function listAction(): Response
     {
-        $grid = $this->transportGridFactory->create('ROLE_TRANSPORT_AND_PAYMENT');
+        $grid = $this->transportGridFactory->create(CoreAdminRoleProvider::ROLE_TRANSPORT_AND_PAYMENT);
 
         return $this->render('@ShopsysFramework/Admin/Content/Transport/list.html.twig', [
             'gridView' => $grid->createView(),

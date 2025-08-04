@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Shopsys\FrameworkBundle\Model\PriceList;
 
 use Doctrine\ORM\QueryBuilder;
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Grid\DataSourceInterface;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
@@ -38,7 +39,7 @@ class PriceListGridFactory
     ): GridView {
         $dataSource = new QueryBuilderDataSource($queryBuilder, 'pl.id');
 
-        $grid = $this->gridFactory->create('priceList', $dataSource, 'ROLE_PRICE_LIST');
+        $grid = $this->gridFactory->create('priceList', $dataSource, CoreAdminRoleProvider::ROLE_PRICE_LIST);
 
         $grid->enablePaging();
         $grid->setDefaultOrder('lastUpdate', DataSourceInterface::ORDER_DESC);

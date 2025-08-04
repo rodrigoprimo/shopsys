@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Controller\Admin;
 
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Domain\AdminDomainTabsFacade;
 use Shopsys\FrameworkBundle\Component\FlashMessage\ErrorExtractor;
 use Shopsys\FrameworkBundle\Component\HttpFoundation\HttpMethod;
@@ -27,7 +28,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Throwable;
 
-#[ForRole('ROLE_MAIL_TEMPLATE')]
+#[ForRole(CoreAdminRoleProvider::ROLE_MAIL_TEMPLATE)]
 class MailController extends AdminBaseController
 {
     /**
@@ -61,7 +62,7 @@ class MailController extends AdminBaseController
     #[CanView]
     public function templateAction(): Response
     {
-        $grid = $this->mailTemplateGridFactory->create('ROLE_MAIL_TEMPLATE');
+        $grid = $this->mailTemplateGridFactory->create(CoreAdminRoleProvider::ROLE_MAIL_TEMPLATE);
 
         return $this->render('@ShopsysFramework/Admin/Content/Mail/list.html.twig', [
             'gridView' => $grid->createView(),

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Shopsys\FrameworkBundle\Controller\Admin;
 
 use Doctrine\ORM\QueryBuilder;
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Cache\InMemoryCache;
 use Shopsys\FrameworkBundle\Component\Domain\AdminDomainFilterTabsFacade;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
@@ -37,7 +38,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[ForRole('ROLE_ORDER')]
+#[ForRole(CoreAdminRoleProvider::ROLE_ORDER)]
 class OrderController extends AdminBaseController
 {
     protected const string ORDERS_LIST_FOR_GRID_CACHE_KEY = 'ORDERS_LIST_FOR_GRID_CACHE_KEY';
@@ -233,7 +234,7 @@ class OrderController extends AdminBaseController
             null,
         );
 
-        $grid = $this->gridFactory->create('orderList', $dataSource, 'ROLE_ORDER');
+        $grid = $this->gridFactory->create('orderList', $dataSource, CoreAdminRoleProvider::ROLE_ORDER);
         $grid->enablePaging();
         $grid->setDefaultOrder('created_at', DataSourceInterface::ORDER_DESC);
 

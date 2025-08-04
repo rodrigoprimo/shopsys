@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Shopsys\FrameworkBundle\Model\Store\ClosedDay\Grid;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Grid\Grid;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
 use Shopsys\FrameworkBundle\Component\Grid\QueryBuilderWithRowManipulatorDataSource;
@@ -56,7 +57,7 @@ class ClosedDayGridFactory
                     return $row;
                 },
             ),
-            'ROLE_CLOSED_DAYS',
+            CoreAdminRoleProvider::ROLE_CLOSED_DAYS,
         );
         $grid->enablePaging();
         $grid->setDefaultOrder('date');

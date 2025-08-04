@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Controller\Admin;
 
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\HttpFoundation\HttpMethod;
 use Shopsys\FrameworkBundle\Component\Router\Security\Annotation\CsrfProtection;
@@ -22,7 +23,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[ForRole('ROLE_PARAMETER')]
+#[ForRole(CoreAdminRoleProvider::ROLE_PARAMETER)]
 class ParameterController extends AdminBaseController
 {
     /**
@@ -46,7 +47,7 @@ class ParameterController extends AdminBaseController
     #[CanView]
     public function listAction(): Response
     {
-        $grid = $this->parameterGridFactory->create('ROLE_PARAMETER');
+        $grid = $this->parameterGridFactory->create(CoreAdminRoleProvider::ROLE_PARAMETER);
 
         return $this->render('@ShopsysFramework/Admin/Content/Parameter/list.html.twig', [
             'gridView' => $grid->createView(),

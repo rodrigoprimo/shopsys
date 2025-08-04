@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Controller\Admin;
 
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\ConfirmDelete\ConfirmDeleteResponseFactory;
 use Shopsys\FrameworkBundle\Component\HttpFoundation\HttpMethod;
 use Shopsys\FrameworkBundle\Component\Router\Security\Annotation\CsrfProtection;
@@ -23,7 +24,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[ForRole('ROLE_SALES_REPRESENTATIVE')]
+#[ForRole(CoreAdminRoleProvider::ROLE_SALES_REPRESENTATIVE)]
 class SalesRepresentativeController extends AdminBaseController
 {
     protected const int DISPLAYED_CUSTOMERS_WHILE_DELETING_SALES_REPRESENTATIVE_COUNT = 10;
@@ -53,7 +54,7 @@ class SalesRepresentativeController extends AdminBaseController
     #[CanView]
     public function listAction(): Response
     {
-        $grid = $this->salesRepresentativeGridFactory->create('ROLE_SALES_REPRESENTATIVE');
+        $grid = $this->salesRepresentativeGridFactory->create(CoreAdminRoleProvider::ROLE_SALES_REPRESENTATIVE);
 
         return $this->render('@ShopsysFramework/Admin/Content/SalesRepresentative/list.html.twig', [
             'gridView' => $grid->createView(),

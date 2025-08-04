@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Controller\Admin;
 
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Domain\AdminDomainTabsFacade;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
 use Shopsys\FrameworkBundle\Component\Grid\QueryBuilderDataSource;
@@ -23,7 +24,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[ForRole('ROLE_NOTIFICATION_BAR')]
+#[ForRole(CoreAdminRoleProvider::ROLE_NOTIFICATION_BAR)]
 class NotificationBarController extends AdminBaseController
 {
     /**
@@ -50,7 +51,7 @@ class NotificationBarController extends AdminBaseController
         $queryBuilder = $this->notificationBarFacade->getAllByDomainIdQueryBuilderForGrid($this->adminDomainTabsFacade->getSelectedDomainId());
         $dataSource = new QueryBuilderDataSource($queryBuilder, 'nb.id');
 
-        $grid = $this->gridFactory->create('NotificationBarList', $dataSource, 'ROLE_NOTIFICATION_BAR');
+        $grid = $this->gridFactory->create('NotificationBarList', $dataSource, CoreAdminRoleProvider::ROLE_NOTIFICATION_BAR);
 
         $grid->addColumn('visible', 'visibility', t('Visibility'), true)->setClassAttribute('table-col table-col-10');
         $grid->addColumn('text', 'nb.text', t('Text'));

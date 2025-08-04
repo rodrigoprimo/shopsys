@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Controller\Admin;
 
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
 use Shopsys\FrameworkBundle\Component\Grid\QueryBuilderDataSource;
 use Shopsys\FrameworkBundle\Component\HttpFoundation\HttpMethod;
@@ -24,7 +25,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[ForRole('ROLE_ADMINISTRATOR')]
+#[ForRole(CoreAdminRoleProvider::ROLE_ADMINISTRATOR)]
 class AdministratorRoleGroupController extends AdminBaseController
 {
     /**
@@ -51,7 +52,7 @@ class AdministratorRoleGroupController extends AdminBaseController
         $queryBuilder = $this->administratorRoleGroupFacade->getAllNotSystemManagedQueryBuilder();
         $dataSource = new QueryBuilderDataSource($queryBuilder, 'arg.id');
 
-        $grid = $this->gridFactory->create('administratorRoleGroupsList', $dataSource, 'ROLE_ADMINISTRATOR');
+        $grid = $this->gridFactory->create('administratorRoleGroupsList', $dataSource, CoreAdminRoleProvider::ROLE_ADMINISTRATOR);
         $grid->setDefaultOrder('name');
 
         $grid->addColumn('name', 'arg.name', t('Role name'), true);

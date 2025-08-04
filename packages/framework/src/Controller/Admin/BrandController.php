@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Shopsys\FrameworkBundle\Controller\Admin;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
 use Shopsys\FrameworkBundle\Component\Grid\QueryBuilderDataSource;
@@ -27,7 +28,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[ForRole('ROLE_BRAND')]
+#[ForRole(CoreAdminRoleProvider::ROLE_BRAND)]
 class BrandController extends AdminBaseController
 {
     /**
@@ -103,7 +104,7 @@ class BrandController extends AdminBaseController
         $queryBuilder = $this->entityManager->createQueryBuilder()->select('b')->from(Brand::class, 'b');
         $dataSource = new QueryBuilderDataSource($queryBuilder, 'b.id');
 
-        $grid = $this->gridFactory->create('brandList', $dataSource, 'ROLE_BRAND');
+        $grid = $this->gridFactory->create('brandList', $dataSource, CoreAdminRoleProvider::ROLE_BRAND);
         $grid->enablePaging();
         $grid->setDefaultOrder('name');
 

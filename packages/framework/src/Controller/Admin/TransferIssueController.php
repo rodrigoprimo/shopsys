@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Controller\Admin;
 
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
 use Shopsys\FrameworkBundle\Component\Grid\QueryBuilderDataSource;
 use Shopsys\FrameworkBundle\Component\Router\Security\Annotation\CsrfProtection;
@@ -20,7 +21,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[ForRole('ROLE_TRANSFER')]
+#[ForRole(CoreAdminRoleProvider::ROLE_TRANSFER)]
 class TransferIssueController extends AdminBaseController
 {
     /**
@@ -65,7 +66,7 @@ class TransferIssueController extends AdminBaseController
         }
         $dataSource = new QueryBuilderDataSource($queryBuilder, 'ti.id');
 
-        $grid = $this->gridFactory->create('transferIssueList', $dataSource, 'ROLE_TRANSFER');
+        $grid = $this->gridFactory->create('transferIssueList', $dataSource, CoreAdminRoleProvider::ROLE_TRANSFER);
         $grid->enablePaging();
         $grid->setDefaultOrder('createdAt DESC, id');
 

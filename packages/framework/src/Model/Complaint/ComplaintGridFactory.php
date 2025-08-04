@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Shopsys\FrameworkBundle\Model\Complaint;
 
 use Doctrine\ORM\QueryBuilder;
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Grid\DataSourceInterface;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
@@ -38,7 +39,7 @@ class ComplaintGridFactory
     ): GridView {
         $dataSource = new QueryBuilderDataSource($queryBuilder, 'cmp.id');
 
-        $grid = $this->gridFactory->create('complaintList', $dataSource, 'ROLE_COMPLAINT');
+        $grid = $this->gridFactory->create('complaintList', $dataSource, CoreAdminRoleProvider::ROLE_COMPLAINT);
 
         $grid->enablePaging();
         $grid->setDefaultOrder('created_at', DataSourceInterface::ORDER_DESC);

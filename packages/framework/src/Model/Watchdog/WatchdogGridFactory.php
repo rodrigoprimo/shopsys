@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Shopsys\FrameworkBundle\Model\Watchdog;
 
 use Doctrine\ORM\QueryBuilder;
+use Shopsys\AdministrationBundle\Component\Security\Role\CoreAdminRoleProvider;
 use Shopsys\FrameworkBundle\Component\Grid\DataSourceInterface;
 use Shopsys\FrameworkBundle\Component\Grid\GridFactory;
 use Shopsys\FrameworkBundle\Component\Grid\GridView;
@@ -35,7 +36,7 @@ class WatchdogGridFactory
     ): GridView {
         $dataSource = new QueryBuilderDataSource($queryBuilder, 'productId');
 
-        $grid = $this->gridFactory->create('watchdogList', $dataSource, 'ROLE_WATCHDOG');
+        $grid = $this->gridFactory->create('watchdogList', $dataSource, CoreAdminRoleProvider::ROLE_WATCHDOG);
 
         $grid->enablePaging();
         $grid->setDefaultOrder('createdAt', DataSourceInterface::ORDER_DESC);
@@ -63,7 +64,7 @@ class WatchdogGridFactory
     ): GridView {
         $dataSource = new QueryBuilderDataSource($queryBuilder, 'w.id');
 
-        $grid = $this->gridFactory->create('watchdogList', $dataSource, 'ROLE_WATCHDOG');
+        $grid = $this->gridFactory->create('watchdogList', $dataSource, CoreAdminRoleProvider::ROLE_WATCHDOG);
 
         $grid->enablePaging();
         $grid->setDefaultOrder('createdAt', DataSourceInterface::ORDER_DESC);
