@@ -26,7 +26,6 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\DependencyInjection\Attribute\TaggedIterator;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
-use Traversable;
 
 #[AsCommand(
     name: 'shopsys:rbac:roles',
@@ -68,7 +67,7 @@ class RolesCommand extends Command
             $this->hierarchyProviders[$provider->getTargetContext()] = $provider;
         }
 
-        $this->roleSectionsProvidersByContext = $roleSectionsProviders instanceof Traversable ? iterator_to_array($roleSectionsProviders) : $roleSectionsProviders;
+        $this->roleSectionsProvidersByContext = iterator_to_array($roleSectionsProviders);
     }
 
     #[Override]
