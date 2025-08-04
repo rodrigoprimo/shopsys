@@ -17,7 +17,6 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use Traversable;
 
 final class RolesType extends AbstractType
 {
@@ -37,7 +36,7 @@ final class RolesType extends AbstractType
         #[TaggedIterator('shopsys.role_section_provider', defaultIndexMethod: 'getTargetContext')]
         iterable $roleSectionsProviders = [],
     ) {
-        $this->roleSectionsProvidersByContext = $roleSectionsProviders instanceof Traversable ? iterator_to_array($roleSectionsProviders) : $roleSectionsProviders;
+        $this->roleSectionsProvidersByContext = iterator_to_array($roleSectionsProviders);
     }
 
     /**
