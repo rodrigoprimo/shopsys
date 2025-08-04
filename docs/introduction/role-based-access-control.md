@@ -196,6 +196,75 @@ You can also use Symfony's standard `AuthorizationCheckerInterface` for basic ro
 
 For complex access control logic, the system supports Symfony voters for custom authorization decisions.
 
+## How to Display Roles in Administration
+
+The platform provides the [RolesType](using-form-types.md#rolestype) form type for displaying and managing roles in administration forms. This form type renders an interactive grid of roles with permission checkboxes, making it easy for administrators to manage user permissions.
+
+### Organizing Roles into Sections
+
+When the `grouped` option is enabled (default), roles are organized into sections to improve usability and navigation. This is particularly useful when you have many roles in your system.
+
+#### Creating a Role Section Provider
+
+To organize roles into sections, create a custom role section provider:
+
+```php
+use Shopsys\FrameworkBundle\Component\Security\Role\Section\AbstractRoleSectionProvider;
+use Shopsys\FrameworkBundle\Component\Security\Role\Section\RoleSection;
+use Shopsys\FrameworkBundle\Component\Context\AdminContext;
+
+class AdminRoleSectionsProvider extends AbstractRoleSectionProvider
+{
+    public const string ORDERS_CUSTOMERS = 'orders_customers';
+    public const string PRODUCTS_CATALOG = 'products_catalog';
+    public const string MARKETING_PROMOTIONS = 'marketing_promotions';
+
+    protected function defineSections(): void
+    {
+        // Add sections with identifier, translatable name, priority (lower = first), and optional icon
+        $this->addSection(new RoleSection(self::ORDERS_CUSTOMERS, t('Orders & Customers'), 20, 'cart'));
+        $this->addSection(new RoleSection(self::PRODUCTS_CATALOG, t('Products & Catalog'), 30, 'tag'));
+        $this->addSection(new RoleSection(self::MARKETING_PROMOTIONS, t('Marketing & Promotions'), 40, 'light-bulb'));
+    }
+
+    public static function getTargetContext(): string
+    {
+        return AdminContext::class; // This provider handles admin context roles
+    }
+}
+```
+
+#### Assigning Roles to Sections
+
+When defining roles, assign them to appropriate sections:
+
+```php
+use Shopsys\FrameworkBundle\Component\Security\Role\Role;
+
+class CustomRoleProvider implements RoleProviderInterface
+{
+    public function getRoles(): array
+    {
+        return [
+            new Role(
+                'ROLE_ORDER',
+                t('Order management'),
+                AdminRoleSectionsProvider::ORDERS_CUSTOMERS, // Assign to section
+                [Permission::FULL]
+            ),
+            new Role(
+                'ROLE_PRODUCT',
+                t('Product management'),
+                AdminRoleSectionsProvider::PRODUCTS_CATALOG,
+                [Permission::VIEW, Permission::EDIT]
+            ),
+        ];
+    }
+}
+```
+
+Roles without an assigned section are automatically placed in the "Other" section with the lowest priority.
+
 ## Security Best Practices
 
 1. **Principle of least privilege** - Grant only the minimum permissions needed
