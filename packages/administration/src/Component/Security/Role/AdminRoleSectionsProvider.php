@@ -11,15 +11,15 @@ use Shopsys\FrameworkBundle\Component\Security\Role\Section\RoleSection;
 
 class AdminRoleSectionsProvider extends AbstractRoleSectionProvider
 {
-    public const SYSTEM = 'system';
-    public const ORDERS_CUSTOMERS = 'orders_customers';
-    public const PRODUCTS_CATALOG = 'products_catalog';
-    public const MARKETING_PROMOTIONS = 'marketing_promotions';
-    public const CONTENT_MANAGEMENT = 'content_management';
-    public const SETTINGS_CONFIGURATION = 'settings_configuration';
-    public const LEGAL_COMPLIANCE = 'legal_compliance';
-    public const SEO_MARKETING_TOOLS = 'seo_marketing_tools';
-    public const SYSTEM_TOOLS = 'system_tools';
+    public const string SYSTEM = 'system';
+    public const string ORDERS_CUSTOMERS = 'orders_customers';
+    public const string PRODUCTS_CATALOG = 'products_catalog';
+    public const string MARKETING_PROMOTIONS = 'marketing_promotions';
+    public const string CONTENT_MANAGEMENT = 'content_management';
+    public const string SETTINGS_CONFIGURATION = 'settings_configuration';
+    public const string LEGAL_COMPLIANCE = 'legal_compliance';
+    public const string SEO_MARKETING_TOOLS = 'seo_marketing_tools';
+    public const string SYSTEM_TOOLS = 'system_tools';
 
     #[Override]
     protected function defineSections(): void
