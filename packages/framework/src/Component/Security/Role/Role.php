@@ -10,8 +10,6 @@ use Webmozart\Assert\Assert;
 
 class Role
 {
-    protected bool $allowOverwrite = true;
-
     /**
      * @var \Shopsys\FrameworkBundle\Component\Security\Role\Permission[]
      */
@@ -34,10 +32,9 @@ class Role
         protected readonly string $constant,
         protected string $name,
         array $availablePermissions = [],
-        bool $allowOverwrite = true,
+        protected bool $allowOverwrite = true,
     ) {
-        $this->setAvailablePermissions($availablePermissions);
-        $this->setOverwritable($allowOverwrite);
+        $this->someCoolInternalSetterWithoutCheckName($availablePermissions);
     }
 
     /**
@@ -106,10 +103,7 @@ class Role
             throw new RoleCannotBeOverwrittenException($this);
         }
 
-        Assert::allIsInstanceOf($availablePermissions, Permission::class);
-
-        $this->expandedPermissions = Permission::expand($availablePermissions);
-        $this->highestLevelPermissions = Permission::getHighestLevelPermissions($availablePermissions);
+        $this->someCoolInternalSetterWithoutCheckName($availablePermissions);
     }
 
     /**
@@ -248,5 +242,16 @@ class Role
     public function getHighestLevelPermissions(): array
     {
         return $this->highestLevelPermissions;
+    }
+
+    /**
+     * @param array<\Shopsys\FrameworkBundle\Component\Security\Role\Permission> $availablePermissions
+     */
+    protected function someCoolInternalSetterWithoutCheckName(array $availablePermissions): void
+    {
+        Assert::allIsInstanceOf($availablePermissions, Permission::class);
+
+        $this->expandedPermissions = Permission::expand($availablePermissions);
+        $this->highestLevelPermissions = Permission::getHighestLevelPermissions($availablePermissions);
     }
 }
