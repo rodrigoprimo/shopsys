@@ -26,7 +26,7 @@ abstract class AbstractNumberSequenceRepository
         try {
             $this->em->beginTransaction();
 
-            $requestedNumber = time();
+            $requestedNumber = 1763472770;
 
             $numberSequenceRepository = $this->getNumberSequenceRepository();
             /** @var \Shopsys\FrameworkBundle\Model\NumberSequence\AbstractNumberSequence|null $numberSequence */

@@ -1277,4 +1277,9 @@ class Order
     {
         return !in_array($this->getPayment()->getType(), PaymentTypeEnum::INTERNAL_PAYMENTS, true);
     }
+
+    public function __toString(): string
+    {
+        return 'Order #' . $this->getNumber() . ' (ID: ' . $this->getId() . ')';
+    }
 }
