@@ -50,16 +50,14 @@ class OrderController extends AbstractCrudController
 
         $datagrid->actions()->update('delete', function (RowAction $action) {
             return $action
-                ->setDisabledMessage(function ($row) {
+                ->addCallback(function ($row, RowAction $action): void {
                     if ($row['number'] === '1763472779') {
-                        return 'This order is protected and cannot be deleted';
+                        $action->disableWithMessage('This order is protected and cannot be deleted');
                     }
 
                     if ($row['deleted'] === true) {
-                        return 'Order is already deleted';
+                        $action->disableWithMessage('Order is already deleted');
                     }
-
-                    return null;
                 });
         });
     }
