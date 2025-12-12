@@ -12,6 +12,8 @@ import { removeTokensFromCookies } from 'utils/auth/removeTokensFromCookies';
 import { setTokensToCookies } from 'utils/auth/setTokensToCookies';
 import { DomainConfigType } from 'utils/domain/domainConfig';
 
+const DEBUG_PREFIX = '[COOKIE-DEBUG]:AUTH-EXCHANGE';
+
 const isRefreshTokenMutation = (operation: Operation) => {
     return (
         operation.kind === 'mutation' &&
@@ -99,8 +101,17 @@ const refreshAuth = async (
     context?: GetServerSidePropsContext | NextPageContext,
 ): Promise<void> => {
     const { refreshToken } = getTokensFromCookies(domainConfig, context);
+
+    // Debug logging for SSP-3724: Cookie store reset analysis
+    console.log(`${DEBUG_PREFIX}:refreshAuth`, {
+        hasContext: !!context,
+        hasRefreshToken: !!refreshToken,
+        isClient: typeof window !== 'undefined',
+    });
+
     try {
         if (!refreshToken) {
+            console.warn(`${DEBUG_PREFIX}:refreshAuth - No refresh token, will reload`);
             if (typeof window !== 'undefined') {
                 window.location.reload();
             }
@@ -123,7 +134,17 @@ const willAuthError = (
 
     // If we have a refresh token but no access token, we should refresh
     // This handles the case where access token expired but backend returns 200 with null instead of 401
-    return !!refreshToken && !accessToken;
+    const willError = !!refreshToken && !accessToken;
+
+    // Debug logging for SSP-3724: Cookie store reset analysis
+    console.log(`${DEBUG_PREFIX}:willAuthError`, {
+        hasContext: !!context,
+        hasAccessToken: !!accessToken,
+        hasRefreshToken: !!refreshToken,
+        willError,
+    });
+
+    return willError;
 };
 
 export const getAuthExchangeOptions =

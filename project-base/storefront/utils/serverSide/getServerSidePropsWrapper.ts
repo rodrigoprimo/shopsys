@@ -4,6 +4,7 @@ import getT from 'next-translate/getT';
 import { RedisClientType, RedisFunctions, RedisModules, RedisScripts } from 'redis';
 import { SSRExchange, ssrExchange } from 'urql';
 import { CookiesStoreState, getCookiesStoreState } from 'utils/cookies/cookiesStore';
+import { logSSRCookieState } from 'utils/debug/cookieDebug';
 import { DomainConfigType, getDomainConfig } from 'utils/domain/domainConfig';
 
 export const getServerSidePropsWrapper =
@@ -19,6 +20,10 @@ export const getServerSidePropsWrapper =
     async (context: GetServerSidePropsContext) => {
         const domainConfig = getDomainConfig(context);
         const cookiesStoreState = getCookiesStoreState(domainConfig, context);
+
+        // Debug logging for SSP-3724: Cookie store reset analysis
+        logSSRCookieState(context, 'getServerSidePropsWrapper');
+
         const createRedisClient = (await import('redis')).createClient;
         const redisClient = createRedisClient({
             url: `redis://${process.env.REDIS_HOST}`,

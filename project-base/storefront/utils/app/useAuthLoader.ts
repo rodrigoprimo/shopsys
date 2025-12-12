@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { usePersistStore } from 'store/usePersistStore';
 import { useIsUserLoggedIn } from 'utils/auth/useIsUserLoggedIn';
 import { getCookieName } from 'utils/cookies/cookieNaming';
+import { logAuthStateMismatch, logClientCookieState } from 'utils/debug/cookieDebug';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getUrlWithoutGetParameters } from 'utils/parsing/getUrlWithoutGetParameters';
 import { getIsHttps } from 'utils/requestProtocol';
@@ -26,7 +27,13 @@ export const useAuthLoader = () => {
         const cookies = getCookies({ secure: getIsHttps() });
         const accessTokenName = getCookieName('accessToken', domainConfig.domainId);
         const refreshTokenName = getCookieName('refreshToken', domainConfig.domainId);
-        const isWithUserTokens = !!(cookies[accessTokenName] && cookies[refreshTokenName]);
+        const accessToken = cookies[accessTokenName] as string | undefined;
+        const refreshToken = cookies[refreshTokenName] as string | undefined;
+        const isWithUserTokens = !!(accessToken && refreshToken);
+
+        // Debug logging for SSP-3724: Cookie store reset analysis
+        logClientCookieState('useAuthLoader');
+        logAuthStateMismatch(isUserLoggedIn, isWithUserTokens, accessToken, refreshToken);
 
         if ((isUserLoggedIn && !isWithUserTokens) || (!isUserLoggedIn && isWithUserTokens)) {
             router.reload();
