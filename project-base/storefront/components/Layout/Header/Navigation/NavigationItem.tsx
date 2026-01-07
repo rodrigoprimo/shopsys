@@ -2,7 +2,6 @@ import { AnimateNavigationMenu } from 'components/Basic/Animations/AnimateNaviga
 import { ExtendedNextLink } from 'components/Basic/ExtendedNextLink/ExtendedNextLink';
 import { ArrowIcon } from 'components/Basic/Icon/ArrowIcon';
 import { NavigationItemColumn } from 'components/Layout/Header/Navigation/NavigationItemColumn';
-import { DEFAULT_SKELETON_TYPE } from 'config/constants';
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { TypeCategoriesByColumnFragment } from 'graphql/requests/navigation/fragments/CategoriesByColumnsFragment.generated';
 import { useState } from 'react';
@@ -22,9 +21,8 @@ export const NavigationItem: FC<NavigationItemProps> = ({ navigationItem, isAnim
     const hasChildren = !!navigationItem.categoriesByColumns.length;
     const isMenuOpenedDelayed = useDebounce(isMenuOpened && true, 200);
     const shouldReduceMotion = useReducedMotion();
-    const skeletonType = navigationItem.routeName
-        ? getPageTypeKey(navigationItem.routeName)
-        : getSkeletonTypeFromLink(navigationItem.link);
+    const skeletonType =
+        getPageTypeKey(navigationItem.routeName) ?? getSkeletonTypeFromLink(navigationItem.link);
 
     return (
         <li
@@ -76,7 +74,7 @@ export const NavigationItem: FC<NavigationItemProps> = ({ navigationItem, isAnim
                         <NavigationItemColumn
                             className="py-12"
                             columnCategories={navigationItem.categoriesByColumns}
-                            skeletonType={getPageTypeKey(navigationItem.routeName) || DEFAULT_SKELETON_TYPE}
+                            skeletonType={skeletonType}
                             onLinkClick={() => setIsMenuOpened(false)}
                         />
                     </AnimateNavigationMenu>

@@ -75,6 +75,12 @@ context('Smoke tests', () => {
             },
         },
         ['/cart']: { skip: true },
+        ['/catalog']: {
+            skip: false,
+            test: () => {
+                checktHeadlineText('Catalog');
+            },
+        },
         ['/contact-form']: {
             skip: false,
             test: () => {
