@@ -131,6 +131,10 @@ Those methods are used to enable or disable actions for the given entity.
 
 If you want for example to disable the `delete` action you can simply call `$config->disableAction(ActionType::DELETE)`.
 
+!!! note
+
+     You can only enable/disable actions that have a corresponding handler registered. More about handlers can be found in the [Handlers](../reference/handlers.md) reference.
+
 #### `disable(bool $disabled)`
 
 Fully disable the CRUD Controller that will not be accessible by the user.

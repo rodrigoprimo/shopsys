@@ -41,7 +41,6 @@ public function configure(CrudConfig $config): void
     $config
         ->setTitle(ActionType::LIST, t('Orders')) // Set the title of the list page
         ->setMenuSection('customers') // Set the menu section where the controller will be placed
-        ->disableAction(ActionType::DELETE) // You can disable some actions
     ;
 }
 ```
