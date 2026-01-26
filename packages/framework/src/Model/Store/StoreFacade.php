@@ -180,6 +180,15 @@ class StoreFacade
     }
 
     /**
+     * @param int $domainId
+     * @return int[]
+     */
+    public function getStoreCountsByDomainIdIndexedByStockId(int $domainId): array
+    {
+        return $this->storeRepository->getStoreCountsByDomainIdIndexedByStockId($domainId);
+    }
+
+    /**
      * @param \Shopsys\FrameworkBundle\Model\Store\OpeningHours\OpeningHoursData[] $openingHoursDataArray
      * @param \Shopsys\FrameworkBundle\Model\Store\Store $store
      * @return \Shopsys\FrameworkBundle\Model\Store\OpeningHours\OpeningHours[]
