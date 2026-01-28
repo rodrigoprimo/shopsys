@@ -26,10 +26,6 @@ class AdvancedSearchFacadeRegistry
         }
     }
 
-    /**
-     * @param string $type
-     * @return \Shopsys\FrameworkBundle\Model\AdvancedSearch\AbstractAdvancedSearchFacade
-     */
     public function get(string $type): AbstractAdvancedSearchFacade
     {
         return $this->facades[$type] ?? throw new InvalidArgumentException('Unknown type: ' . $type);

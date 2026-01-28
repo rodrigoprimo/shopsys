@@ -32,18 +32,12 @@ class ProductAdvancedSearchFacade extends AbstractAdvancedSearchFacade
         return $queryBuilder;
     }
 
-    /**
-     * @return string
-     */
     #[Override]
     protected function getDefaultFilterName(): string
     {
         return ProductNameFilter::NAME;
     }
 
-    /**
-     * @return string
-     */
     #[Override]
     public static function getEntityType(): string
     {

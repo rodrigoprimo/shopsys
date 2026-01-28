@@ -11,9 +11,6 @@ use Shopsys\FrameworkBundle\Model\Complaint\AdvancedSearch\ComplaintAdvancedSear
 
 abstract class AbstractComplaintContainsFilter extends AbstractAdvancedSearchFilter
 {
-    /**
-     * @return string
-     */
     abstract protected function getFieldName(): string;
 
     /**
