@@ -15,7 +15,7 @@ use Shopsys\FrameworkBundle\Model\Blog\Category\Exception\BlogCategoryDomainNotF
 use Shopsys\FrameworkBundle\Model\Localization\AbstractTranslatableEntity;
 
 /**
- * @method translation($locale = null): BlogCategoryTranslation
+ * @method \Shopsys\FrameworkBundle\Model\Blog\Category\BlogCategoryTranslation translation($locale = null)
  */
 #[ORM\Table(name: 'blog_categories')]
 #[ORM\Entity]

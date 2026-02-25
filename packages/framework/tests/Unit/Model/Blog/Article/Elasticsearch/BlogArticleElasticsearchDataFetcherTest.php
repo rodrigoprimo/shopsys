@@ -25,7 +25,7 @@ class BlogArticleElasticsearchDataFetcherTest extends TestCase
     public function testGetSingleResult(): void
     {
         $expectedBlogArticleData = $this->getBlogArticleDataDefaultValues();
-        $expectedBlogArticleData['id'] = '1';
+        $expectedBlogArticleData['id'] = 1;
 
         $mockedHits = $this->getMockedHits($expectedBlogArticleData);
         $mockedResultArray = $this->getMockedResultArray(1, $mockedHits);
@@ -52,7 +52,7 @@ class BlogArticleElasticsearchDataFetcherTest extends TestCase
         $expectedBlogArticleData1['id'] = '1';
 
         $expectedBlogArticleData2 = $this->getBlogArticleDataDefaultValues();
-        $expectedBlogArticleData2['id'] = '2';
+        $expectedBlogArticleData2['id'] = 2;
 
         $mockedHits = $this->getMockedHits($expectedBlogArticleData1, $expectedBlogArticleData2);
         $mockedResultArray = $this->getMockedResultArray(2, $mockedHits);
@@ -90,6 +90,7 @@ class BlogArticleElasticsearchDataFetcherTest extends TestCase
             'mainSlug' => '',
             'products' => [],
             'imageUrl' => null,
+            'status' => 'published',
         ];
     }
 

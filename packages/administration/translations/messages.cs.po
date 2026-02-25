@@ -163,6 +163,21 @@ msgstr "Opravdu?"
 msgid "Article"
 msgstr "Článek"
 
+msgid "Article is accessible via direct URL only, with noindex/nofollow."
+msgstr "Článek je přístupný pouze přes přímý odkaz, s noindex/nofollow."
+
+msgid "Article is fully visible on storefront."
+msgstr "Článek je plně viditelný na eshopu."
+
+msgid "Article is only visible in administration."
+msgstr "Článek je viditelný pouze v administraci."
+
+msgid "Article is published but not visible on storefront (missing name or category)."
+msgstr "Článek je publikován, ale není viditelný na eshopu (chybí název nebo kategorie)."
+
+msgid "Article will be visible from %date%."
+msgstr "Článek bude viditelný od %date%."
+
 msgid "Articles"
 msgstr "Články"
 
@@ -651,6 +666,9 @@ msgstr "Filtr domén"
 
 msgid "Download"
 msgstr "Stáhnout"
+
+msgid "Draft"
+msgstr "Rozpracováno"
 
 msgid "Drag your file here"
 msgstr "Zde přetáhněte svůj soubor"
@@ -1590,6 +1608,12 @@ msgstr "Promované produkty"
 
 msgid "Public access"
 msgstr "Veřejný přístup"
+
+msgid "Published"
+msgstr "Publikováno"
+
+msgid "Published (invisible)"
+msgstr "Publikováno (neviditelné)"
 
 msgid "Quantity"
 msgstr "Množství"

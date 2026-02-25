@@ -6,13 +6,18 @@ namespace Shopsys\FrameworkBundle\Model\Blog\Article;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
+use Psr\Clock\ClockInterface;
 use Shopsys\FrameworkBundle\Component\Domain\Config\DomainConfig;
+use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Image\ImageFacade;
 use Shopsys\FrameworkBundle\Component\Router\FriendlyUrl\FriendlyUrlFacade;
 use Shopsys\FrameworkBundle\Form\Admin\QuickSearch\QuickSearchFormData;
 use Shopsys\FrameworkBundle\Model\Blog\Article\Elasticsearch\BlogArticleExportScheduler;
+use Shopsys\FrameworkBundle\Model\Blog\Article\Exception\BlogArticleStatusNotFoundException;
+use Shopsys\FrameworkBundle\Model\Blog\Article\Exception\BlogArticleStatusTransitionException;
 use Shopsys\FrameworkBundle\Model\Blog\BlogVisibilityRecalculationScheduler;
 use Shopsys\FrameworkBundle\Model\Blog\Category\BlogCategory;
+use Symfony\Component\Workflow\WorkflowInterface;
 
 class BlogArticleFacade
 {
@@ -25,6 +30,9 @@ class BlogArticleFacade
         protected readonly ImageFacade $imageFacade,
         protected readonly BlogVisibilityRecalculationScheduler $blogVisibilityRecalculationScheduler,
         protected readonly BlogArticleExportScheduler $blogArticleExportScheduler,
+        protected readonly WorkflowInterface $blogArticlePublishingStateMachine,
+        protected readonly Domain $domain,
+        protected readonly ClockInterface $clock,
     ) {
     }
 
@@ -48,6 +56,8 @@ class BlogArticleFacade
         $blogArticle->setCategories($this->blogArticleBlogCategoryDomainFactory, $blogArticleData->blogCategoriesByDomainId);
         $blogArticle->createDomains($blogArticleData);
 
+        $this->applyStatusTransitions($blogArticle, $blogArticleData);
+
         $this->friendlyUrlFacade->createFriendlyUrls('front_blogarticle_detail', $blogArticle->getId(), $blogArticle->getNames());
 
         $this->imageFacade->manageImages($blogArticle, $blogArticleData->image);
@@ -65,6 +75,8 @@ class BlogArticleFacade
         $blogArticle = $this->blogArticleRepository->getById($blogArticleId);
         $blogArticle->edit($blogArticleData, $this->blogArticleBlogCategoryDomainFactory);
 
+        $this->applyStatusTransitions($blogArticle, $blogArticleData);
+
         $this->em->flush();
 
         $this->friendlyUrlFacade->saveUrlListFormData('front_blogarticle_detail', $blogArticle->getId(), $blogArticleData->urls);
@@ -78,6 +90,49 @@ class BlogArticleFacade
         $this->blogArticleExportScheduler->scheduleRowIdForImmediateExport($blogArticle->getId());
 
         return $blogArticle;
+    }
+
+    protected function applyStatusTransitions(
+        BlogArticle $blogArticle,
+        BlogArticleData $blogArticleData,
+    ): void {
+        foreach ($blogArticle->getDomains() as $blogArticleDomain) {
+            $domainConfig = $this->domain->getDomainConfigById($blogArticleDomain->getDomainId());
+            $desiredStatus = $blogArticleData->statuses[$domainConfig->getId()];
+
+            $marking = $this->blogArticlePublishingStateMachine->getMarking($blogArticleDomain);
+            $currentPlaces = $marking->getPlaces();
+            $currentStatus = array_key_first($currentPlaces);
+
+            if ($currentStatus === $desiredStatus) {
+                continue;
+            }
+
+            if ($desiredStatus === BlogArticleStatusEnum::STATUS_PUBLISHED && $blogArticleDomain->getPublishDate() === null) {
+                $blogArticleDomain->setPublishDate($this->clock->now());
+            }
+
+            $transitionName = match ($desiredStatus) {
+                BlogArticleStatusEnum::STATUS_PUBLISHED => BlogArticleTransitionEnum::TRANSITION_PUBLISH,
+                BlogArticleStatusEnum::STATUS_PREVIEW => BlogArticleTransitionEnum::TRANSITION_TO_PREVIEW,
+                BlogArticleStatusEnum::STATUS_DRAFT => BlogArticleTransitionEnum::TRANSITION_TO_DRAFT,
+                default => throw new BlogArticleStatusNotFoundException($desiredStatus),
+            };
+
+            if (!$this->blogArticlePublishingStateMachine->can($blogArticleDomain, $transitionName)) {
+                $blockerList = $this->blogArticlePublishingStateMachine->buildTransitionBlockerList($blogArticleDomain, $transitionName);
+
+                $messages = [];
+
+                foreach ($blockerList as $blocker) {
+                    $messages[] = $blocker->getMessage();
+                }
+
+                throw new BlogArticleStatusTransitionException($domainConfig->getName(), $messages);
+            }
+
+            $this->blogArticlePublishingStateMachine->apply($blogArticleDomain, $transitionName);
+        }
     }
 
     public function delete(int $blogArticleId): void

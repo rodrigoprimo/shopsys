@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Model\Blog\Article;
 
+use Doctrine\ORM\Query\Expr\Join;
 use Doctrine\ORM\QueryBuilder;
 use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Grid\Grid;
@@ -21,8 +22,15 @@ class BlogArticleGridFactory
     ) {
     }
 
-    public function create(QueryBuilder $queryBuilder): Grid
+    public function create(QueryBuilder $queryBuilder, ?int $selectedDomainId = null): Grid
     {
+        if ($selectedDomainId !== null) {
+            $queryBuilder
+                ->addSelect('bad.status AS domainStatus, bad.publishDate AS domainPublishDate, bad.visible AS domainVisible')
+                ->join('ba.domains', 'bad', Join::WITH, 'bad.domainId = :gridDomainId')
+                ->setParameter('gridDomainId', $selectedDomainId);
+        }
+
         $dataSource = $this->queryBuilderDataSourceFactory->create($queryBuilder, 'ba.id');
 
         $grid = $this->gridFactory->create('blog_article', $dataSource, AdminRoleConstant::ROLE_BLOG_ARTICLE);
@@ -30,6 +38,11 @@ class BlogArticleGridFactory
         $grid->enablePaging();
 
         $grid->addColumn('name', 'bat.name', t('Name'));
+
+        if ($selectedDomainId !== null) {
+            $grid->addColumn('status', 'domainStatus', t('Status'));
+        }
+
         $grid->addColumn('createdAt', 'ba.createdAt', t('Date of creation'));
 
         $grid->addEditActionColumn('admin_blogarticle_edit', ['id' => 'ba.id']);

@@ -163,6 +163,21 @@ msgstr ""
 msgid "Article"
 msgstr ""
 
+msgid "Article is accessible via direct URL only, with noindex/nofollow."
+msgstr ""
+
+msgid "Article is fully visible on storefront."
+msgstr ""
+
+msgid "Article is only visible in administration."
+msgstr ""
+
+msgid "Article is published but not visible on storefront (missing name or category)."
+msgstr ""
+
+msgid "Article will be visible from %date%."
+msgstr ""
+
 msgid "Articles"
 msgstr ""
 
@@ -650,6 +665,9 @@ msgid "Domain filter"
 msgstr ""
 
 msgid "Download"
+msgstr ""
+
+msgid "Draft"
 msgstr ""
 
 msgid "Drag your file here"
@@ -1589,6 +1607,12 @@ msgid "Promoted products"
 msgstr ""
 
 msgid "Public access"
+msgstr ""
+
+msgid "Published"
+msgstr ""
+
+msgid "Published (invisible)"
 msgstr ""
 
 msgid "Quantity"

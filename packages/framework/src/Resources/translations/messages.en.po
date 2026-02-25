@@ -274,6 +274,15 @@ msgstr ""
 msgid "Article data"
 msgstr ""
 
+msgid "Article is accessible via direct URL only, with noindex/nofollow."
+msgstr ""
+
+msgid "Article is fully visible on storefront."
+msgstr ""
+
+msgid "Article is only visible in administration."
+msgstr ""
+
 msgid "Articles in footer"
 msgstr ""
 
@@ -838,6 +847,9 @@ msgstr ""
 msgid "Date of publication"
 msgstr ""
 
+msgid "Date of publication must be defined."
+msgstr ""
+
 msgid "Date of registration and privacy policy agreement"
 msgstr ""
 
@@ -1130,6 +1142,9 @@ msgid "Done"
 msgstr ""
 
 msgid "Download file"
+msgstr ""
+
+msgid "Draft"
 msgstr ""
 
 msgid "Duplicate"
@@ -2041,6 +2056,9 @@ msgstr ""
 msgid "Name in the corresponding locale must be filled-in in order to display the file on the storefront"
 msgstr ""
 
+msgid "Name must be defined."
+msgstr ""
+
 msgid "Name prefix"
 msgstr ""
 
@@ -2743,6 +2761,9 @@ msgstr ""
 msgid "Public holidays are taken into account when calculating the order withdrawal deadline."
 msgstr ""
 
+msgid "Published"
+msgstr ""
+
 msgid "QR code"
 msgstr ""
 
@@ -3383,6 +3404,9 @@ msgid "Unable to add"
 msgstr ""
 
 msgid "Unable to add product"
+msgstr ""
+
+msgid "Unable to change status for domain %name%:"
 msgstr ""
 
 msgid "Unable to deliver SMS"

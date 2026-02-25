@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Shopsys\FrameworkBundle\Model\Blog\Article\Elasticsearch;
 
+use DateTimeInterface;
 use Shopsys\FrameworkBundle\Component\Elasticsearch\AbstractFilterQuery;
+use Shopsys\FrameworkBundle\Model\Blog\Article\BlogArticleStatusEnum;
 use Shopsys\FrameworkBundle\Model\Blog\Category\BlogCategory;
 
 class FilterQuery extends AbstractFilterQuery
@@ -50,6 +52,63 @@ class FilterQuery extends AbstractFilterQuery
         $clone->filters[] = [
             'term' => [
                 'categories' => $blogCategory->getId(),
+            ],
+        ];
+
+        return $clone;
+    }
+
+    public function filterByPublishDateUpToNow(DateTimeInterface $now): static
+    {
+        $clone = clone $this;
+        $clone->filters[] = [
+            'range' => [
+                'publishDate' => [
+                    'lte' => $now->format('Y-m-d H:i:s'),
+                ],
+            ],
+        ];
+
+        return $clone;
+    }
+
+    public function filterByStatus(string $status): static
+    {
+        $clone = clone $this;
+        $clone->filters[] = [
+            'term' => [
+                'status' => $status,
+            ],
+        ];
+
+        return $clone;
+    }
+
+    public function excludePublishedWithFutureDate(DateTimeInterface $now): static
+    {
+        $clone = clone $this;
+        $clone->filters[] = [
+            'bool' => [
+                'must_not' => [
+                    [
+                        'bool' => [
+                            'must' => [
+                                [
+                                    'term' => [
+                                        'status' => BlogArticleStatusEnum::STATUS_PUBLISHED,
+                                    ],
+                                ],
+                                [
+                                    'range' => [
+                                        'publishDate' => [
+                                            'gt' => $now->format('Y-m-d H:i:s'),
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
             ],
         ];
 

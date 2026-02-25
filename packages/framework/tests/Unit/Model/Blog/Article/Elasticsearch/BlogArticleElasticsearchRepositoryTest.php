@@ -12,6 +12,7 @@ use Shopsys\FrameworkBundle\Model\Blog\Article\Elasticsearch\BlogArticleElastics
 use Shopsys\FrameworkBundle\Model\Blog\Article\Elasticsearch\BlogArticleElasticsearchRepository;
 use Shopsys\FrameworkBundle\Model\Blog\Article\Elasticsearch\FilterQueryFactory;
 use Shopsys\FrameworkBundle\Model\Blog\Article\Exception\BlogArticleNotFoundException;
+use Symfony\Component\Clock\MockClock;
 
 class BlogArticleElasticsearchRepositoryTest extends TestCase
 {
@@ -32,6 +33,7 @@ class BlogArticleElasticsearchRepositoryTest extends TestCase
             $filterQueryFactoryStub,
             $blogArticleElasticsearchDataFetcherStub,
             new TransformStringHelper(),
+            new MockClock(),
         );
         $this->expectException(BlogArticleNotFoundException::class);
     }

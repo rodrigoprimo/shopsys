@@ -4,6 +4,14 @@
     {{ value|nameWithFallbackOnEmpty }}
 {% endblock %}
 
+{% block grid_value_cell_id_status %}
+    {% include '@ShopsysAdministration/content/blog/article/statusBadge.html.twig' with {
+        status: row.domainStatus|default(null),
+        publishDate: row.domainPublishDate|default(null),
+        visible: row.domainVisible|default(false),
+    } only %}
+{% endblock %}
+
 {% block grid_no_data %}
     {{ 'No blog articles found.'|trans }}
 {% endblock %}

@@ -105,6 +105,21 @@ textarea.form-control.is-invalid {
     padding: 1.1rem;
 }
 
+.dropdown-toggle--with-badge {
+    > .badge {
+        margin-right: 10px;
+    }
+
+    &.btn-link:hover,
+    &.btn-link:focus-visible {
+        text-decoration: none;
+
+        .dropdown-toggle__label {
+            text-decoration: underline;
+        }
+    }
+}
+
 @media (min-width: 768px) {
     .fixed-alert {
         width: 500px;
