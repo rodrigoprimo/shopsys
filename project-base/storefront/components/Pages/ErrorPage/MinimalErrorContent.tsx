@@ -36,7 +36,7 @@ export const MinimalErrorContent: FC<MinimalErrorContentProps> = ({ statusCode, 
 
             {/* Page shell — two-tone brand glow on white, plus subtle dot grid */}
             <div
-                className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background-default"
+                className="bg-background-default relative flex min-h-screen items-center justify-center overflow-hidden"
                 style={{
                     backgroundImage:
                         'radial-gradient(ellipse 70% 50% at 15% 100%, rgba(0,154,255,0.07) 0%, transparent 60%),' +
@@ -55,10 +55,9 @@ export const MinimalErrorContent: FC<MinimalErrorContentProps> = ({ statusCode, 
 
                 {/* Centred card */}
                 <div className="relative z-10 w-full max-w-md px-8 py-16 text-center">
-
                     {/* Status code — brand-gradient fill */}
                     <div
-                        className="font-secondary mb-3 select-none font-black leading-none tracking-tighter"
+                        className="font-secondary mb-3 leading-none font-black tracking-tighter select-none"
                         style={{
                             fontSize: 'clamp(96px, 18vw, 168px)',
                             background: 'linear-gradient(135deg, #009aff 0%, #01beb0 100%)',
@@ -83,7 +82,7 @@ export const MinimalErrorContent: FC<MinimalErrorContentProps> = ({ statusCode, 
 
                     {/* Heading */}
                     <h1
-                        className="font-secondary mb-3 text-2xl font-semibold text-text-default lg:text-3xl"
+                        className="font-secondary text-text-default mb-3 text-2xl font-semibold lg:text-3xl"
                         style={{ animation: 'animateIn 0.5s ease 0.2s both' }}
                     >
                         {is404 ? 'Page Not Found' : 'Something Went Wrong'}
@@ -91,7 +90,7 @@ export const MinimalErrorContent: FC<MinimalErrorContentProps> = ({ statusCode, 
 
                     {/* Sub-copy */}
                     <p
-                        className="mb-10 text-sm leading-relaxed text-text-less lg:text-base"
+                        className="text-text-less mb-10 text-sm leading-relaxed lg:text-base"
                         style={{ animation: 'animateIn 0.5s ease 0.3s both' }}
                     >
                         {is404
@@ -104,7 +103,7 @@ export const MinimalErrorContent: FC<MinimalErrorContentProps> = ({ statusCode, 
                         <a
                             href="/"
                             className={twMergeCustom(
-                                'inline-flex items-center gap-2 rounded-button px-8 py-3',
+                                'rounded-button inline-flex items-center gap-2 px-8 py-3',
                                 'bg-background-accent text-text-inverted',
                                 'hover:bg-background-accent-more',
                                 'text-sm font-medium transition-colors duration-200',
@@ -131,11 +130,11 @@ export const MinimalErrorContent: FC<MinimalErrorContentProps> = ({ statusCode, 
                         <div
                             style={{ animation: 'animateIn 0.5s ease 0.5s both' }}
                             className={twMergeCustom(
-                                'mt-10 rounded-md border border-border-default bg-background-more p-4 text-left',
-                                'font-mono text-xs text-text-less break-all whitespace-pre-wrap',
+                                'border-border-default bg-background-more mt-10 rounded-md border p-4 text-left',
+                                'text-text-less font-mono text-xs break-all whitespace-pre-wrap',
                             )}
                         >
-                            <p className="mb-2 text-xxs font-semibold uppercase tracking-widest text-text-less">
+                            <p className="text-xxs text-text-less mb-2 font-semibold tracking-widest uppercase">
                                 Debug information
                             </p>
                             {formattedError}
