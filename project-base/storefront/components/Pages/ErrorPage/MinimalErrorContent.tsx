@@ -31,33 +31,113 @@ export const MinimalErrorContent: FC<MinimalErrorContentProps> = ({ statusCode, 
     return (
         <>
             <Head>
-                <title>{is404 ? 'Page Not Found' : 'Error'}</title>
+                <title>{is404 ? 'Page Not Found' : 'Server Error'}</title>
             </Head>
-            <div className="bg-background-body flex min-h-screen items-center justify-center font-sans">
-                <div className="max-w-lg p-8 text-center">
-                    <div className="mb-4 text-8xl font-bold text-red-500">{statusCode}</div>
-                    <h1 className="mb-2 text-2xl font-semibold">{is404 ? 'Page Not Found' : 'Something went wrong'}</h1>
-                    <p className="text-text-secondary mb-8">
+
+            {/* Page shell — two-tone brand glow on white, plus subtle dot grid */}
+            <div
+                className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background-default"
+                style={{
+                    backgroundImage:
+                        'radial-gradient(ellipse 70% 50% at 15% 100%, rgba(0,154,255,0.07) 0%, transparent 60%),' +
+                        'radial-gradient(ellipse 70% 50% at 85% 0%,  rgba(1,190,176,0.07) 0%, transparent 60%)',
+                }}
+            >
+                {/* Dot grid */}
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                        backgroundImage: 'radial-gradient(circle, #e1e6ef 1px, transparent 1px)',
+                        backgroundSize: '28px 28px',
+                    }}
+                />
+
+                {/* Centred card */}
+                <div className="relative z-10 w-full max-w-md px-8 py-16 text-center">
+
+                    {/* Status code — brand-gradient fill */}
+                    <div
+                        className="font-secondary mb-3 select-none font-black leading-none tracking-tighter"
+                        style={{
+                            fontSize: 'clamp(96px, 18vw, 168px)',
+                            background: 'linear-gradient(135deg, #009aff 0%, #01beb0 100%)',
+                            WebkitBackgroundClip: 'text',
+                            WebkitTextFillColor: 'transparent',
+                            backgroundClip: 'text',
+                            animation: 'animateIn 0.5s ease both',
+                        }}
+                    >
+                        {statusCode}
+                    </div>
+
+                    {/* Gradient rule */}
+                    <div
+                        aria-hidden="true"
+                        className="mx-auto mb-8 h-0.5 w-12 rounded-full"
+                        style={{
+                            background: 'linear-gradient(90deg, #009aff, #01beb0)',
+                            animation: 'animateIn 0.5s ease 0.1s both',
+                        }}
+                    />
+
+                    {/* Heading */}
+                    <h1
+                        className="font-secondary mb-3 text-2xl font-semibold text-text-default lg:text-3xl"
+                        style={{ animation: 'animateIn 0.5s ease 0.2s both' }}
+                    >
+                        {is404 ? 'Page Not Found' : 'Something Went Wrong'}
+                    </h1>
+
+                    {/* Sub-copy */}
+                    <p
+                        className="mb-10 text-sm leading-relaxed text-text-less lg:text-base"
+                        style={{ animation: 'animateIn 0.5s ease 0.3s both' }}
+                    >
                         {is404
                             ? "We couldn't find the page you're looking for."
-                            : 'Please try again later or contact support.'}
+                            : 'An unexpected error occurred on our end. Please try again later or contact our support team.'}
                     </p>
-                    <a
-                        href="/"
-                        className={twMergeCustom(
-                            'bg-background-accent text-text-inverted hover:bg-background-accent-less',
-                            'inline-block rounded-md px-6 py-3 font-medium',
-                        )}
-                    >
-                        Back to Home
-                    </a>
-                    {showDebugInfo && formattedError && (
-                        <div
+
+                    {/* CTA button */}
+                    <div style={{ animation: 'animateIn 0.5s ease 0.4s both' }}>
+                        <a
+                            href="/"
                             className={twMergeCustom(
-                                'border-border-primary bg-background-main mt-8 rounded-md border p-4 text-left',
-                                'font-mono text-xs break-all whitespace-pre-wrap',
+                                'inline-flex items-center gap-2 rounded-button px-8 py-3',
+                                'bg-background-accent text-text-inverted',
+                                'hover:bg-background-accent-more',
+                                'text-sm font-medium transition-colors duration-200',
                             )}
                         >
+                            <svg
+                                aria-hidden="true"
+                                fill="none"
+                                height="14"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth="2.5"
+                                viewBox="0 0 14 14"
+                                width="14"
+                            >
+                                <path d="M9 11L5 7L9 3" stroke="currentColor" />
+                            </svg>
+                            Back to Shop
+                        </a>
+                    </div>
+
+                    {/* Debug panel */}
+                    {showDebugInfo && formattedError && (
+                        <div
+                            style={{ animation: 'animateIn 0.5s ease 0.5s both' }}
+                            className={twMergeCustom(
+                                'mt-10 rounded-md border border-border-default bg-background-more p-4 text-left',
+                                'font-mono text-xs text-text-less break-all whitespace-pre-wrap',
+                            )}
+                        >
+                            <p className="mb-2 text-xxs font-semibold uppercase tracking-widest text-text-less">
+                                Debug information
+                            </p>
                             {formattedError}
                         </div>
                     )}
