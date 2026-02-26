@@ -821,6 +821,9 @@ services:
             - '@fos_ck_editor.configuration'
             - '@fos_ck_editor.twig_extension'
 
+    Symfony\Bridge\Doctrine\Middleware\Debug\DebugDataHolder:
+        alias: doctrine.debug_data_holder
+
     # Define RedirectController explicitly to prevent creating it on-the-fly
     # when redirecting (it causes unnecessary container rebuild).
     # ContainerControllerResolver fetch RedirectController from container, therefore it must be a public service

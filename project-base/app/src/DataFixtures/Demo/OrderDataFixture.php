@@ -836,6 +836,8 @@ class OrderDataFixture extends AbstractReferenceFixture implements DependentFixt
 
         $order = $this->placeOrderFacade->createOrderOnly($orderData);
 
+        $this->debugDataHolder->reset();
+
         $referenceName = self::ORDER_PREFIX . $order->getId();
         $this->addReference($referenceName, $order);
 

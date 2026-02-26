@@ -5,9 +5,8 @@ declare(strict_types=1);
 namespace Shopsys\FrameworkBundle\Component\DataFixture;
 
 use Doctrine\Common\DataFixtures\FixtureInterface;
-use Doctrine\DBAL\Driver\Middleware as MiddlewareInterface;
-use Doctrine\DBAL\Logging\Middleware as LoggingMiddleware;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bridge\Doctrine\Middleware\Debug\DebugDataHolder;
 use Symfony\Contracts\Service\Attribute\Required;
 
 abstract class AbstractReferenceFixture implements FixtureInterface
@@ -16,14 +15,18 @@ abstract class AbstractReferenceFixture implements FixtureInterface
 
     protected DomainsForDataFixtureProvider $domainsForDataFixtureProvider;
 
+    protected DebugDataHolder $debugDataHolder;
+
     #[Required]
-    public function removeLoggingMiddlewareFromEntityManager(EntityManagerInterface $entityManager): void
+    public function autowireDebugDataHolder(DebugDataHolder $debugDataHolder): void
     {
-        $middlewaresWithoutLoggingMiddleware = array_values(array_filter(
-            $entityManager->getConnection()->getConfiguration()->getMiddlewares(),
-            fn (MiddlewareInterface $middleware) => !($middleware instanceof LoggingMiddleware),
-        ));
-        $entityManager->getConnection()->getConfiguration()->setMiddlewares($middlewaresWithoutLoggingMiddleware);
+        $this->debugDataHolder = $debugDataHolder;
+    }
+
+    #[Required]
+    public function disableLoggingForEntityManager(EntityManagerInterface $entityManager): void
+    {
+        $this->debugDataHolder->reset();
         $entityManager->clear();
     }
 
