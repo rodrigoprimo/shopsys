@@ -27,7 +27,7 @@ class Version20260208091423 extends AbstractMigration implements CdnAwareInterfa
     #[Override]
     public function up(Schema $schema): void
     {
-        $this->sql('UPDATE setting_values SET value = :value WHERE name = :name AND domain_id = :domainId AND value = :oldValue', [
+        $this->sqlStatement('UPDATE setting_values SET value = :value WHERE name = :name AND domain_id = :domainId AND value = :oldValue', [
             'value' => $this->getDefaultCspHeaderValue(),
             'name' => 'cspHeader',
             'domainId' => 0,

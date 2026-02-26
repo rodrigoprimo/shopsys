@@ -13,7 +13,7 @@ class Version20260218113000 extends AbstractMigration
     #[Override]
     public function up(Schema $schema): void
     {
-        $this->sql(
+        $this->sqlStatement(
             "UPDATE setting_values
                 SET value = TRIM(REGEXP_REPLACE(value, E'[[:space:]]*[\\r\\n]+[[:space:]]*', ' ', 'g'))
                 WHERE name = :name

@@ -26,7 +26,7 @@ abstract class AbstractMigration extends DoctrineAbstractMigration
     #[Override]
     protected function addSql(string $sql, array $params = [], array $types = []): void
     {
-        $message = 'Calling method "addSql" is not allowed. Use "sql" method instead';
+        $message = 'Calling method "addSql" is not allowed. Use "sql" for SELECT queries or "sqlStatement" for DDL/DML';
 
         throw new MethodIsNotAllowedException($message);
     }
@@ -36,6 +36,20 @@ abstract class AbstractMigration extends DoctrineAbstractMigration
         $this->sqlQueries[] = new Query($query, $params, $types);
 
         return $this->connection->executeQuery($query, $params, $types, $qcp);
+    }
+
+    /**
+     * Executes a DDL/DML statement (CREATE, ALTER, DROP, INSERT, UPDATE, DELETE).
+     * Use sql() for SELECT queries that return result sets.
+     *
+     * @param array<string, mixed> $params
+     * @param array<string, string> $types
+     */
+    public function sqlStatement(string $query, array $params = [], array $types = []): int|string
+    {
+        $this->sqlQueries[] = new Query($query, $params, $types);
+
+        return $this->connection->executeStatement($query, $params, $types);
     }
 
     /**
@@ -74,7 +88,7 @@ abstract class AbstractMigration extends DoctrineAbstractMigration
 
         if (!$isAppMigrationNotInstalled) {
             $appMigrationVersion = $this->prefixAppMigrationVersion($version);
-            $this->sql(
+            $this->sqlStatement(
                 'DELETE FROM migrations WHERE version = :version;',
                 ['version' => $appMigrationVersion],
             );

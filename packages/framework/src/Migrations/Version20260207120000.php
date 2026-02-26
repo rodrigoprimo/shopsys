@@ -26,7 +26,7 @@ class Version20260207120000 extends AbstractMigration
                 continue;
             }
 
-            $this->sql(
+            $this->sqlStatement(
                 'DELETE FROM friendly_urls WHERE domain_id = :domainId AND slug = :slug',
                 [
                     'domainId' => $row['domain_id'],
@@ -34,7 +34,7 @@ class Version20260207120000 extends AbstractMigration
                 ],
             );
 
-            $this->sql(
+            $this->sqlStatement(
                 'INSERT INTO friendly_urls (domain_id, slug, route_name, entity_id, main, redirect_to, redirect_code, last_modification)
                  VALUES (:domainId, :slug, :routeName, :entityId, :main, :redirectTo, :redirectCode, :lastModification)
                  ON CONFLICT DO NOTHING',
