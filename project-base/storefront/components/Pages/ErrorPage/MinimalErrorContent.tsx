@@ -27,6 +27,7 @@ const formatErrorForDisplay = (err: string): string => {
 export const MinimalErrorContent: FC<MinimalErrorContentProps> = ({ statusCode, err, showDebugInfo }) => {
     const is404 = statusCode === 404;
     const formattedError = err ? formatErrorForDisplay(err) : undefined;
+    const shouldShowDebugInfo = showDebugInfo && process.env.NODE_ENV !== 'production';
 
     return (
         <>
@@ -126,7 +127,7 @@ export const MinimalErrorContent: FC<MinimalErrorContentProps> = ({ statusCode, 
                     </div>
 
                     {/* Debug panel */}
-                    {showDebugInfo && formattedError && (
+                    {shouldShowDebugInfo && formattedError && (
                         <div
                             style={{ animation: 'animateIn 0.5s ease 0.5s both' }}
                             className={twMergeCustom(
