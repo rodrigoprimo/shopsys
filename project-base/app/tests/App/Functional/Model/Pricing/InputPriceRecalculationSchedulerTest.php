@@ -180,8 +180,10 @@ class InputPriceRecalculationSchedulerTest extends TransactionFunctionalTestCase
 
         $this->inputPriceRecalculationScheduler->onKernelResponse($responseEvent);
 
-        $this->em->refresh($payment);
-        $this->em->refresh($transport);
+        /** @var \App\Model\Payment\Payment $payment */
+        $payment = $this->em->find(get_class($payment), $payment->getId());
+        /** @var \App\Model\Transport\Transport $transport */
+        $transport = $this->em->find(get_class($transport), $transport->getId());
 
         $this->assertThat($payment->getPrice(Domain::FIRST_DOMAIN_ID)->getPrice(), new IsMoneyEqual($expectedPrice));
         $this->assertThat($transport->getLowestPriceOnDomain(Domain::FIRST_DOMAIN_ID)->getPrice(), new IsMoneyEqual($expectedPrice));
