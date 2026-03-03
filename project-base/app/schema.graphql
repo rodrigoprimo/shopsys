@@ -9,8 +9,12 @@ input AddNewCustomerUserDataInput {
   newsletterSubscription: Boolean!
   "Customer user role group uuid."
   roleGroupUuid: Uuid!
-  "The customer's telephone number"
-  telephone: String!
+  "The customer's telephone number without prefix"
+  telephoneNumber: String
+  "The customer's telephone prefix"
+  telephonePrefix: String
+  "The customer's telephone prefix country code in ISO 3166-1 alpha-2"
+  telephonePrefixCountryCode: String
 }
 
 input AddOrderItemsToCartInput {
@@ -251,6 +255,12 @@ interface BaseCustomerUser {
   street: String
   "Phone number"
   telephone: String
+  "Phone number without prefix"
+  telephoneNumber: String
+  "Phone prefix"
+  telephonePrefix: String
+  "Phone prefix country code in ISO 3166-1 alpha-2"
+  telephonePrefixCountryCode: String
   "UUID"
   uuid: Uuid!
 }
@@ -622,8 +632,12 @@ input ChangePersonalDataInput {
   lastName: String!
   "Whether customer user should receive newsletters or not"
   newsletterSubscription: Boolean!
-  "The customer's telephone number"
-  telephone: String!
+  "The customer's telephone number without prefix"
+  telephoneNumber: String
+  "The customer's telephone prefix"
+  telephonePrefix: String
+  "The customer's telephone prefix country code in ISO 3166-1 alpha-2"
+  telephonePrefixCountryCode: String
 }
 
 input ChangeTransportInCartInput {
@@ -676,6 +690,12 @@ type CompanyCustomerUser implements BaseCustomerUser {
   street: String
   "Phone number"
   telephone: String
+  "Phone number without prefix"
+  telephoneNumber: String
+  "Phone prefix"
+  telephonePrefix: String
+  "Phone prefix country code in ISO 3166-1 alpha-2"
+  telephonePrefixCountryCode: String
   "UUID"
   uuid: Uuid!
 }
@@ -894,6 +914,12 @@ type CurrentCompanyCustomerUser implements BaseCustomerUser & CurrentCustomerUse
   street: String
   "Phone number"
   telephone: String
+  "Phone number without prefix"
+  telephoneNumber: String
+  "Phone prefix"
+  telephonePrefix: String
+  "Phone prefix country code in ISO 3166-1 alpha-2"
+  telephonePrefixCountryCode: String
   "UUID"
   uuid: Uuid!
 }
@@ -935,6 +961,12 @@ interface CurrentCustomerUser {
   street: String
   "Phone number"
   telephone: String
+  "Phone number without prefix"
+  telephoneNumber: String
+  "Phone prefix"
+  telephonePrefix: String
+  "Phone prefix country code in ISO 3166-1 alpha-2"
+  telephonePrefixCountryCode: String
   "UUID"
   uuid: Uuid!
 }
@@ -976,6 +1008,12 @@ type CurrentRegularCustomerUser implements BaseCustomerUser & CurrentCustomerUse
   street: String
   "Phone number"
   telephone: String
+  "Phone number without prefix"
+  telephoneNumber: String
+  "Phone prefix"
+  telephonePrefix: String
+  "Phone prefix country code in ISO 3166-1 alpha-2"
+  telephonePrefixCountryCode: String
   "UUID"
   uuid: Uuid!
 }
@@ -1020,6 +1058,12 @@ type DeliveryAddress {
   street: String
   "Delivery address telephone"
   telephone: String
+  "Delivery address phone number without prefix"
+  telephoneNumber: String
+  "Delivery address phone prefix"
+  telephonePrefix: String
+  "Delivery address phone prefix country code in ISO 3166-1 alpha-2"
+  telephonePrefixCountryCode: String
   "UUID"
   uuid: Uuid!
 }
@@ -1039,8 +1083,12 @@ input DeliveryAddressInput {
   postcode: String!
   "Delivery address street name"
   street: String!
-  "Delivery address telephone"
-  telephone: String = null
+  "Delivery address telephone number without prefix"
+  telephoneNumber: String = null
+  "Delivery address telephone prefix"
+  telephonePrefix: String = null
+  "Delivery address telephone prefix country code in ISO 3166-1 alpha-2"
+  telephonePrefixCountryCode: String = null
   "UUID"
   uuid: Uuid = null
 }
@@ -1056,8 +1104,12 @@ input EditCustomerUserPersonalDataInput {
   newsletterSubscription: Boolean!
   "Customer user role group uuid."
   roleGroupUuid: Uuid!
-  "The customer's telephone number"
-  telephone: String!
+  "The customer's telephone number without prefix"
+  telephoneNumber: String
+  "The customer's telephone prefix"
+  telephonePrefix: String
+  "The customer's telephone prefix country code in ISO 3166-1 alpha-2"
+  telephonePrefixCountryCode: String
 }
 
 "Represents a downloadable file"
@@ -1520,6 +1572,12 @@ type Order {
   deliveryStreet: String
   "Contact telephone number for delivery"
   deliveryTelephone: String
+  "Contact telephone number for delivery without prefix"
+  deliveryTelephoneNumber: String
+  "Contact telephone prefix for delivery"
+  deliveryTelephonePrefix: String
+  "Contact telephone prefix country code for delivery in ISO 3166-1 alpha-2"
+  deliveryTelephonePrefixCountryCode: String
   "The customer's email address"
   email: String!
   "The customer's first name"
@@ -1562,6 +1620,12 @@ type Order {
   street: String!
   "The customer's telephone number"
   telephone: String!
+  "The customer's telephone number without prefix"
+  telephoneNumber: String
+  "The customer's telephone prefix"
+  telephonePrefix: String
+  "The customer's telephone prefix country code in ISO 3166-1 alpha-2"
+  telephonePrefixCountryCode: String
   "Total price of the order including transport and payment prices"
   totalPrice: Price!
   "The order tracking number"
@@ -1642,8 +1706,12 @@ input OrderInput {
   deliveryPostcode: String
   "Street name for delivery (required when isDeliveryAddressDifferentFromBilling is true and deliveryAddressUuid is null)"
   deliveryStreet: String
-  "Contact telephone number for delivery"
-  deliveryTelephone: String
+  "Contact telephone number for delivery without prefix"
+  deliveryTelephoneNumber: String
+  "Contact telephone prefix for delivery"
+  deliveryTelephonePrefix: String
+  "Contact telephone prefix country code for delivery in ISO 3166-1 alpha-2"
+  deliveryTelephonePrefixCountryCode: String = null
   "The customer's email address"
   email: String
   "The customer's first name"
@@ -1664,8 +1732,12 @@ input OrderInput {
   postcode: String!
   "Billing address street name (will be on the tax invoice)"
   street: String!
-  "The customer's phone number"
-  telephone: String!
+  "The customer's phone number without prefix"
+  telephoneNumber: String!
+  "The customer's phone prefix"
+  telephonePrefix: String
+  "The customer's phone prefix country code in ISO 3166-1 alpha-2"
+  telephonePrefixCountryCode: String = null
 }
 
 "Represent one item in the order"
@@ -2025,6 +2097,18 @@ type PersonalDataPage {
   exportSiteContent: String
   "URL slug of export site"
   exportSiteSlug: String!
+}
+
+"Represents phone prefix"
+type PhonePrefix {
+  "ISO 3166-1 alpha-2 country code"
+  code: String!
+  "Country name"
+  countryName: String!
+  "International dial code (eg. +420)"
+  dialCode: String!
+  "Country flag"
+  flagEmoji: String!
 }
 
 "Represents the price"
@@ -2396,6 +2480,8 @@ type Query {
   payments: [Payment!]!
   "Return personal data page content and URL"
   personalDataPage: PersonalDataPage
+  "Returns available phone prefixes for current domain"
+  phonePrefixes: [PhonePrefix!]!
   "Returns product filtered using UUID or URL slug"
   product(urlSlug: String, uuid: Uuid): Product
   "Find product list by UUID and type or if customer is logged, try find the the oldest list of the given type for the logged customer. The logged customer can also optionally pass the UUID of his product list."
@@ -2523,8 +2609,12 @@ input RegistrationDataInput {
   productListsUuids: [Uuid!]! = []
   "Billing address street name (will be on the tax invoice)"
   street: String!
-  "The customer's telephone number"
-  telephone: String!
+  "The customer's telephone number without prefix"
+  telephoneNumber: String
+  "The customer's telephone prefix"
+  telephonePrefix: String
+  "The customer's telephone prefix country code in ISO 3166-1 alpha-2"
+  telephonePrefixCountryCode: String
 }
 
 "Represents a regular customer user"
@@ -2562,6 +2652,12 @@ type RegularCustomerUser implements BaseCustomerUser {
   street: String
   "Phone number"
   telephone: String
+  "Phone number without prefix"
+  telephoneNumber: String
+  "Phone prefix"
+  telephonePrefix: String
+  "Phone prefix country code in ISO 3166-1 alpha-2"
+  telephonePrefixCountryCode: String
   "UUID"
   uuid: Uuid!
 }

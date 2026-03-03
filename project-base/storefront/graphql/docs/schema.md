@@ -88,6 +88,7 @@
     * [PaymentSetupCreationData](#paymentsetupcreationdata)
     * [PersonalData](#personaldata)
     * [PersonalDataPage](#personaldatapage)
+    * [PhonePrefix](#phoneprefix)
     * [Price](#price)
     * [PricingSetting](#pricingsetting)
     * [ProductConnection](#productconnection)
@@ -999,6 +1000,15 @@ Returns complete list of payment methods
 <td>
 
 Return personal data page content and URL
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="query.phoneprefixes">phonePrefixes</strong></td>
+<td valign="top">[<a href="#phoneprefix">PhonePrefix</a>!]!</td>
+<td>
+
+Returns available phone prefixes for current domain
 
 </td>
 </tr>
@@ -4204,6 +4214,33 @@ Phone number
 </td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="companycustomeruser.telephonenumber">telephoneNumber</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Phone number without prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="companycustomeruser.telephoneprefix">telephonePrefix</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Phone prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="companycustomeruser.telephoneprefixcountrycode">telephonePrefixCountryCode</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Phone prefix country code in ISO 3166-1 alpha-2
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="companycustomeruser.uuid">uuid</strong></td>
 <td valign="top"><a href="#uuid">Uuid</a>!</td>
 <td>
@@ -4861,6 +4898,33 @@ Phone number
 </td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="currentcompanycustomeruser.telephonenumber">telephoneNumber</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Phone number without prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="currentcompanycustomeruser.telephoneprefix">telephonePrefix</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Phone prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="currentcompanycustomeruser.telephoneprefixcountrycode">telephonePrefixCountryCode</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Phone prefix country code in ISO 3166-1 alpha-2
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="currentcompanycustomeruser.uuid">uuid</strong></td>
 <td valign="top"><a href="#uuid">Uuid</a>!</td>
 <td>
@@ -5045,6 +5109,33 @@ Phone number
 </td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="currentregularcustomeruser.telephonenumber">telephoneNumber</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Phone number without prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="currentregularcustomeruser.telephoneprefix">telephonePrefix</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Phone prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="currentregularcustomeruser.telephoneprefixcountrycode">telephonePrefixCountryCode</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Phone prefix country code in ISO 3166-1 alpha-2
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="currentregularcustomeruser.uuid">uuid</strong></td>
 <td valign="top"><a href="#uuid">Uuid</a>!</td>
 <td>
@@ -5170,6 +5261,33 @@ Delivery address street name
 <td>
 
 Delivery address telephone
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="deliveryaddress.telephonenumber">telephoneNumber</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Delivery address phone number without prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="deliveryaddress.telephoneprefix">telephonePrefix</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Delivery address phone prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="deliveryaddress.telephoneprefixcountrycode">telephonePrefixCountryCode</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Delivery address phone prefix country code in ISO 3166-1 alpha-2
 
 </td>
 </tr>
@@ -6681,6 +6799,33 @@ Contact telephone number for delivery
 </td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="order.deliverytelephonenumber">deliveryTelephoneNumber</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Contact telephone number for delivery without prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="order.deliverytelephoneprefix">deliveryTelephonePrefix</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Contact telephone prefix for delivery
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="order.deliverytelephoneprefixcountrycode">deliveryTelephonePrefixCountryCode</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Contact telephone prefix country code for delivery in ISO 3166-1 alpha-2
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="order.email">email</strong></td>
 <td valign="top"><a href="#string">String</a>!</td>
 <td>
@@ -6866,6 +7011,33 @@ Billing address street name
 <td>
 
 The customer's telephone number
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="order.telephonenumber">telephoneNumber</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+The customer's telephone number without prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="order.telephoneprefix">telephonePrefix</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+The customer's telephone prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="order.telephoneprefixcountrycode">telephonePrefixCountryCode</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+The customer's telephone prefix country code in ISO 3166-1 alpha-2
 
 </td>
 </tr>
@@ -8152,6 +8324,59 @@ URL slug of export site
 </tbody>
 </table>
 
+### PhonePrefix
+
+Represents phone prefix
+
+<table>
+<thead>
+<tr>
+<th align="left">Field</th>
+<th align="right">Argument</th>
+<th align="left">Type</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2" valign="top"><strong id="phoneprefix.code">code</strong></td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td>
+
+ISO 3166-1 alpha-2 country code
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="phoneprefix.countryname">countryName</strong></td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td>
+
+Country name
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="phoneprefix.dialcode">dialCode</strong></td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td>
+
+International dial code (eg. +420)
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="phoneprefix.flagemoji">flagEmoji</strong></td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td>
+
+Country flag
+
+</td>
+</tr>
+</tbody>
+</table>
+
 ### Price
 
 Represents the price
@@ -8746,6 +8971,33 @@ street name
 <td>
 
 Phone number
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="regularcustomeruser.telephonenumber">telephoneNumber</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Phone number without prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="regularcustomeruser.telephoneprefix">telephonePrefix</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Phone prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="regularcustomeruser.telephoneprefixcountrycode">telephonePrefixCountryCode</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Phone prefix country code in ISO 3166-1 alpha-2
 
 </td>
 </tr>
@@ -10634,11 +10886,29 @@ Customer user role group uuid.
 </td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><strong id="addnewcustomeruserdatainput.telephone">telephone</strong></td>
-<td valign="top"><a href="#string">String</a>!</td>
+<td colspan="2" valign="top"><strong id="addnewcustomeruserdatainput.telephonenumber">telephoneNumber</strong></td>
+<td valign="top"><a href="#string">String</a></td>
 <td>
 
-The customer's telephone number
+The customer's telephone number without prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="addnewcustomeruserdatainput.telephoneprefix">telephonePrefix</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+The customer's telephone prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="addnewcustomeruserdatainput.telephoneprefixcountrycode">telephonePrefixCountryCode</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+The customer's telephone prefix country code in ISO 3166-1 alpha-2
 
 </td>
 </tr>
@@ -11048,11 +11318,29 @@ Whether customer user should receive newsletters or not
 </td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><strong id="changepersonaldatainput.telephone">telephone</strong></td>
-<td valign="top"><a href="#string">String</a>!</td>
+<td colspan="2" valign="top"><strong id="changepersonaldatainput.telephonenumber">telephoneNumber</strong></td>
+<td valign="top"><a href="#string">String</a></td>
 <td>
 
-The customer's telephone number
+The customer's telephone number without prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="changepersonaldatainput.telephoneprefix">telephonePrefix</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+The customer's telephone prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="changepersonaldatainput.telephoneprefixcountrycode">telephonePrefixCountryCode</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+The customer's telephone prefix country code in ISO 3166-1 alpha-2
 
 </td>
 </tr>
@@ -11512,11 +11800,29 @@ Delivery address street name
 </td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><strong id="deliveryaddressinput.telephone">telephone</strong></td>
+<td colspan="2" valign="top"><strong id="deliveryaddressinput.telephonenumber">telephoneNumber</strong></td>
 <td valign="top"><a href="#string">String</a></td>
 <td>
 
-Delivery address telephone
+Delivery address telephone number without prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="deliveryaddressinput.telephoneprefix">telephonePrefix</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Delivery address telephone prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="deliveryaddressinput.telephoneprefixcountrycode">telephonePrefixCountryCode</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Delivery address telephone prefix country code in ISO 3166-1 alpha-2
 
 </td>
 </tr>
@@ -11589,11 +11895,29 @@ Customer user role group uuid.
 </td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><strong id="editcustomeruserpersonaldatainput.telephone">telephone</strong></td>
-<td valign="top"><a href="#string">String</a>!</td>
+<td colspan="2" valign="top"><strong id="editcustomeruserpersonaldatainput.telephonenumber">telephoneNumber</strong></td>
+<td valign="top"><a href="#string">String</a></td>
 <td>
 
-The customer's telephone number
+The customer's telephone number without prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="editcustomeruserpersonaldatainput.telephoneprefix">telephonePrefix</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+The customer's telephone prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="editcustomeruserpersonaldatainput.telephoneprefixcountrycode">telephonePrefixCountryCode</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+The customer's telephone prefix country code in ISO 3166-1 alpha-2
 
 </td>
 </tr>
@@ -11872,11 +12196,29 @@ Street name for delivery (required when isDeliveryAddressDifferentFromBilling is
 </td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><strong id="orderinput.deliverytelephone">deliveryTelephone</strong></td>
+<td colspan="2" valign="top"><strong id="orderinput.deliverytelephonenumber">deliveryTelephoneNumber</strong></td>
 <td valign="top"><a href="#string">String</a></td>
 <td>
 
-Contact telephone number for delivery
+Contact telephone number for delivery without prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="orderinput.deliverytelephoneprefix">deliveryTelephonePrefix</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Contact telephone prefix for delivery
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="orderinput.deliverytelephoneprefixcountrycode">deliveryTelephonePrefixCountryCode</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Contact telephone prefix country code for delivery in ISO 3166-1 alpha-2
 
 </td>
 </tr>
@@ -11971,11 +12313,29 @@ Billing address street name (will be on the tax invoice)
 </td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><strong id="orderinput.telephone">telephone</strong></td>
+<td colspan="2" valign="top"><strong id="orderinput.telephonenumber">telephoneNumber</strong></td>
 <td valign="top"><a href="#string">String</a>!</td>
 <td>
 
-The customer's phone number
+The customer's phone number without prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="orderinput.telephoneprefix">telephonePrefix</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+The customer's phone prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="orderinput.telephoneprefixcountrycode">telephonePrefixCountryCode</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+The customer's phone prefix country code in ISO 3166-1 alpha-2
 
 </td>
 </tr>
@@ -12626,11 +12986,29 @@ Billing address street name (will be on the tax invoice)
 </td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><strong id="registrationdatainput.telephone">telephone</strong></td>
-<td valign="top"><a href="#string">String</a>!</td>
+<td colspan="2" valign="top"><strong id="registrationdatainput.telephonenumber">telephoneNumber</strong></td>
+<td valign="top"><a href="#string">String</a></td>
 <td>
 
-The customer's telephone number
+The customer's telephone number without prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="registrationdatainput.telephoneprefix">telephonePrefix</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+The customer's telephone prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="registrationdatainput.telephoneprefixcountrycode">telephonePrefixCountryCode</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+The customer's telephone prefix country code in ISO 3166-1 alpha-2
 
 </td>
 </tr>
@@ -13843,6 +14221,33 @@ Phone number
 </td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="basecustomeruser.telephonenumber">telephoneNumber</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Phone number without prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="basecustomeruser.telephoneprefix">telephonePrefix</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Phone prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="basecustomeruser.telephoneprefixcountrycode">telephonePrefixCountryCode</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Phone prefix country code in ISO 3166-1 alpha-2
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="basecustomeruser.uuid">uuid</strong></td>
 <td valign="top"><a href="#uuid">Uuid</a>!</td>
 <td>
@@ -14053,6 +14458,33 @@ street name
 <td>
 
 Phone number
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="currentcustomeruser.telephonenumber">telephoneNumber</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Phone number without prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="currentcustomeruser.telephoneprefix">telephonePrefix</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Phone prefix
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="currentcustomeruser.telephoneprefixcountrycode">telephonePrefixCountryCode</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Phone prefix country code in ISO 3166-1 alpha-2
 
 </td>
 </tr>

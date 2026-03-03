@@ -34,8 +34,12 @@ export type TypeAddNewCustomerUserDataInput = {
   newsletterSubscription: Scalars['Boolean']['input'];
   /** Customer user role group uuid. */
   roleGroupUuid: Scalars['Uuid']['input'];
-  /** The customer's telephone number */
-  telephone: Scalars['String']['input'];
+  /** The customer's telephone number without prefix */
+  telephoneNumber: InputMaybe<Scalars['String']['input']>;
+  /** The customer's telephone prefix */
+  telephonePrefix: InputMaybe<Scalars['String']['input']>;
+  /** The customer's telephone prefix country code in ISO 3166-1 alpha-2 */
+  telephonePrefixCountryCode: InputMaybe<Scalars['String']['input']>;
 };
 
 export type TypeAddOrderItemsToCartInput = {
@@ -297,6 +301,12 @@ export type TypeBaseCustomerUser = {
   street: Maybe<Scalars['String']['output']>;
   /** Phone number */
   telephone: Maybe<Scalars['String']['output']>;
+  /** Phone number without prefix */
+  telephoneNumber: Maybe<Scalars['String']['output']>;
+  /** Phone prefix */
+  telephonePrefix: Maybe<Scalars['String']['output']>;
+  /** Phone prefix country code in ISO 3166-1 alpha-2 */
+  telephonePrefixCountryCode: Maybe<Scalars['String']['output']>;
   /** UUID */
   uuid: Scalars['Uuid']['output'];
 };
@@ -762,8 +772,12 @@ export type TypeChangePersonalDataInput = {
   lastName: Scalars['String']['input'];
   /** Whether customer user should receive newsletters or not */
   newsletterSubscription: Scalars['Boolean']['input'];
-  /** The customer's telephone number */
-  telephone: Scalars['String']['input'];
+  /** The customer's telephone number without prefix */
+  telephoneNumber: InputMaybe<Scalars['String']['input']>;
+  /** The customer's telephone prefix */
+  telephonePrefix: InputMaybe<Scalars['String']['input']>;
+  /** The customer's telephone prefix country code in ISO 3166-1 alpha-2 */
+  telephonePrefixCountryCode: InputMaybe<Scalars['String']['input']>;
 };
 
 export type TypeChangeTransportInCartInput = {
@@ -817,6 +831,12 @@ export type TypeCompanyCustomerUser = TypeBaseCustomerUser & {
   street: Maybe<Scalars['String']['output']>;
   /** Phone number */
   telephone: Maybe<Scalars['String']['output']>;
+  /** Phone number without prefix */
+  telephoneNumber: Maybe<Scalars['String']['output']>;
+  /** Phone prefix */
+  telephonePrefix: Maybe<Scalars['String']['output']>;
+  /** Phone prefix country code in ISO 3166-1 alpha-2 */
+  telephonePrefixCountryCode: Maybe<Scalars['String']['output']>;
   /** UUID */
   uuid: Scalars['Uuid']['output'];
 };
@@ -1048,6 +1068,12 @@ export type TypeCurrentCompanyCustomerUser = TypeBaseCustomerUser & TypeCurrentC
   street: Maybe<Scalars['String']['output']>;
   /** Phone number */
   telephone: Maybe<Scalars['String']['output']>;
+  /** Phone number without prefix */
+  telephoneNumber: Maybe<Scalars['String']['output']>;
+  /** Phone prefix */
+  telephonePrefix: Maybe<Scalars['String']['output']>;
+  /** Phone prefix country code in ISO 3166-1 alpha-2 */
+  telephonePrefixCountryCode: Maybe<Scalars['String']['output']>;
   /** UUID */
   uuid: Scalars['Uuid']['output'];
 };
@@ -1089,6 +1115,12 @@ export type TypeCurrentCustomerUser = {
   street: Maybe<Scalars['String']['output']>;
   /** Phone number */
   telephone: Maybe<Scalars['String']['output']>;
+  /** Phone number without prefix */
+  telephoneNumber: Maybe<Scalars['String']['output']>;
+  /** Phone prefix */
+  telephonePrefix: Maybe<Scalars['String']['output']>;
+  /** Phone prefix country code in ISO 3166-1 alpha-2 */
+  telephonePrefixCountryCode: Maybe<Scalars['String']['output']>;
   /** UUID */
   uuid: Scalars['Uuid']['output'];
 };
@@ -1131,6 +1163,12 @@ export type TypeCurrentRegularCustomerUser = TypeBaseCustomerUser & TypeCurrentC
   street: Maybe<Scalars['String']['output']>;
   /** Phone number */
   telephone: Maybe<Scalars['String']['output']>;
+  /** Phone number without prefix */
+  telephoneNumber: Maybe<Scalars['String']['output']>;
+  /** Phone prefix */
+  telephonePrefix: Maybe<Scalars['String']['output']>;
+  /** Phone prefix country code in ISO 3166-1 alpha-2 */
+  telephonePrefixCountryCode: Maybe<Scalars['String']['output']>;
   /** UUID */
   uuid: Scalars['Uuid']['output'];
 };
@@ -1174,6 +1212,12 @@ export type TypeDeliveryAddress = {
   street: Maybe<Scalars['String']['output']>;
   /** Delivery address telephone */
   telephone: Maybe<Scalars['String']['output']>;
+  /** Delivery address phone number without prefix */
+  telephoneNumber: Maybe<Scalars['String']['output']>;
+  /** Delivery address phone prefix */
+  telephonePrefix: Maybe<Scalars['String']['output']>;
+  /** Delivery address phone prefix country code in ISO 3166-1 alpha-2 */
+  telephonePrefixCountryCode: Maybe<Scalars['String']['output']>;
   /** UUID */
   uuid: Scalars['Uuid']['output'];
 };
@@ -1193,8 +1237,12 @@ export type TypeDeliveryAddressInput = {
   postcode: Scalars['String']['input'];
   /** Delivery address street name */
   street: Scalars['String']['input'];
-  /** Delivery address telephone */
-  telephone: InputMaybe<Scalars['String']['input']>;
+  /** Delivery address telephone number without prefix */
+  telephoneNumber: InputMaybe<Scalars['String']['input']>;
+  /** Delivery address telephone prefix */
+  telephonePrefix: InputMaybe<Scalars['String']['input']>;
+  /** Delivery address telephone prefix country code in ISO 3166-1 alpha-2 */
+  telephonePrefixCountryCode: InputMaybe<Scalars['String']['input']>;
   /** UUID */
   uuid: InputMaybe<Scalars['Uuid']['input']>;
 };
@@ -1210,8 +1258,12 @@ export type TypeEditCustomerUserPersonalDataInput = {
   newsletterSubscription: Scalars['Boolean']['input'];
   /** Customer user role group uuid. */
   roleGroupUuid: Scalars['Uuid']['input'];
-  /** The customer's telephone number */
-  telephone: Scalars['String']['input'];
+  /** The customer's telephone number without prefix */
+  telephoneNumber: InputMaybe<Scalars['String']['input']>;
+  /** The customer's telephone prefix */
+  telephonePrefix: InputMaybe<Scalars['String']['input']>;
+  /** The customer's telephone prefix country code in ISO 3166-1 alpha-2 */
+  telephonePrefixCountryCode: InputMaybe<Scalars['String']['input']>;
 };
 
 /** Represents a downloadable file */
@@ -1932,6 +1984,12 @@ export type TypeOrder = {
   deliveryStreet: Maybe<Scalars['String']['output']>;
   /** Contact telephone number for delivery */
   deliveryTelephone: Maybe<Scalars['String']['output']>;
+  /** Contact telephone number for delivery without prefix */
+  deliveryTelephoneNumber: Maybe<Scalars['String']['output']>;
+  /** Contact telephone prefix for delivery */
+  deliveryTelephonePrefix: Maybe<Scalars['String']['output']>;
+  /** Contact telephone prefix country code for delivery in ISO 3166-1 alpha-2 */
+  deliveryTelephonePrefixCountryCode: Maybe<Scalars['String']['output']>;
   /** The customer's email address */
   email: Scalars['String']['output'];
   /** The customer's first name */
@@ -1974,6 +2032,12 @@ export type TypeOrder = {
   street: Scalars['String']['output'];
   /** The customer's telephone number */
   telephone: Scalars['String']['output'];
+  /** The customer's telephone number without prefix */
+  telephoneNumber: Maybe<Scalars['String']['output']>;
+  /** The customer's telephone prefix */
+  telephonePrefix: Maybe<Scalars['String']['output']>;
+  /** The customer's telephone prefix country code in ISO 3166-1 alpha-2 */
+  telephonePrefixCountryCode: Maybe<Scalars['String']['output']>;
   /** Total price of the order including transport and payment prices */
   totalPrice: TypePrice;
   /** The order tracking number */
@@ -2056,8 +2120,12 @@ export type TypeOrderInput = {
   deliveryPostcode: InputMaybe<Scalars['String']['input']>;
   /** Street name for delivery (required when isDeliveryAddressDifferentFromBilling is true and deliveryAddressUuid is null) */
   deliveryStreet: InputMaybe<Scalars['String']['input']>;
-  /** Contact telephone number for delivery */
-  deliveryTelephone: InputMaybe<Scalars['String']['input']>;
+  /** Contact telephone number for delivery without prefix */
+  deliveryTelephoneNumber: InputMaybe<Scalars['String']['input']>;
+  /** Contact telephone prefix for delivery */
+  deliveryTelephonePrefix: InputMaybe<Scalars['String']['input']>;
+  /** Contact telephone prefix country code for delivery in ISO 3166-1 alpha-2 */
+  deliveryTelephonePrefixCountryCode: InputMaybe<Scalars['String']['input']>;
   /** The customer's email address */
   email: InputMaybe<Scalars['String']['input']>;
   /** The customer's first name */
@@ -2078,8 +2146,12 @@ export type TypeOrderInput = {
   postcode: Scalars['String']['input'];
   /** Billing address street name (will be on the tax invoice) */
   street: Scalars['String']['input'];
-  /** The customer's phone number */
-  telephone: Scalars['String']['input'];
+  /** The customer's phone number without prefix */
+  telephoneNumber: Scalars['String']['input'];
+  /** The customer's phone prefix */
+  telephonePrefix: InputMaybe<Scalars['String']['input']>;
+  /** The customer's phone prefix country code in ISO 3166-1 alpha-2 */
+  telephonePrefixCountryCode: InputMaybe<Scalars['String']['input']>;
 };
 
 /** Represent one item in the order */
@@ -2472,6 +2544,19 @@ export type TypePersonalDataPage = {
   exportSiteContent: Maybe<Scalars['String']['output']>;
   /** URL slug of export site */
   exportSiteSlug: Scalars['String']['output'];
+};
+
+/** Represents phone prefix */
+export type TypePhonePrefix = {
+  __typename?: 'PhonePrefix';
+  /** ISO 3166-1 alpha-2 country code */
+  code: Scalars['String']['output'];
+  /** Country name */
+  countryName: Scalars['String']['output'];
+  /** International dial code (eg. +420) */
+  dialCode: Scalars['String']['output'];
+  /** Country flag */
+  flagEmoji: Scalars['String']['output'];
 };
 
 /** Represents the price */
@@ -2868,6 +2953,8 @@ export type TypeQuery = {
   payments: Array<TypePayment>;
   /** Return personal data page content and URL */
   personalDataPage: Maybe<TypePersonalDataPage>;
+  /** Returns available phone prefixes for current domain */
+  phonePrefixes: Array<TypePhonePrefix>;
   /** Returns product filtered using UUID or URL slug */
   product: Maybe<TypeProduct>;
   /** Find product list by UUID and type or if customer is logged, try find the the oldest list of the given type for the logged customer. The logged customer can also optionally pass the UUID of his product list. */
@@ -3234,8 +3321,12 @@ export type TypeRegistrationDataInput = {
   productListsUuids: Array<Scalars['Uuid']['input']>;
   /** Billing address street name (will be on the tax invoice) */
   street: Scalars['String']['input'];
-  /** The customer's telephone number */
-  telephone: Scalars['String']['input'];
+  /** The customer's telephone number without prefix */
+  telephoneNumber: InputMaybe<Scalars['String']['input']>;
+  /** The customer's telephone prefix */
+  telephonePrefix: InputMaybe<Scalars['String']['input']>;
+  /** The customer's telephone prefix country code in ISO 3166-1 alpha-2 */
+  telephonePrefixCountryCode: InputMaybe<Scalars['String']['input']>;
 };
 
 /** Represents a regular customer user */
@@ -3274,6 +3365,12 @@ export type TypeRegularCustomerUser = TypeBaseCustomerUser & {
   street: Maybe<Scalars['String']['output']>;
   /** Phone number */
   telephone: Maybe<Scalars['String']['output']>;
+  /** Phone number without prefix */
+  telephoneNumber: Maybe<Scalars['String']['output']>;
+  /** Phone prefix */
+  telephonePrefix: Maybe<Scalars['String']['output']>;
+  /** Phone prefix country code in ISO 3166-1 alpha-2 */
+  telephonePrefixCountryCode: Maybe<Scalars['String']['output']>;
   /** UUID */
   uuid: Scalars['Uuid']['output'];
 };
