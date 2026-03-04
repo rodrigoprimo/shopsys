@@ -13,10 +13,12 @@ export type CategoryCardCategory = {
     name: string;
     slug: string;
     mainImage?: TypeImageFragment | null;
+    children?: CategoryCardCategory[];
 };
 
 type CategoryCardProps = {
     category: CategoryCardCategory;
+    showChildren?: boolean;
     isLarge?: boolean;
 };
 
@@ -67,6 +69,16 @@ export const CategoryCard: FC<CategoryCardProps> = ({ category, isLarge = false 
             )}
 
             <h3 className="h4 vl:line-clamp-1 line-clamp-2">{category.name}</h3>
+
+            {category.children && category.children.length > 0 && (
+                <ul className="flex flex-col gap-1">
+                    {category.children.map((child) => (
+                        <li key={child.slug}>
+                            <ExtendedNextLink href={child.slug}>{child.name}</ExtendedNextLink>
+                        </li>
+                    ))}
+                </ul>
+            )}
         </ExtendedNextLink>
     );
 };

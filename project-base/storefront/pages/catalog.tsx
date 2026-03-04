@@ -1,6 +1,6 @@
 import { CommonLayout } from 'components/Layout/CommonLayout';
 import { Webline } from 'components/Layout/Webline/Webline';
-import { CatalogContentCards } from 'components/Pages/Catalog/CatalogContentCards';
+import { CatalogContent } from 'components/Pages/Catalog/CatalogContent';
 import { TypeBreadcrumbFragment } from 'graphql/requests/breadcrumbs/fragments/BreadcrumbFragment.generated';
 import { NavigationQueryDocument } from 'graphql/requests/navigation/queries/NavigationQuery.generated';
 import { GtmPageType } from 'gtm/enums/GtmPageType';
@@ -23,7 +23,7 @@ const CatalogPage: FC<ServerSidePropsType> = () => {
                 <h1 className="mb-4">{t('Catalog')}</h1>
             </Webline>
 
-            <CatalogContentCards />
+            <CatalogContent />
         </CommonLayout>
     );
 };
