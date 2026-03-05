@@ -11,6 +11,7 @@ use Shopsys\FrameworkBundle\Component\Domain\Domain;
 use Shopsys\FrameworkBundle\Component\Setting\Setting;
 use Shopsys\FrameworkBundle\Model\Country\CountryFacade;
 use Shopsys\FrameworkBundle\Model\Mail\MailTemplateFacade;
+use Shopsys\FrameworkBundle\Model\PhonePrefix\Settings\PhonePrefixSettingsFacade;
 use Shopsys\FrameworkBundle\Model\Product\Parameter\ParameterFacade;
 use Shopsys\FrameworkBundle\Model\Product\Unit\Exception\UnitNotFoundException;
 use Shopsys\FrameworkBundle\Model\Product\Unit\UnitFacade;
@@ -40,6 +41,7 @@ class RequiredSettingExtension extends AbstractExtension
         protected readonly UnitFacade $unitFacade,
         protected readonly StockFacade $stockFacade,
         protected readonly CountryFacade $countryFacade,
+        protected readonly PhonePrefixSettingsFacade $phonePrefixSettingsFacade,
         protected readonly ClosedDayFacade $closedDayFacade,
         protected readonly ClockInterface $clock,
     ) {
@@ -81,6 +83,7 @@ class RequiredSettingExtension extends AbstractExtension
         $this->checkDefaultUnitIsSet();
         $this->checkAtLeastOneStockExists();
         $this->checkAtLeastOneCountryExists();
+        $this->checkPhonePrefixIsConfigured();
         $this->checkMandatoryArticlesExist();
         $this->checkAllSliderNumericValuesAreSet();
         $this->checkPublicHolidaysAreSet();
@@ -143,6 +146,23 @@ class RequiredSettingExtension extends AbstractExtension
                 '<a href="%url%">There are no countries, you need to create some.</a>',
                 [
                     '%url%' => $this->router->generate('admin_country_list'),
+                ],
+            );
+        }
+    }
+
+    protected function checkPhonePrefixIsConfigured(): void
+    {
+        $notConfiguredDomainIds = $this->phonePrefixSettingsFacade->filterOutConfiguredDomainIds($this->domain->getAdminEnabledDomainIds());
+
+        foreach ($notConfiguredDomainIds as $domainId) {
+            $domainConfig = $this->domain->getDomainConfigById($domainId);
+
+            $this->requiredSettingsMessages[] = t(
+                '<a href="%url%">Phone prefixes are not configured for domain %domainName%.</a>',
+                [
+                    '%url%' => $this->router->generate('admin_phoneprefix_settings'),
+                    '%domainName%' => $domainConfig->getName(),
                 ],
             );
         }
