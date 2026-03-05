@@ -112,7 +112,7 @@ When a CRUD action is executed, hooks follow this pattern:
    ↓
 2. All on<Action>Error() hooks executed
    ↓
-3. MasterTransactionRollbackEvent dispatched (database rollback)
+3. SilencedExceptionEvent dispatched (database rollback)
    ↓
 4. Error flash message shown
    ↓

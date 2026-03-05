@@ -17,7 +17,7 @@ use Shopsys\AdministrationBundle\Component\Datagrid\Adapter\Orm\OrmAdapterFactor
 use Shopsys\AdministrationBundle\Component\Datagrid\Datagrid;
 use Shopsys\AdministrationBundle\Component\Datagrid\DatagridFactory;
 use Shopsys\AdministrationBundle\Component\Doctrine\Util\ObjectNameHelper;
-use Shopsys\FrameworkBundle\Component\HttpFoundation\Event\MasterTransactionRollbackEvent;
+use Shopsys\FrameworkBundle\Component\HttpFoundation\SilencedExceptionEvent;
 use Shopsys\FrameworkBundle\Component\Router\Security\Attribute\CsrfProtection;
 use Shopsys\FrameworkBundle\Controller\Admin\AdminBaseController;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
@@ -131,7 +131,7 @@ abstract class AbstractCrudController extends AdminBaseController
             }
         } catch (Throwable $exception) {
             $this->executeExtensions(fn (CrudDeleteHookExtensionInterface $extension) => $extension->onDeleteError($entity, $exception), CrudDeleteHookExtensionInterface::class);
-            $this->eventDispatcher->dispatch(new MasterTransactionRollbackEvent());
+            $this->eventDispatcher->dispatch(new SilencedExceptionEvent());
 
             if ($this->hasErrorMessages() === false) {
                 $this->addErrorFlashTwig(
