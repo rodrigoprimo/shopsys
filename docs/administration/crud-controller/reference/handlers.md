@@ -81,7 +81,7 @@ Hooks allow you to extend CRUD operations with custom logic before, after, or on
 
 ### Available Hook Interfaces
 
-All hook interfaces are located in the `Shopsys\AdministrationBundle\Component\Crud\Extension` namespace and extend `CrudHookableExtensionInterface`.
+All hook interfaces are located in the `Shopsys\AdministrationBundle\Component\Crud\Extension` namespace.
 
 Implement hook interfaces in your CRUD controller extensions:
 
