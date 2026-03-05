@@ -1,0 +1,17 @@
+{
+  "non_interactive": true,
+  "continue_on_error": true,
+  "max_attempts": 7,
+  "base_backoff_seconds": 2,
+  "max_backoff_seconds": 120,
+  "rate_limit_safety_seconds": 10,
+  "date_from": "2024-01-01",
+  "date_to": "2026-03-04",
+  "repo": "shopsys/shopsys",
+  "reviewer": "vitek-rostislav",
+  "exclude_author": "vitek-rostislav",
+  "limit": 1000,
+  "page_size": 100,
+  "sample_strategy": "reviewer_activity",
+  "fallback_strategy": "none"
+}
