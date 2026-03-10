@@ -1,0 +1,4 @@
+title: Agent Ready Specification
+arrange:
+    - index.md
+    - gopay-gateway-and-ec-payment-flow.md
