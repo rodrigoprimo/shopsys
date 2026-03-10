@@ -1546,6 +1546,8 @@ type Order {
   number: String!
   "Payment method applied to the order"
   payment: Payment!
+  "Number of payment transactions for this order"
+  paymentTransactionsCount: Int!
   "Selected pickup place identifier"
   pickupPlaceIdentifier: String
   "Billing address zip code"
@@ -1979,6 +1981,8 @@ enum PaymentContentPageStatusEnum {
 type PaymentSetupCreationData {
   "Identifiers of GoPay payment method"
   goPayCreatePaymentSetup: GoPayCreatePaymentSetup
+  "Hash for validating payment status page"
+  orderPaymentStatusPageValidityHash: String
 }
 
 "One of the possible methods of the payment type"

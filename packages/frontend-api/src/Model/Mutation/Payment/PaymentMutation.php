@@ -46,7 +46,10 @@ class PaymentMutation extends AbstractMutation
         try {
             $order->resetOrderPaymentStatusPageValidityHash();
 
-            return $this->paymentServiceFacade->payOrder($order);
+            $paymentSetupCreationData = $this->paymentServiceFacade->payOrder($order);
+            $paymentSetupCreationData->setOrderPaymentStatusPageValidityHash($order->getOrderPaymentStatusPageValidityHash());
+
+            return $paymentSetupCreationData;
         } catch (Throwable $exception) {
             throw new Error($exception->getMessage(), null, null, [], null, $exception);
         }

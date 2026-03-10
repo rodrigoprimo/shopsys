@@ -187,6 +187,34 @@ class GetOrderSentPageContentTest extends GraphQlTestCase
         $this->assertSame($this->orderContentPageFacade->getPaymentSuccessfulPageContent($order), $responseData['content']);
     }
 
+    public function testOrderPaymentPageContentIsNotAccessibleByMismatchedHash(): void
+    {
+        $order = $this->getReference(OrderDataFixture::ORDER_WITH_GOPAY_PAYMENT_1, Order::class);
+        $orderUuid = $order->getUuid();
+
+        $validityHash = Uuid::uuid4()->toString();
+        $mismatchedHash = Uuid::uuid4()->toString();
+
+        $this->getResponseContentForGql(__DIR__ . '/graphql/SetOrderPaymentStatusPageValidityHashMutation.graphql', [
+            'orderUuid' => $orderUuid,
+            'orderPaymentStatusPageValidityHash' => $validityHash,
+        ]);
+
+        $this->getResponseContentForGql(
+            __DIR__ . '/../Payment/graphql/UpdatePaymentStatusMutation.graphql',
+            [
+                'orderUuid' => $orderUuid,
+                'orderPaymentStatusPageValidityHash' => $mismatchedHash,
+            ],
+        );
+
+        $response = $this->getResponseContentForGql(__DIR__ . '/graphql/PaymentPageContentQuery.graphql', [
+            'orderUuid' => $orderUuid,
+        ]);
+
+        $this->assertUserError($response, 'order-sent-page-not-available');
+    }
+
     private function createOrder(Product $product, Transport $transport, Payment $payment): Order
     {
         $response = $this->getResponseContentForGql(__DIR__ . '/../_graphql/mutation/AddToCartMutation.graphql', [
