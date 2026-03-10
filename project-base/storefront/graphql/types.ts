@@ -1958,6 +1958,8 @@ export type TypeOrder = {
   number: Scalars['String']['output'];
   /** Payment method applied to the order */
   payment: TypePayment;
+  /** Number of payment transactions for this order */
+  paymentTransactionsCount: Scalars['Int']['output'];
   /** Selected pickup place identifier */
   pickupPlaceIdentifier: Maybe<Scalars['String']['output']>;
   /** Billing address zip code */
@@ -2424,6 +2426,8 @@ export type TypePaymentSetupCreationData = {
   __typename?: 'PaymentSetupCreationData';
   /** Identifiers of GoPay payment method */
   goPayCreatePaymentSetup: Maybe<TypeGoPayCreatePaymentSetup>;
+  /** Hash for validating payment status page */
+  orderPaymentStatusPageValidityHash: Maybe<Scalars['String']['output']>;
 };
 
 /** One of the possible methods of the payment type */

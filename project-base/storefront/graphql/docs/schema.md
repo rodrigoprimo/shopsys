@@ -6798,6 +6798,15 @@ Payment method applied to the order
 </td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="order.paymenttransactionscount">paymentTransactionsCount</strong></td>
+<td valign="top"><a href="#int">Int</a>!</td>
+<td>
+
+Number of payment transactions for this order
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="order.pickupplaceidentifier">pickupPlaceIdentifier</strong></td>
 <td valign="top"><a href="#string">String</a></td>
 <td>
@@ -8035,6 +8044,15 @@ UUID
 <td>
 
 Identifiers of GoPay payment method
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="paymentsetupcreationdata.orderpaymentstatuspagevalidityhash">orderPaymentStatusPageValidityHash</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+Hash for validating payment status page
 
 </td>
 </tr>

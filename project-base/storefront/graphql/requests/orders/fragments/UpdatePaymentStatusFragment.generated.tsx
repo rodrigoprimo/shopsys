@@ -2,7 +2,7 @@
 import * as Types from '../../../types';
 
 import gql from 'graphql-tag';
-export type TypeUpdatePaymentStatusFragment = { __typename: 'Order', isPaid: boolean, number: string, hasPaymentInProcess: boolean, urlHash: string, payment: { __typename?: 'Payment', name: string, type: Types.TypePaymentTypeEnum } };
+export type TypeUpdatePaymentStatusFragment = { __typename: 'Order', isPaid: boolean, number: string, hasPaymentInProcess: boolean, urlHash: string, paymentTransactionsCount: number, payment: { __typename?: 'Payment', name: string, type: Types.TypePaymentTypeEnum } };
 
 export const UpdatePaymentStatusFragment = gql`
     fragment UpdatePaymentStatusFragment on Order {
@@ -15,5 +15,6 @@ export const UpdatePaymentStatusFragment = gql`
   }
   hasPaymentInProcess
   urlHash
+  paymentTransactionsCount
 }
     `;

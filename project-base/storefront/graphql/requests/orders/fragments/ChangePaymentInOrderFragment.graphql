@@ -5,4 +5,5 @@ fragment ChangePaymentInOrderFragment on Order {
     payment {
         ...SimplePaymentFragment
     }
+    paymentTransactionsCount
 }
