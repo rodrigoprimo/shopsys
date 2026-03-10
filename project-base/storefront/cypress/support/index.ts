@@ -37,6 +37,40 @@ const ELEMENTS_WITH_DISABLED_HOVER_DURING_SCREENSHOTS = [
     TIDs.header_cart,
 ];
 const SKIP_SNAPHOTS = Cypress.env('skipSnapshots');
+const ALLOWED_ERROR_DEBUGGING_LEVELS = ['no-debug', 'console'] as const;
+const ALLOW_VERBOSE_ERROR_DEBUGGING =
+    Cypress.env('allowVerboseErrorDebugging') === true || Cypress.env('allowVerboseErrorDebugging') === 'true';
+
+type NextRuntimeConfigWindow = Window & {
+    __NEXT_DATA__?: {
+        runtimeConfig?: {
+            errorDebuggingLevel?: string;
+        };
+    };
+};
+
+const assertAllowedErrorDebuggingLevel = () => {
+    if (ALLOW_VERBOSE_ERROR_DEBUGGING) {
+        return;
+    }
+
+    cy.window().then((win) => {
+        const errorDebuggingLevel = (win as NextRuntimeConfigWindow).__NEXT_DATA__?.runtimeConfig?.errorDebuggingLevel;
+
+        if (
+            !errorDebuggingLevel ||
+            !ALLOWED_ERROR_DEBUGGING_LEVELS.includes(
+                errorDebuggingLevel as (typeof ALLOWED_ERROR_DEBUGGING_LEVELS)[number],
+            )
+        ) {
+            throw new Error(
+                `Invalid ERROR_DEBUGGING_LEVEL='${errorDebuggingLevel ?? 'undefined'}'. ` +
+                    `For stable screenshots/e2e use one of: ${ALLOWED_ERROR_DEBUGGING_LEVELS.join(', ')}. ` +
+                    `If needed for local debugging only, run Cypress with --env allowVerboseErrorDebugging=true.`,
+            );
+        }
+    });
+};
 
 Cypress.Commands.add(
     'getByTID',
@@ -100,6 +134,7 @@ Cypress.Commands.add('reloadAndWaitForStableAndInteractiveDOM', () => {
 
 Cypress.Commands.add('waitForHydration', () => {
     cy.get('body[data-hydrated="true"]', { timeout: 10000 }).should('exist');
+    assertAllowedErrorDebuggingLevel();
 });
 
 Cypress.on('uncaught:exception', (err) => {
@@ -210,6 +245,7 @@ export const takeSnapshotAndCompare = (
         throw new Error(`Could not resolve test name. Snapshot name was '${snapshotName}'`);
     }
 
+    assertAllowedErrorDebuggingLevel();
     scrollPageBeforeScreenshot(optionsWithDefaultValues);
     hideScrollbars();
     disableStickyPositioningBeforeScreenshot();
