@@ -1,13 +1,10 @@
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
 import { useChangePaymentInOrderMutation } from 'graphql/requests/orders/mutations/ChangePaymentInOrderMutation.generated';
 import { onGtmPaymentTryEventHandler } from 'gtm/handlers/onGtmPaymentEventHandler';
-import {
-    getGtmPaymentEventFromLocalStorage,
-    removeGtmPaymentEventFromLocalStorage,
-} from 'gtm/utils/gtmPaymentEventLocalStorage';
 import { useRouter } from 'next/router';
 import { useIsUserLoggedIn } from 'utils/auth/useIsUserLoggedIn';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
+import { getIsPaymentWithPaymentGate } from 'utils/mappers/payment';
 import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
 import { showErrorMessage } from 'utils/toasts/showErrorMessage';
 import { showSuccessMessage } from 'utils/toasts/showSuccessMessage';
@@ -60,10 +57,16 @@ export const useChangePaymentInOrder = () => {
         }
 
         redirectPromise.then(() => {
-            const { gtmPaymentEvent } = getGtmPaymentEventFromLocalStorage();
-            const retryCount = gtmPaymentEvent ? gtmPaymentEvent.ecommerce.paymentRetryCount + 1 : 0;
-            onGtmPaymentTryEventHandler(editedOrder.number, paymentName, true, undefined, retryCount);
-            removeGtmPaymentEventFromLocalStorage();
+            const isNonGatewayPayment = !getIsPaymentWithPaymentGate(editedOrder.payment.type);
+            // paymentRetryCount is 0-indexed (first attempt = 0, second = 1, etc.)
+            // For non-gateway after gateway attempts: transactionCount is the retry count
+            // (the +1 for non-gateway attempt and -1 for 0-indexing cancel out)
+            // For other cases: transactionCount - 1, ensuring non-negative
+            const paymentRetryCount =
+                isNonGatewayPayment && editedOrder.paymentTransactionsCount > 0
+                    ? editedOrder.paymentTransactionsCount
+                    : Math.max(editedOrder.paymentTransactionsCount - 1, 0);
+            onGtmPaymentTryEventHandler(editedOrder.number, paymentName, true, undefined, paymentRetryCount);
         });
 
         return changePaymentInOrderData;

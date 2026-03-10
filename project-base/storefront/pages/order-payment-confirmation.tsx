@@ -7,15 +7,19 @@ import { PaymentStatus } from 'components/Pages/Order/PaymentConfirmation/Paymen
 import { ShowPaymentInstructionButton } from 'components/Pages/Order/PaymentConfirmation/ShowPaymentInstructionButton';
 import {
     getPaymentSessionExpiredErrorMessage,
+    resolvePaymentPageStatus,
     useUpdatePaymentStatus,
 } from 'components/Pages/Order/PaymentConfirmation/paymentConfirmationUtils';
+import { useGoPaySessionRecovery } from 'components/Pages/Order/PaymentConfirmation/useGoPaySessionRecovery';
+import { useSanitizeOrderPaymentQuery } from 'components/Pages/Order/PaymentConfirmation/useSanitizeOrderPaymentQuery';
 import { OrderConfirmationProducts } from 'components/Pages/OrderConfirmation/OrderConfirmationProducts';
 import { OrderConfirmationStepper } from 'components/Pages/OrderConfirmation/OrderConfirmationStepper';
 import { FlowTypesEnum } from 'components/Pages/OrderConfirmation/OrderConfirmationStepperFlows';
 import { OrderConfirmationSummary } from 'components/Pages/OrderConfirmation/OrderConfirmationSummary';
 import { RegistrationAfterOrder } from 'components/Pages/OrderConfirmation/RegistrationAfterOrder';
 import { PaymentsInOrderSelect } from 'components/PaymentsInOrderSelect/PaymentsInOrderSelect';
-import { useOrderDetailByHashQuery } from 'graphql/requests/orders/queries/OrderDetailByHashQuery.generated';
+import { useDomainConfig } from 'components/providers/DomainConfigProvider';
+import { useOrderDetailByHashOrUuidQuery } from 'graphql/requests/orders/queries/OrderDetailByHashOrUuidQuery.generated';
 import { useOrderPaymentPageContentQuery } from 'graphql/requests/orders/queries/OrderPaymentPageContentQuery.generated';
 import { TypeCustomerUserRoleEnum, TypeOrderItemTypeEnum, TypePaymentContentPageStatusEnum } from 'graphql/types';
 import { useRouter } from 'next/router';
@@ -24,6 +28,7 @@ import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getStringFromUrlQuery } from 'utils/parsing/getStringFromUrlQuery';
 import { getServerSidePropsWrapper } from 'utils/serverSide/getServerSidePropsWrapper';
 import { initServerSideProps, ServerSidePropsType } from 'utils/serverSide/initServerSideProps';
+import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
 
 export type OrderPaymentConfirmationUrlQuery = {
     orderIdentifier: string | undefined;
@@ -34,18 +39,31 @@ export type OrderPaymentConfirmationUrlQuery = {
 
 const OrderPaymentConfirmationPage: FC<ServerSidePropsType> = () => {
     const { t } = useTranslation();
+    const router = useRouter();
+    const { url: domainUrl } = useDomainConfig();
 
-    const { orderIdentifier, orderEmail, orderUrlHash, orderPaymentStatusPageValidityHash } = useRouter()
-        .query as OrderPaymentConfirmationUrlQuery;
+    const { orderIdentifier, orderEmail, orderUrlHash, orderPaymentStatusPageValidityHash } =
+        router.query as OrderPaymentConfirmationUrlQuery;
     const orderUuid = getStringFromUrlQuery(orderIdentifier);
     const urlHash = getStringFromUrlQuery(orderUrlHash);
     const orderPaymentStatusPageValidityHashParam = getStringFromUrlQuery(orderPaymentStatusPageValidityHash);
 
-    const paymentStatusData = useUpdatePaymentStatus(orderUuid!, orderPaymentStatusPageValidityHashParam);
+    const { paymentStatusData, isPollingExhausted } = useUpdatePaymentStatus(
+        orderUuid!,
+        orderPaymentStatusPageValidityHashParam,
+    );
+    const resolvedOrderUrlHash = urlHash || paymentStatusData?.UpdatePaymentStatus.urlHash || '';
+    const orderDetailUrlFromQuery = resolvedOrderUrlHash
+        ? getInternationalizedStaticUrls([{ url: '/order-detail/:urlHash', param: resolvedOrderUrlHash }], domainUrl)[0]
+        : undefined;
 
-    const [{ data: orderData, fetching: isOrderFetching }] = useOrderDetailByHashQuery({
-        variables: { urlHash },
-        pause: !urlHash || !paymentStatusData,
+    const [{ data: orderData, fetching: isOrderFetching, error: orderDetailError }] = useOrderDetailByHashOrUuidQuery({
+        variables: {
+            urlHash: resolvedOrderUrlHash || undefined,
+            uuid: resolvedOrderUrlHash ? undefined : orderUuid || undefined,
+        },
+        requestPolicy: 'network-only',
+        pause: !paymentStatusData || (resolvedOrderUrlHash === '' && !orderUuid),
     });
 
     const order = orderData?.order;
@@ -58,12 +76,21 @@ const OrderPaymentConfirmationPage: FC<ServerSidePropsType> = () => {
         },
     ] = useOrderPaymentPageContentQuery({
         variables: { orderUuid: orderUuid! },
+        requestPolicy: 'network-only',
         pause: !paymentStatusData,
     });
 
-    const orderPaymentPageStatus = orderPaymentPageContentData?.orderPaymentPageContent.status;
+    useSanitizeOrderPaymentQuery(domainUrl, orderEmail, urlHash);
+    useGoPaySessionRecovery(domainUrl, orderUuid, orderPaymentStatusPageValidityHashParam);
+
+    const paymentStatusOrder = paymentStatusData?.UpdatePaymentStatus;
+    const orderPaymentPageStatus = resolvePaymentPageStatus(paymentStatusOrder, isPollingExhausted);
 
     const paymentSessionExpiredErrorMessage = getPaymentSessionExpiredErrorMessage(t, isOrderPaymentPageContentError);
+    const orderPaymentPageError = orderDetailError || isOrderPaymentPageContentError;
+    const missingOrderFallbackContent = !orderPaymentPageError
+        ? t("We couldn't display the order confirmation details. Check your email for order details.")
+        : undefined;
 
     const isFetchingData = isOrderFetching || isOrderPaymentPageContentFetching;
 
@@ -82,11 +109,28 @@ const OrderPaymentConfirmationPage: FC<ServerSidePropsType> = () => {
     }
 
     if (!order) {
-        return null;
+        return (
+            <CommonLayout isFetchingData={isFetchingData} pageTypeOverride="order-confirmation" title={t('Order sent')}>
+                <Webline>
+                    <ConfirmationPageContent
+                        content={missingOrderFallbackContent}
+                        error={orderPaymentPageError}
+                        heading={t('Order sent')}
+                        orderDetailUrl={orderDetailUrlFromQuery}
+                    />
+                </Webline>
+            </CommonLayout>
+        );
     }
 
     const orderPayment = order.items.find((item) => item.type === TypeOrderItemTypeEnum.Payment);
     const orderTransport = order.items.find((item) => item.type === TypeOrderItemTypeEnum.Transport);
+    const stepperFlow =
+        orderPaymentPageStatus === TypePaymentContentPageStatusEnum.InProcess || order.hasPaymentInProcess
+            ? FlowTypesEnum.PaymentInProcess
+            : orderPaymentPageStatus === TypePaymentContentPageStatusEnum.Successful || order.isPaid
+              ? FlowTypesEnum.PaymentSuccess
+              : FlowTypesEnum.PaymentFailed;
 
     return (
         <>
@@ -94,7 +138,11 @@ const OrderPaymentConfirmationPage: FC<ServerSidePropsType> = () => {
 
             <CommonLayout isFetchingData={isFetchingData} pageTypeOverride="order-confirmation" title={t('Order sent')}>
                 <Webline>
-                    <PaymentStatus orderData={orderData} orderPaymentPageContentData={orderPaymentPageContentData} />
+                    <PaymentStatus
+                        orderData={orderData}
+                        orderPaymentPageContentData={orderPaymentPageContentData}
+                        statusOverride={orderPaymentPageStatus}
+                    />
 
                     {orderPaymentPageStatus === TypePaymentContentPageStatusEnum.InProcess &&
                         order.lastExternalPaymentUrl && (
@@ -107,20 +155,19 @@ const OrderPaymentConfirmationPage: FC<ServerSidePropsType> = () => {
                             </div>
                         )}
 
-                    <OrderConfirmationStepper
-                        flow={
-                            order.hasPaymentInProcess
-                                ? FlowTypesEnum.PaymentInProcess
-                                : orderPaymentPageStatus === TypePaymentContentPageStatusEnum.Successful && order.isPaid
-                                  ? FlowTypesEnum.PaymentSuccess
-                                  : FlowTypesEnum.PaymentFailed
-                        }
-                    />
+                    <OrderConfirmationStepper flow={stepperFlow} />
 
                     <div className="vl:grid-cols-3 vl:gap-10 grid gap-4">
                         <div className="vl:col-span-2 vl:flex-col flex flex-col-reverse gap-4">
                             {orderPaymentPageStatus === TypePaymentContentPageStatusEnum.Failed &&
-                                order.hasExternalPayment && <PaymentsInOrderSelect orderUuid={orderUuid} />}
+                                order.hasExternalPayment && (
+                                    <PaymentsInOrderSelect
+                                        orderNumber={order.number}
+                                        orderUrlHash={(orderUrlHash as string | undefined) || order.urlHash}
+                                        orderUuid={order.uuid}
+                                        paymentTransactionsCount={order.paymentTransactionsCount}
+                                    />
+                                )}
 
                             {orderPaymentPageStatus === TypePaymentContentPageStatusEnum.InProcess && (
                                 <OrderCustomerInfo order={order} />
@@ -131,9 +178,9 @@ const OrderPaymentConfirmationPage: FC<ServerSidePropsType> = () => {
                                     <OrderCustomerInfo order={order} />
 
                                     <RegistrationAfterOrder
-                                        orderEmail={orderEmail as string | undefined}
-                                        orderUrlHash={orderUrlHash as string | undefined}
-                                        orderUuid={orderUuid}
+                                        orderEmail={(orderEmail as string | undefined) || order.email}
+                                        orderUrlHash={(orderUrlHash as string | undefined) || order.urlHash}
+                                        orderUuid={order.uuid}
                                     />
                                 </>
                             )}

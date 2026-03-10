@@ -8,35 +8,26 @@ import { TypePaymentContentPageStatusEnum } from 'graphql/types';
 export const PaymentStatus: FC<{
     orderData: TypeOrderDetailByHashQuery | undefined;
     orderPaymentPageContentData: TypeOrderPaymentPageContentQuery | undefined;
-}> = ({ orderData, orderPaymentPageContentData }) => {
+    statusOverride?: TypePaymentContentPageStatusEnum;
+}> = ({ orderData, orderPaymentPageContentData, statusOverride }) => {
     const order = orderData?.order;
+    const paymentContent = orderPaymentPageContentData?.orderPaymentPageContent;
+    const status = statusOverride ?? paymentContent?.status;
+    const shouldHideMismatchedContent =
+        !!statusOverride && !!paymentContent?.status && paymentContent.status !== statusOverride;
+    const paymentContentText = shouldHideMismatchedContent ? '' : (paymentContent?.content ?? '');
 
-    const isPaymentSuccessful =
-        orderPaymentPageContentData?.orderPaymentPageContent.status === TypePaymentContentPageStatusEnum.Successful;
-    const isPaymentInProcess =
-        orderPaymentPageContentData?.orderPaymentPageContent.status === TypePaymentContentPageStatusEnum.InProcess;
-    const isPaymentFailed =
-        orderPaymentPageContentData?.orderPaymentPageContent.status === TypePaymentContentPageStatusEnum.Failed;
-
-    if (order?.isPaid && isPaymentSuccessful) {
-        return (
-            <PaymentSuccess
-                orderPaymentSuccessfulContent={orderPaymentPageContentData.orderPaymentPageContent.content}
-            />
-        );
+    if (!order || !status) {
+        return null;
     }
 
-    if (order?.hasPaymentInProcess && isPaymentInProcess) {
-        return (
-            <PaymentInProcess
-                orderPaymentInProcessContent={orderPaymentPageContentData.orderPaymentPageContent.content}
-            />
-        );
+    switch (status) {
+        case TypePaymentContentPageStatusEnum.Successful:
+            return <PaymentSuccess orderPaymentSuccessfulContent={paymentContentText} />;
+        case TypePaymentContentPageStatusEnum.InProcess:
+            return <PaymentInProcess orderPaymentInProcessContent={paymentContentText} />;
+        case TypePaymentContentPageStatusEnum.Failed:
+        default:
+            return <PaymentFail orderPaymentFailedContent={paymentContentText} />;
     }
-
-    if (order && isPaymentFailed) {
-        return <PaymentFail orderPaymentFailedContent={orderPaymentPageContentData.orderPaymentPageContent.content} />;
-    }
-
-    return null;
 };

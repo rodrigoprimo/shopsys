@@ -16,7 +16,7 @@ export const useCartPageNavigation = () => {
 
     const goToNextStepFromCartPage = () => {
         updatePageLoadingState({ isPageLoading: true, redirectPageType: 'transport-and-payment' });
-        router.push(transportAndPaymentUrl);
+        router.replace(transportAndPaymentUrl);
     };
 
     return { goToPreviousStepFromCartPage, goToNextStepFromCartPage };

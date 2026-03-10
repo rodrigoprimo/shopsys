@@ -369,7 +369,7 @@ export const useTransportAndPaymentPageNavigation = (validationMessages: Partial
 
     const goToPreviousStepFromTransportAndPaymentPage = () => {
         updatePageLoadingState({ isPageLoading: true, redirectPageType: 'cart' });
-        router.push(cartUrl);
+        router.replace(cartUrl);
     };
 
     const goToNextStepFromTransportAndPaymentPage = () => {
@@ -385,7 +385,7 @@ export const useTransportAndPaymentPageNavigation = (validationMessages: Partial
         }
 
         updatePageLoadingState({ isPageLoading: true, redirectPageType: 'contact-information' });
-        router.push(contactInformationUrl);
+        router.replace(contactInformationUrl);
     };
 
     return { goToPreviousStepFromTransportAndPaymentPage, goToNextStepFromTransportAndPaymentPage };

@@ -1,14 +1,9 @@
 import { MetaRobots } from 'components/Basic/Head/MetaRobots';
-import { DocumentIcon } from 'components/Basic/Icon/DocumentIcon';
-import { PageGuard } from 'components/Basic/PageGuard/PageGuard';
-import { CommonLayout } from 'components/Layout/CommonLayout';
-import { PageHero } from 'components/Layout/PageHero/PageHero';
-import { VerticalStack } from 'components/Layout/VerticalStack/VerticalStack';
-import { Webline } from 'components/Layout/Webline/Webline';
-import { OrderDetailContent } from 'components/Pages/Customer/OrderDetail/OrderDetailContent';
+import { OrderDetailByHashPageContent } from 'components/Pages/Customer/OrderDetail/OrderDetailByHashPageContent';
+import { Error404Content } from 'components/Pages/ErrorPage/Error404Content';
 import { useDomainConfig } from 'components/providers/DomainConfigProvider';
-import { TIDs } from 'cypress/tids';
 import { TypeBreadcrumbFragment } from 'graphql/requests/breadcrumbs/fragments/BreadcrumbFragment.generated';
+import { useUpdatePaymentStatusMutation } from 'graphql/requests/orders/mutations/UpdatePaymentStatusMutation.generated';
 import {
     OrderAvailablePaymentsQueryDocument,
     TypeOrderAvailablePaymentsQueryVariables,
@@ -19,10 +14,8 @@ import {
     TypeOrderDetailByHashQueryVariables,
     useOrderDetailByHashQuery,
 } from 'graphql/requests/orders/queries/OrderDetailByHashQuery.generated';
-import { GtmPageType } from 'gtm/enums/GtmPageType';
-import { useGtmStaticPageViewEvent } from 'gtm/factories/useGtmStaticPageViewEvent';
-import { useGtmPageViewEvent } from 'gtm/utils/pageViewEvents/useGtmPageViewEvent';
 import { useRouter } from 'next/router';
+import { useEffect, useRef } from 'react';
 import { OperationResult } from 'urql';
 import { createClient } from 'urql/createClient';
 import { getBasePathWithLocale } from 'utils/domain/domainUtils';
@@ -37,41 +30,52 @@ const OrderDetailByHashPage: FC = () => {
     const { url } = useDomainConfig();
     const router = useRouter();
     const orderHash = getStringFromUrlQuery(router.query.urlHash);
-    const [{ data: orderData, fetching: isOrderFetching }] = useOrderDetailByHashQuery({
+    const [{ data: orderData, fetching: isOrderFetching }, reexecuteOrderDetailQuery] = useOrderDetailByHashQuery({
         variables: { urlHash: orderHash },
     });
+    const [, updatePaymentStatusMutation] = useUpdatePaymentStatusMutation();
+    const wasPaymentStatusRefreshAttemptedRef = useRef(false);
+    const order = orderData?.order ?? undefined;
+    const isOrderDataFetching = isOrderFetching && !order;
+
+    useEffect(() => {
+        if (
+            wasPaymentStatusRefreshAttemptedRef.current ||
+            !order ||
+            !order.hasExternalPayment ||
+            order.isPaid ||
+            !order.hasPaymentInProcess
+        ) {
+            return;
+        }
+
+        wasPaymentStatusRefreshAttemptedRef.current = true;
+
+        void updatePaymentStatusMutation({
+            orderUuid: order.uuid,
+        }).then(() => {
+            reexecuteOrderDetailQuery({ requestPolicy: 'network-only' });
+        });
+    }, [order, reexecuteOrderDetailQuery, updatePaymentStatusMutation]);
 
     const [customerOrdersUrl] = getInternationalizedStaticUrls(['/customer/orders'], url);
     const breadcrumbs: TypeBreadcrumbFragment[] = [
         { __typename: 'Link', name: t('My orders'), slug: customerOrdersUrl },
     ];
-
-    const gtmStaticPageViewEvent = useGtmStaticPageViewEvent(GtmPageType.other, breadcrumbs);
-    useGtmPageViewEvent(gtmStaticPageViewEvent);
+    const isOrderMissing = !isOrderDataFetching && !order;
 
     return (
         <>
             <MetaRobots content="noindex" />
-            <PageGuard errorRedirectUrl="/" isWithAccess={!!orderData?.order || isOrderFetching}>
-                <CommonLayout
+            {isOrderMissing ? (
+                <Error404Content />
+            ) : (
+                <OrderDetailByHashPageContent
                     breadcrumbs={breadcrumbs}
-                    title={`${t('Order number')} ${orderData?.order?.number ?? ''}`}
-                >
-                    {!!orderData?.order && (
-                        <Webline width="lg">
-                            <VerticalStack gap="sm">
-                                <PageHero
-                                    icon={DocumentIcon}
-                                    title={t('Your order') + ' ' + orderData.order.number}
-                                    titleTid={TIDs.order_detail_number_heading}
-                                />
-
-                                <OrderDetailContent order={orderData.order} />
-                            </VerticalStack>
-                        </Webline>
-                    )}
-                </CommonLayout>
-            </PageGuard>
+                    isOrderDataFetching={isOrderDataFetching}
+                    order={order}
+                />
+            )}
         </>
     );
 };

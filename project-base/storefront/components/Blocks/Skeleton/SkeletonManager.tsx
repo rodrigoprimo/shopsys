@@ -19,6 +19,7 @@ import { SkeletonPageCustomerUsers } from './SkeletonPageCustomerUsers';
 import { SkeletonPageFlag } from './SkeletonPageFlag';
 import { SkeletonPageHome } from './SkeletonPageHome';
 import { SkeletonPageLogin } from './SkeletonPageLogin';
+import { SkeletonPageOrderDetailPublic } from './SkeletonPageOrderDetailPublic';
 import { SkeletonPageOrderWithdrawal } from './SkeletonPageOrderWithdrawal';
 import { SkeletonPageOrderWithdrawalSuccess } from './SkeletonPageOrderWithdrawalSuccess';
 import { SkeletonPageProductDetail } from './SkeletonPageProductDetail';
@@ -59,6 +60,7 @@ const SKELETON_COMPONENT_MAP: Record<PageType, ComponentType> = {
     [SkeletonEnum.Login]: SkeletonPageLogin,
     [SkeletonEnum.OrderConfirmation]: SkeletonPageConfirmation,
     [SkeletonEnum.OrderDetail]: SkeletonPageCustomerOrderDetail,
+    [SkeletonEnum.OrderDetailPublic]: SkeletonPageOrderDetailPublic,
     [SkeletonEnum.OrderList]: SkeletonPageCustomerOrderList,
     [SkeletonEnum.OrderWithdrawal]: SkeletonPageOrderWithdrawal,
     [SkeletonEnum.OrderWithdrawalSuccess]: SkeletonPageOrderWithdrawalSuccess,

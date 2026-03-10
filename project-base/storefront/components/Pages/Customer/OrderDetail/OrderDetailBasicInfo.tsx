@@ -108,9 +108,34 @@ export const OrderDetailBasicInfo: FC<OrderDetailBasicInfoProps> = ({ order }) =
                         </span>
                     </div>
                 )}
+
+                {order.hasExternalPayment && !order.isPaid && order.hasPaymentInProcess && (
+                    <div className="flex flex-col items-center justify-start gap-2.5 xl:flex-row xl:gap-5">
+                        <div
+                            className={twJoin(
+                                'flex size-8 items-center justify-center rounded-full sm:size-11',
+                                'bg-background-warning text-text-inverted',
+                            )}
+                        >
+                            <WalletIcon className="size-4 sm:size-6" />
+                        </div>
+
+                        <span className={twJoin('h5 text-center text-xs sm:text-sm lg:text-base', 'text-text-warning')}>
+                            {t('Payment is being processed')}
+                        </span>
+                    </div>
+                )}
             </div>
 
-            {canCreateOrder && notPaid && <PaymentsInOrderSelect orderUuid={order.uuid} />}
+            {canCreateOrder && notPaid && (
+                <PaymentsInOrderSelect
+                    goPayCheckoutCompletionBehavior="stayOnCurrentPage"
+                    orderNumber={order.number}
+                    orderUrlHash={order.urlHash}
+                    orderUuid={order.uuid}
+                    paymentTransactionsCount={order.paymentTransactionsCount}
+                />
+            )}
 
             {orderTransport && (
                 <OrderDetailRowInfo tid={TIDs.order_detail_transport} title={t('Transport')}>
