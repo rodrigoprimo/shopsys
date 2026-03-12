@@ -63,7 +63,7 @@ class TestOrderProvider
         $paymentData->name = ['cs' => 'paymentName'];
         $orderData->payment = static::createPaymentInstance($paymentData);
 
-        $orderData->currency = TestCurrencyProvider::getTestCurrency();
+        $orderData->fillCurrencyFieldsFromCurrency(TestCurrencyProvider::getTestCurrency());
 
         return $orderData;
     }

@@ -49,6 +49,7 @@ class OrderItemPriceCalculationTest extends TestCase
         $priceWithoutVat = $orderItemPriceCalculation->calculatePriceWithoutVatForInputPriceWithVat(
             $orderItemData,
             Domain::FIRST_DOMAIN_ID,
+            Currency::DEFAULT_ROUNDING_PLACES_PRICE_WITHOUT_VAT,
         );
 
         $this->assertThat($priceWithoutVat, new IsMoneyEqual(Money::create(900)));
@@ -82,10 +83,11 @@ class OrderItemPriceCalculationTest extends TestCase
 
         $order = $this->getMockBuilder(Order::class)
             ->disableOriginalConstructor()
-            ->onlyMethods(['getDomainId', 'getCurrency'])
+            ->onlyMethods(['getDomainId', 'getCurrencyRoundingType', 'getCurrencyRoundingPlacesPriceWithoutVat'])
             ->getMock();
         $order->expects($this->once())->method('getDomainId')->willReturn(Domain::FIRST_DOMAIN_ID);
-        $order->expects($this->once())->method('getCurrency')->willReturn($this->createCurrencyStub());
+        $order->expects($this->once())->method('getCurrencyRoundingType')->willReturn(Currency::DEFAULT_ROUNDING_TYPE);
+        $order->expects($this->once())->method('getCurrencyRoundingPlacesPriceWithoutVat')->willReturn(Currency::DEFAULT_ROUNDING_PLACES_PRICE_WITHOUT_VAT);
 
         $orderItem = $this->getMockBuilder(OrderItem::class)
             ->disableOriginalConstructor()
@@ -95,7 +97,7 @@ class OrderItemPriceCalculationTest extends TestCase
         $orderItem->expects($this->once())->method('getUnitPriceWithVat')->willReturn(Money::create(100));
         $orderItem->expects($this->once())->method('getQuantity')->willReturn(2);
         $orderItem->expects($this->once())->method('getVatPercent')->willReturn('1');
-        $orderItem->expects($this->exactly(2))->method('getOrder')->willReturn($order);
+        $orderItem->expects($this->once())->method('getOrder')->willReturn($order);
 
         $totalPrice = $orderItemPriceCalculation->calculateTotalPrice($orderItem);
 

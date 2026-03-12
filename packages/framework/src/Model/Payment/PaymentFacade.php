@@ -140,7 +140,7 @@ class PaymentFacade
         $payments = $this->getAllIncludingDeleted();
 
         foreach ($payments as $payment) {
-            $paymentPrice = $this->paymentPriceCalculation->calculateIndependentPrice($payment, $currency, $domainId);
+            $paymentPrice = $this->paymentPriceCalculation->calculateIndependentPrice($payment, $domainId, $currency->getRoundingType(), $currency->getRoundingPlacesPriceWithoutVat());
             $paymentPricesWithVatByPaymentId[$payment->getId()] = $paymentPrice->getPriceWithVat();
         }
 
@@ -184,8 +184,9 @@ class PaymentFacade
             $currency = $this->currencyFacade->getDomainDefaultCurrencyByDomainId($domainId);
             $prices[$domainId] = $this->paymentPriceCalculation->calculateIndependentPrice(
                 $payment,
-                $currency,
                 $domainId,
+                $currency->getRoundingType(),
+                $currency->getRoundingPlacesPriceWithoutVat(),
             );
         }
 
@@ -210,8 +211,9 @@ class PaymentFacade
 
             $prices[$domainId] = $this->paymentPriceCalculation->calculateIndependentPrice(
                 $payment,
-                $currency,
                 $domainId,
+                $currency->getRoundingType(),
+                $currency->getRoundingPlacesPriceWithoutVat(),
             );
         }
 

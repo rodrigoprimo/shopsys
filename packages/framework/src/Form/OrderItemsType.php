@@ -10,6 +10,7 @@ use Shopsys\FrameworkBundle\Form\Admin\Order\OrderPaymentFormType;
 use Shopsys\FrameworkBundle\Form\Admin\Order\OrderTransportFormType;
 use Shopsys\FrameworkBundle\Model\Order\Order;
 use Shopsys\FrameworkBundle\Model\Payment\PaymentFacade;
+use Shopsys\FrameworkBundle\Model\Pricing\Currency\CurrencyFacade;
 use Shopsys\FrameworkBundle\Model\Pricing\PricingSetting;
 use Shopsys\FrameworkBundle\Model\Transport\TransportFacade;
 use Symfony\Component\Form\AbstractType;
@@ -25,6 +26,7 @@ final class OrderItemsType extends AbstractType
         private readonly TransportFacade $transportFacade,
         private readonly PaymentFacade $paymentFacade,
         private readonly PricingSetting $pricingSetting,
+        private readonly CurrencyFacade $currencyFacade,
     ) {
     }
 
@@ -83,8 +85,9 @@ final class OrderItemsType extends AbstractType
         $view->vars['transportVatPercentsByTransportId'] = $this->transportFacade->getTransportVatPercentsByDomainIdIndexedByTransportId(
             $order->getDomainId(),
         );
+        $currency = $this->currencyFacade->getByCode($order->getCurrencyCode());
         $view->vars['paymentPricesWithVatByPaymentId'] = $this->paymentFacade->getPaymentPricesWithVatByCurrencyAndDomainIdIndexedByPaymentId(
-            $order->getCurrency(),
+            $currency,
             $order->getDomainId(),
         );
         $view->vars['paymentVatPercentsByPaymentId'] = $this->paymentFacade->getPaymentVatPercentsByDomainIdIndexedByPaymentId(

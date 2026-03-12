@@ -165,9 +165,29 @@ class OrderData
     public $domainId;
 
     /**
-     * @var \Shopsys\FrameworkBundle\Model\Pricing\Currency\Currency|null
+     * @var string|null
      */
-    public $currency;
+    public $currencyCode;
+
+    /**
+     * @var string|null
+     */
+    public $currencyRoundingType;
+
+    /**
+     * @var int|null
+     */
+    public $currencyRoundingPlacesPriceWithoutVat;
+
+    /**
+     * @var int|null
+     */
+    public $currencyMinFractionDigits;
+
+    /**
+     * @var bool|null
+     */
+    public $paymentCzkRounding;
 
     /**
      * @var \Shopsys\FrameworkBundle\Model\Administrator\Administrator|null
@@ -401,5 +421,16 @@ class OrderData
     public function getPromoCodeDiscountPrice(): PriceInterface
     {
         return $this->getTotalPriceForItemTypes([OrderItemTypeEnum::TYPE_DISCOUNT])->inverse();
+    }
+
+    /**
+     * @param \Shopsys\FrameworkBundle\Model\Pricing\Currency\Currency $currency
+     */
+    public function fillCurrencyFieldsFromCurrency($currency): void
+    {
+        $this->currencyCode = $currency->getCode();
+        $this->currencyRoundingType = $currency->getRoundingType();
+        $this->currencyRoundingPlacesPriceWithoutVat = $currency->getRoundingPlacesPriceWithoutVat();
+        $this->currencyMinFractionDigits = $currency->getMinFractionDigits();
     }
 }
