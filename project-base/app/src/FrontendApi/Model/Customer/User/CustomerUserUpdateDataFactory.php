@@ -15,6 +15,7 @@ use Shopsys\FrontendApiBundle\Model\Customer\User\CustomerUserUpdateDataFactory 
  * @method __construct(\App\Model\Customer\User\CustomerUserUpdateDataFactory $customerUserUpdateDataFactory, \App\Model\Customer\BillingAddressDataFactory $billingAddressDataFactory, \App\Model\Customer\User\CustomerUserDataFactory $customerUserDataFactory, \Shopsys\FrameworkBundle\Model\Country\CountryFacade $countryFacade)
  * @method \App\Model\Customer\User\CustomerUserUpdateData createFromCustomerUserWithArgument(\App\Model\Customer\User\CustomerUser $customerUser, \Overblog\GraphQLBundle\Definition\Argument $argument)
  * @method \App\Model\Customer\User\CustomerUserUpdateData createCompanyFromCustomerUserWithArgument(\App\Model\Customer\User\CustomerUser $customerUser, \Overblog\GraphQLBundle\Definition\Argument $argument)
+ * @method void fillTelephoneData(\App\Model\Customer\User\CustomerUserData $customerUserData, array<string,mixed> $input)
  */
 class CustomerUserUpdateDataFactory extends BaseCustomerUserUpdateDataFactory
 {
