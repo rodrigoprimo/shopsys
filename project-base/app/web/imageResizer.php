@@ -103,8 +103,8 @@ function getImageFromUrl(string $url): void
     $image = curl_exec($ch);
     $contentType = curl_getinfo($ch, CURLINFO_CONTENT_TYPE);
     $statusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    $errorNumber  = curl_errno($ch);
-    $errorMessage  = curl_error($ch);
+    $errorNumber = curl_errno($ch);
+    $errorMessage = curl_error($ch);
 
     if ($errorNumber !== 0) {
         renderError(
