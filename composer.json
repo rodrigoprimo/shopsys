@@ -175,6 +175,7 @@
         "symfony/http-client": "^7.4",
         "symfony/http-kernel": "^7.4",
         "symfony/mailer": "^7.4",
+        "symfony/mcp-bundle": "^0.6",
         "symfony/messenger": "^7.4",
         "symfony/monolog-bridge": "^7.4",
         "symfony/monolog-bundle": "^4.0",

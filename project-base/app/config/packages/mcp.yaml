@@ -1,0 +1,13 @@
+mcp:
+    app: shopsys-database
+    version: 1.0.0
+    description: 'Shopsys database MCP server'
+    client_transports:
+        http: true
+        stdio: false
+    http:
+        path: /mcp/database
+        session:
+            store: file
+            directory: '%kernel.cache_dir%/mcp-http-sessions'
+            ttl: 3600

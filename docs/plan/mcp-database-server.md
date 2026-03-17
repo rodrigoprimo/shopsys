@@ -144,7 +144,7 @@ Use only these values in the checkpoint table below:
 | Checkpoint | Status | Commit done | Notes |
 | --- | --- | --- | --- |
 | Checkpoint 1: Package Skeleton And Monorepo Wiring | `committed` | `yes` | Package skeletons added, monorepo autoload updated, and container warmup passed. |
-| Checkpoint 2: Upstream MCP Bundle Integration And Route | `in progress` | `no` | Preparing upstream MCP bundle wiring, route exposure, and transport session storage config. |
+| Checkpoint 2: Upstream MCP Bundle Integration And Route | `in progress` | `no` | WIP persisted after Symfony route wiring; external HTTP check still needs running service reload in dev. |
 | Checkpoint 3: MCP Firewall And Authentication Skeleton | `not started` | `no` | |
 | Checkpoint 4: Token Persistence And Migration | `not started` | `no` | |
 | Checkpoint 5: Superadmin Token Management UI | `not started` | `no` | |
