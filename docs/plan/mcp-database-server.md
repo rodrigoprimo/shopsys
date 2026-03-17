@@ -122,10 +122,10 @@ Update this section throughout implementation so any agent can resume safely aft
 
 ### Current State
 
-- Current checkpoint: `Checkpoint 1: Package Skeleton And Monorepo Wiring`
-- Current status: `not started`
-- Last completed checkpoint: `none`
-- Last committed checkpoint: `none`
+- Current checkpoint: `Checkpoint 2: Upstream MCP Bundle Integration And Route`
+- Current status: `in progress`
+- Last completed checkpoint: `Checkpoint 1: Package Skeleton And Monorepo Wiring`
+- Last committed checkpoint: `Checkpoint 1: Package Skeleton And Monorepo Wiring`
 - Awaiting user verification: `none`
 
 ### Status Values
@@ -143,8 +143,8 @@ Use only these values in the checkpoint table below:
 
 | Checkpoint | Status | Commit done | Notes |
 | --- | --- | --- | --- |
-| Checkpoint 1: Package Skeleton And Monorepo Wiring | `not started` | `no` | |
-| Checkpoint 2: Upstream MCP Bundle Integration And Route | `not started` | `no` | |
+| Checkpoint 1: Package Skeleton And Monorepo Wiring | `committed` | `yes` | Package skeletons added, monorepo autoload updated, and container warmup passed. |
+| Checkpoint 2: Upstream MCP Bundle Integration And Route | `in progress` | `no` | Preparing upstream MCP bundle wiring, route exposure, and transport session storage config. |
 | Checkpoint 3: MCP Firewall And Authentication Skeleton | `not started` | `no` | |
 | Checkpoint 4: Token Persistence And Migration | `not started` | `no` | |
 | Checkpoint 5: Superadmin Token Management UI | `not started` | `no` | |
