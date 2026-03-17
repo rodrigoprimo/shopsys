@@ -15,6 +15,7 @@ import { InquiryFormType } from 'types/form';
 import { useErrorHandler } from 'utils/errors/useErrorHandler';
 import { blurInput } from 'utils/forms/blurInput';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
+import { splitPhoneNumber } from 'utils/phonePrefix/telephone';
 import { showSuccessMessage } from 'utils/toasts/showSuccessMessage';
 
 type InquiryPopupProps = {
@@ -47,10 +48,13 @@ export const InquiryPopup: FC<InquiryPopupProps> = ({ productUuid }) => {
 
     const inquiryHandler: SubmitHandler<InquiryFormType> = async (inquiryFormData) => {
         blurInput();
+        const inquiryTelephone = splitPhoneNumber(inquiryFormData.telephone);
 
         const createInquiryResult = await createInquiry({
             input: {
                 ...inquiryFormData,
+                telephonePrefix: inquiryTelephone.telephonePrefix || null,
+                telephoneNumber: inquiryTelephone.telephoneNumber || null,
             },
         });
 

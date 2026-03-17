@@ -1,6 +1,7 @@
 import { FormColumn } from 'components/Forms/Lib/FormColumn';
 import { FormLine } from 'components/Forms/Lib/FormLine';
 import { FormLineError } from 'components/Forms/Lib/FormLineError';
+import { PhoneNumberInputControlled } from 'components/Forms/PhonePrefixSelect/PhoneNumberInputControlled';
 import { Select } from 'components/Forms/Select/Select';
 import { TextInputControlled } from 'components/Forms/TextInput/TextInputControlled';
 import { useContactInformationFormMeta } from 'components/Pages/Order/ContactInformation/contactInformationFormMeta';
@@ -11,6 +12,8 @@ import { SelectOptionType } from 'types/selectOptions';
 import { useCurrentCart } from 'utils/cart/useCurrentCart';
 import { useCountriesAsSelectOptions } from 'utils/countries/useCountriesAsSelectOptions';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
+import { useDefaultPhonePrefix } from 'utils/phonePrefix/useDefaultPhonePrefix';
+import { usePhonePrefixes } from 'utils/phonePrefix/usePhonePrefixes';
 
 export const ContactInformationDeliveryAddressForm = () => {
     const updateContactInformation = usePersistStore((store) => store.updateContactInformation);
@@ -18,11 +21,44 @@ export const ContactInformationDeliveryAddressForm = () => {
     const formProviderMethods = useFormContext<ContactInformation>();
     const formMeta = useContactInformationFormMeta();
     const countriesAsSelectOptions = useCountriesAsSelectOptions();
+    const { phonePrefixes, defaultPhonePrefix } = usePhonePrefixes();
     const { pickupPlace } = useCurrentCart();
+    useDefaultPhonePrefix(
+        formMeta.fields.deliveryTelephonePrefix.name,
+        formProviderMethods,
+        phonePrefixes,
+        defaultPhonePrefix,
+        formMeta.fields.deliveryTelephonePrefixCountryCode.name,
+    );
 
     return (
         <div className="flex flex-col gap-5">
             <FormColumn>
+                <PhoneNumberInputControlled
+                    availablePrefixes={phonePrefixes}
+                    control={formProviderMethods.control}
+                    formName={formMeta.formName}
+                    isTelephoneRequired={false}
+                    prefixAriaLabel={t('Select delivery phone prefix', { ns: 'accessibility' })}
+                    prefixCountryCodeName={formMeta.fields.deliveryTelephonePrefixCountryCode.name}
+                    prefixLabel={formMeta.fields.deliveryTelephonePrefix.label}
+                    prefixName={formMeta.fields.deliveryTelephonePrefix.name}
+                    prefixTid={formMeta.formName + '-' + formMeta.fields.deliveryTelephonePrefix.name}
+                    telephoneLabel={formMeta.fields.deliveryTelephone.label}
+                    telephoneName={formMeta.fields.deliveryTelephone.name}
+                    telephoneOnChange={(event) =>
+                        updateContactInformation({
+                            deliveryTelephone: event.currentTarget.value,
+                        })
+                    }
+                    onPrefixChange={(dialCode, countryCode) =>
+                        updateContactInformation({
+                            deliveryTelephonePrefix: dialCode,
+                            deliveryTelephonePrefixCountryCode: countryCode,
+                        })
+                    }
+                />
+
                 <TextInputControlled
                     control={formProviderMethods.control}
                     formName={formMeta.formName}

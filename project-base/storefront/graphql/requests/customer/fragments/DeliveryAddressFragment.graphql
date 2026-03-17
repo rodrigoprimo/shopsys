@@ -5,6 +5,9 @@ fragment DeliveryAddressFragment on DeliveryAddress {
     street
     city
     postcode
+    telephonePrefix
+    telephonePrefixCountryCode
+    telephoneNumber
     telephone
     country {
         ...CountryFragment

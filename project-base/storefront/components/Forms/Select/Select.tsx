@@ -29,6 +29,7 @@ type SelectProps<T = string> = {
         searchValue: string;
         setSearchValue: (searchValue: string) => void;
         searchInputClassName?: string;
+        filterOptions?: boolean;
     };
     onResetSelect?: () => void;
     externalSetIsSelectOpen?: (isOpen: boolean) => void;
@@ -81,7 +82,9 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
     };
 
     const filteredOptions = comboBoxConfig
-        ? options.filter((option) => option.label.toLowerCase().includes(comboBoxConfig.searchValue.toLowerCase()))
+        ? comboBoxConfig.filterOptions === false
+            ? options
+            : options.filter((option) => option.label.toLowerCase().includes(comboBoxConfig.searchValue.toLowerCase()))
         : options;
 
     return (
@@ -103,7 +106,7 @@ export const Select = <T extends string | number | undefined | Record<any, any> 
                                 id={tid}
                                 placeholder={placeholder}
                                 value={comboBoxConfig.searchValue}
-                                className={twJoin(
+                                className={twMergeCustom(
                                     'h-full w-full bg-transparent px-3 text-base! outline-hidden',
                                     'placeholder:text-input-placeholder-default placeholder:hover:text-input-placeholder-hovered placeholder:focus:text-input-placeholder-active placeholder:disabled:text-input-placeholder-disabled',
                                     comboBoxConfig.searchInputClassName,

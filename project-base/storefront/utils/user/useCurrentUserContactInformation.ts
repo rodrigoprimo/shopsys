@@ -5,6 +5,7 @@ import { usePersistStore } from 'store/usePersistStore';
 import { CustomerTypeEnum } from 'types/customer';
 import { SelectOptionType } from 'types/selectOptions';
 import { useCountriesAsSelectOptions } from 'utils/countries/useCountriesAsSelectOptions';
+import { splitPhoneNumber } from 'utils/phonePrefix/telephone';
 
 export const useCurrentUserContactInformation = (): ContactInformation => {
     const currentCustomerUserData = useCurrentCustomerUserQueryData();
@@ -107,6 +108,12 @@ const mapCurrentCustomerContactInformationApiData = (
         return null;
     }
 
+    const customerUserTelephone = splitPhoneNumber(
+        apiCurrentCustomerUserData.telephone,
+        apiCurrentCustomerUserData.telephonePrefix,
+        apiCurrentCustomerUserData.telephoneNumber,
+    );
+
     return {
         ...apiCurrentCustomerUserData,
         email: apiCurrentCustomerUserData.email,
@@ -130,7 +137,9 @@ const mapCurrentCustomerContactInformationApiData = (
             apiCurrentCustomerUserData.companyTaxNumber
                 ? apiCurrentCustomerUserData.companyTaxNumber
                 : '',
-        telephone: apiCurrentCustomerUserData.telephone ?? '',
+        telephonePrefix: customerUserTelephone.telephonePrefix,
+        telephonePrefixCountryCode: apiCurrentCustomerUserData.telephonePrefixCountryCode ?? '',
+        telephone: customerUserTelephone.telephoneNumber,
         country: {
             value: apiCurrentCustomerUserData.country?.code ?? '',
             label: apiCurrentCustomerUserData.country?.name ?? '',

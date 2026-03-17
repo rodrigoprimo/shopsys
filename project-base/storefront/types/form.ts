@@ -33,6 +33,8 @@ export type PersonalDataExportFormType = {
 export type CustomerChangeProfileFormType = {
     companyCustomer: boolean;
     email: string;
+    telephonePrefix: string;
+    telephonePrefixCountryCode: string;
     telephone: string;
     firstName: string;
     lastName: string;
@@ -72,6 +74,8 @@ export type RegistrationFormType = {
     password: string;
     passwordConfirm: string;
     customer: CustomerTypeEnum;
+    telephonePrefix: string;
+    telephonePrefixCountryCode: string;
     telephone: string;
     firstName: string;
     lastName: string;
@@ -105,7 +109,7 @@ export type LoginFormType = {
     password: string;
 };
 
-export type DeliveryAddressFormType = Omit<DeliveryAddressType, 'uuid' | 'country'> & {
+export type DeliveryAddressFormType = Omit<DeliveryAddressType, 'uuid' | 'country' | 'telephoneNumber'> & {
     country: SelectOptionType;
 };
 

@@ -9,6 +9,7 @@ import { usePersistStore } from 'store/usePersistStore';
 import { useSessionStore } from 'store/useSessionStore';
 import { setTokensToCookies } from 'utils/auth/setTokensToCookies';
 import { blurInput } from 'utils/forms/blurInput';
+import { combinePhoneNumber } from 'utils/phonePrefix/telephone';
 
 export const useRegistration = () => {
     const [, registerMutation] = useRegistrationMutation();
@@ -24,6 +25,9 @@ export const useRegistration = () => {
 
     const register = async (registrationInput: Omit<TypeRegistrationDataInput, 'productListsUuids'>) => {
         blurInput();
+
+        const telephone = combinePhoneNumber(registrationInput.telephonePrefix, registrationInput.telephone);
+
         const registerResult = await registerMutation({
             input: {
                 cartUuid: registrationInput.cartUuid,
@@ -40,7 +44,10 @@ export const useRegistration = () => {
                 password: registrationInput.password,
                 postcode: registrationInput.postcode,
                 street: registrationInput.street,
-                telephone: registrationInput.telephone,
+                telephone,
+                telephonePrefix: registrationInput.telephonePrefix,
+                telephonePrefixCountryCode: registrationInput.telephonePrefixCountryCode || null,
+                telephoneNumber: registrationInput.telephone,
                 productListsUuids: Object.values(productListUuids),
                 billingAddressUuid: null,
             },

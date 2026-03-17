@@ -39,6 +39,7 @@ import useTranslation from 'utils/i18n/useTranslationWrapper';
 import { getIsPaymentWithPaymentGate } from 'utils/mappers/payment';
 import { isPacketeryTransport } from 'utils/packetery';
 import { StoreOrPacketeryPoint } from 'utils/packetery/types';
+import { combinePhoneNumber } from 'utils/phonePrefix/telephone';
 import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
 import { dispatchBroadcastChannel } from 'utils/useBroadcastChannel';
 import { useCurrentUserContactInformation } from 'utils/user/useCurrentUserContactInformation';
@@ -96,6 +97,7 @@ const getCreateOrderMutationVariables = (
 ) => {
     const country = formValues.country.value;
     let deliveryCountry = formValues.isDeliveryAddressDifferentFromBilling ? formValues.deliveryCountry.value : null;
+    const telephone = combinePhoneNumber(formValues.telephonePrefix, formValues.telephone);
 
     const formValuesWithoutDeliveryInfo = getFormValuesWithoutDeliveryInfo(formValues);
     let deliveryInfo = getEmptyDeliveryInfo();
@@ -122,6 +124,10 @@ const getCreateOrderMutationVariables = (
 
     return {
         ...formValuesWithoutDeliveryInfo,
+        telephone,
+        telephonePrefix: formValues.telephonePrefix,
+        telephonePrefixCountryCode: formValues.telephonePrefixCountryCode || null,
+        telephoneNumber: formValues.telephone,
         ...deliveryInfo,
         cartUuid,
         onCompanyBehalf: formValues.customer === 'companyCustomer',

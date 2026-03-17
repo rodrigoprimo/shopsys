@@ -37,6 +37,8 @@ export const RegistrationContent: FC = () => {
             password: registrationFormData.password,
             cartUuid,
             country: registrationFormData.country.value,
+            telephoneNumber: registrationFormData.telephone,
+            telephonePrefixCountryCode: registrationFormData.telephonePrefixCountryCode || null,
             companyCustomer: registrationFormData.customer === 'companyCustomer',
             billingAddressUuid: null,
         });

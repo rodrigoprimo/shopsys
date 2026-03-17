@@ -4,6 +4,9 @@ fragment BaseCustomerUserFragment on BaseCustomerUser {
     firstName
     lastName
     email
+    telephonePrefix
+    telephonePrefixCountryCode
+    telephoneNumber
     telephone
     billingAddressUuid
     street

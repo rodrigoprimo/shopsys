@@ -17,6 +17,7 @@ import { CurrentCustomerType } from 'types/customer';
 import { CustomerChangeProfileFormType } from 'types/form';
 import { useErrorHandler } from 'utils/errors/useErrorHandler';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
+import { combinePhoneNumber } from 'utils/phonePrefix/telephone';
 import { showSuccessMessage } from 'utils/toasts/showSuccessMessage';
 
 type EditProfileContentProps = {
@@ -31,6 +32,9 @@ export const EditProfileContent: FC<EditProfileContentProps> = ({ currentCustome
 
     const [formProviderMethods] = useCustomerChangeProfileForm({
         ...currentCustomerUser,
+        telephonePrefix: currentCustomerUser.telephonePrefix,
+        telephonePrefixCountryCode: currentCustomerUser.telephonePrefixCountryCode,
+        telephone: currentCustomerUser.telephoneNumber,
         country: {
             label: currentCustomerUser.country.name,
             value: currentCustomerUser.country.code,
@@ -57,7 +61,13 @@ export const EditProfileContent: FC<EditProfileContentProps> = ({ currentCustome
             input: {
                 firstName: customerChangeProfileFormData.firstName,
                 lastName: customerChangeProfileFormData.lastName,
-                telephone: customerChangeProfileFormData.telephone,
+                telephone: combinePhoneNumber(
+                    customerChangeProfileFormData.telephonePrefix,
+                    customerChangeProfileFormData.telephone,
+                ),
+                telephonePrefix: customerChangeProfileFormData.telephonePrefix,
+                telephonePrefixCountryCode: customerChangeProfileFormData.telephonePrefixCountryCode || null,
+                telephoneNumber: customerChangeProfileFormData.telephone,
                 newsletterSubscription: customerChangeProfileFormData.newsletterSubscription,
             },
         });

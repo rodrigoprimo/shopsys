@@ -2,6 +2,7 @@ import { TypeCreateOrderMutationVariables } from 'graphql/requests/orders/mutati
 import { ContactInformation } from 'store/slices/createContactInformationSlice';
 import { CurrentCustomerType } from 'types/customer';
 import { StoreOrPacketeryPoint } from 'utils/packetery/types';
+import { combinePhoneNumber } from 'utils/phonePrefix/telephone';
 
 type DeliveryInfo = Pick<
     TypeCreateOrderMutationVariables,
@@ -13,6 +14,9 @@ type DeliveryInfo = Pick<
     | 'deliveryPostcode'
     | 'deliveryStreet'
     | 'deliveryTelephone'
+    | 'deliveryTelephonePrefix'
+    | 'deliveryTelephonePrefixCountryCode'
+    | 'deliveryTelephoneNumber'
     | 'isDeliveryAddressDifferentFromBilling'
 >;
 
@@ -20,6 +24,9 @@ export const getEmptyDeliveryInfo = (): DeliveryInfo => ({
     deliveryFirstName: null,
     deliveryLastName: null,
     deliveryCompanyName: null,
+    deliveryTelephonePrefix: null,
+    deliveryTelephonePrefixCountryCode: null,
+    deliveryTelephoneNumber: null,
     deliveryTelephone: null,
     deliveryStreet: null,
     deliveryCity: null,
@@ -32,7 +39,10 @@ export const getDeliveryInfoFromFormValues = (formValues: ContactInformation): D
     deliveryFirstName: formValues.deliveryFirstName,
     deliveryLastName: formValues.deliveryLastName,
     deliveryCompanyName: formValues.deliveryCompanyName,
-    deliveryTelephone: formValues.deliveryTelephone,
+    deliveryTelephonePrefix: formValues.deliveryTelephonePrefix,
+    deliveryTelephonePrefixCountryCode: formValues.deliveryTelephonePrefixCountryCode || null,
+    deliveryTelephoneNumber: formValues.deliveryTelephone,
+    deliveryTelephone: combinePhoneNumber(formValues.deliveryTelephonePrefix, formValues.deliveryTelephone),
     deliveryStreet: formValues.deliveryStreet,
     deliveryCity: formValues.deliveryCity,
     deliveryPostcode: formValues.deliveryPostcode,
@@ -57,6 +67,15 @@ export const getDeliveryInfoFromSelectedPickupPlace = (
         ? formValues.deliveryLastName
         : formValues.lastName,
     deliveryTelephone: formValues.isDeliveryAddressDifferentFromBilling
+        ? combinePhoneNumber(formValues.deliveryTelephonePrefix, formValues.deliveryTelephone)
+        : combinePhoneNumber(formValues.telephonePrefix, formValues.telephone),
+    deliveryTelephonePrefix: formValues.isDeliveryAddressDifferentFromBilling
+        ? formValues.deliveryTelephonePrefix
+        : formValues.telephonePrefix,
+    deliveryTelephonePrefixCountryCode: formValues.isDeliveryAddressDifferentFromBilling
+        ? formValues.deliveryTelephonePrefixCountryCode || null
+        : formValues.telephonePrefixCountryCode || null,
+    deliveryTelephoneNumber: formValues.isDeliveryAddressDifferentFromBilling
         ? formValues.deliveryTelephone
         : formValues.telephone,
     deliveryStreet: selectedPickupPlace.street,
@@ -73,6 +92,9 @@ export const getDeliveryInfoFromSavedAndSelectedDeliveryAddress = (
     deliveryFirstName: null,
     deliveryLastName: null,
     deliveryCompanyName: null,
+    deliveryTelephonePrefix: null,
+    deliveryTelephonePrefixCountryCode: null,
+    deliveryTelephoneNumber: null,
     deliveryTelephone: null,
     deliveryStreet: null,
     deliveryCity: null,
@@ -98,5 +120,7 @@ export const getFormValuesWithoutDeliveryInfo = (
     note: formValues.note,
     postcode: formValues.postcode,
     street: formValues.street,
+    telephonePrefix: formValues.telephonePrefix,
+    telephonePrefixCountryCode: formValues.telephonePrefixCountryCode,
     telephone: formValues.telephone,
 });

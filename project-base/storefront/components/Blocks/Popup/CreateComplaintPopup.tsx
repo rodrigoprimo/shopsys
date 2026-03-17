@@ -27,6 +27,7 @@ import { useCountriesAsSelectOptions } from 'utils/countries/useCountriesAsSelec
 import { useErrorHandler } from 'utils/errors/useErrorHandler';
 import { blurInput } from 'utils/forms/blurInput';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
+import { splitPhoneNumber } from 'utils/phonePrefix/telephone';
 import { getInternationalizedStaticUrls } from 'utils/staticUrls/getInternationalizedStaticUrls';
 import { showSuccessMessage } from 'utils/toasts/showSuccessMessage';
 
@@ -107,6 +108,12 @@ export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid 
         const selectedDeliveryAddress =
             user?.deliveryAddresses &&
             user.deliveryAddresses.find((address) => address.uuid === complaintFormData.deliveryAddressUuid);
+        const selectedDeliveryAddressTelephone = splitPhoneNumber(
+            selectedDeliveryAddress?.telephone,
+            selectedDeliveryAddress?.telephonePrefix,
+            selectedDeliveryAddress?.telephoneNumber,
+        );
+        const complaintDeliveryAddressTelephone = splitPhoneNumber(complaintFormData.telephone);
 
         const deliveryAddress =
             selectedDeliveryAddress && !isNewDeliveryAddressSelected
@@ -118,6 +125,8 @@ export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid 
                       street: selectedDeliveryAddress.street,
                       city: selectedDeliveryAddress.city,
                       postcode: selectedDeliveryAddress.postcode,
+                      telephonePrefix: selectedDeliveryAddressTelephone.telephonePrefix,
+                      telephoneNumber: selectedDeliveryAddressTelephone.telephoneNumber,
                       telephone: selectedDeliveryAddress.telephone,
                       country: selectedDeliveryAddress.country.code,
                   }
@@ -129,6 +138,8 @@ export const CreateComplaintPopup: FC<CreateComplaintPopupProps> = ({ orderUuid 
                       street: complaintFormData.street,
                       city: complaintFormData.city,
                       postcode: complaintFormData.postcode,
+                      telephonePrefix: complaintDeliveryAddressTelephone.telephonePrefix || null,
+                      telephoneNumber: complaintDeliveryAddressTelephone.telephoneNumber || null,
                       telephone: complaintFormData.telephone,
                       country: complaintFormData.country.value,
                   };

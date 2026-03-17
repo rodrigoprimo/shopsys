@@ -22,6 +22,7 @@ import { twJoin } from 'tailwind-merge';
 import { CustomerUserManageProfileFormType } from 'types/form';
 import { useErrorHandler } from 'utils/errors/useErrorHandler';
 import useTranslation from 'utils/i18n/useTranslationWrapper';
+import { splitPhoneNumber } from 'utils/phonePrefix/telephone';
 import { showSuccessMessage } from 'utils/toasts/showSuccessMessage';
 import { useCustomerUserGroupsAsRadiobuttonOptions } from 'utils/user/useCustomerUserGroupsAsSelectOptions';
 
@@ -63,6 +64,8 @@ export const ManageCustomerUserPopup: FC<ManageCustomerUserPopupProps> = ({ cust
     };
 
     const onChangeProfileHandler = async (customerUserManageProfileFormData: CustomerUserManageProfileFormType) => {
+        const customerUserTelephone = splitPhoneNumber(customerUserManageProfileFormData.telephone);
+
         if (mode === 'edit') {
             const editUserResult = await customerEditUser({
                 input: {
@@ -70,6 +73,8 @@ export const ManageCustomerUserPopup: FC<ManageCustomerUserPopupProps> = ({ cust
                     firstName: customerUserManageProfileFormData.firstName,
                     lastName: customerUserManageProfileFormData.lastName,
                     telephone: customerUserManageProfileFormData.telephone,
+                    telephonePrefix: customerUserTelephone.telephonePrefix || null,
+                    telephoneNumber: customerUserTelephone.telephoneNumber || null,
                     roleGroupUuid: customerUserManageProfileFormData.roleGroup,
                     newsletterSubscription: false,
                 },
@@ -93,6 +98,8 @@ export const ManageCustomerUserPopup: FC<ManageCustomerUserPopupProps> = ({ cust
                 firstName: customerUserManageProfileFormData.firstName,
                 lastName: customerUserManageProfileFormData.lastName,
                 telephone: customerUserManageProfileFormData.telephone,
+                telephonePrefix: customerUserTelephone.telephonePrefix || null,
+                telephoneNumber: customerUserTelephone.telephoneNumber || null,
                 roleGroupUuid: customerUserManageProfileFormData.roleGroup,
                 newsletterSubscription: false,
             },

@@ -2,7 +2,9 @@ mutation CreateOrderMutation(
     $firstName: String!
     $lastName: String!
     $email: String!
-    $telephone: String!
+    $telephonePrefix: String!
+    $telephonePrefixCountryCode: String
+    $telephoneNumber: String!
     $onCompanyBehalf: Boolean!
     $companyName: String
     $companyNumber: String
@@ -15,7 +17,9 @@ mutation CreateOrderMutation(
     $deliveryFirstName: String
     $deliveryLastName: String
     $deliveryCompanyName: String
-    $deliveryTelephone: String
+    $deliveryTelephonePrefix: String
+    $deliveryTelephonePrefixCountryCode: String
+    $deliveryTelephoneNumber: String
     $deliveryStreet: String
     $deliveryCity: String
     $deliveryPostcode: String
@@ -31,7 +35,9 @@ mutation CreateOrderMutation(
             firstName: $firstName
             lastName: $lastName
             email: $email
-            telephone: $telephone
+            telephonePrefix: $telephonePrefix
+            telephonePrefixCountryCode: $telephonePrefixCountryCode
+            telephoneNumber: $telephoneNumber
             onCompanyBehalf: $onCompanyBehalf
             companyName: $companyName
             companyNumber: $companyNumber
@@ -44,7 +50,9 @@ mutation CreateOrderMutation(
             deliveryFirstName: $deliveryFirstName
             deliveryLastName: $deliveryLastName
             deliveryCompanyName: $deliveryCompanyName
-            deliveryTelephone: $deliveryTelephone
+            deliveryTelephonePrefix: $deliveryTelephonePrefix
+            deliveryTelephonePrefixCountryCode: $deliveryTelephonePrefixCountryCode
+            deliveryTelephoneNumber: $deliveryTelephoneNumber
             deliveryStreet: $deliveryStreet
             deliveryCity: $deliveryCity
             deliveryPostcode: $deliveryPostcode

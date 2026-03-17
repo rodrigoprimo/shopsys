@@ -1,0 +1,8 @@
+query PhonePrefixesQuery {
+    phonePrefixes {
+        code
+        dialCode
+        countryName
+        flagEmoji
+    }
+}
