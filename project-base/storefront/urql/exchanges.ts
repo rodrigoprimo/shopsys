@@ -9,6 +9,7 @@ import { ClientOptions, fetchExchange, SSRExchange } from 'urql';
 import { getAuthExchangeOptions } from 'urql/authExchange';
 import { cache } from 'urql/cache/cacheExchange';
 import { DomainConfigType } from 'utils/domain/domainConfig';
+import { isClient } from 'utils/isClient';
 
 export const getUrqlExchanges = (
     ssrExchange: SSRExchange,
@@ -18,7 +19,7 @@ export const getUrqlExchanges = (
 ): ClientOptions['exchanges'] => [
     devtoolsExchange,
     dedupExchange,
-    cache,
+    ...(isClient ? [cache] : []),
     getErrorExchange(t, domainConfig, context),
     ssrExchange,
     authExchange(getAuthExchangeOptions(domainConfig, context)),
