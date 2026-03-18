@@ -122,9 +122,7 @@ export const SelectList = <T extends string | number | undefined | Record<any, a
                 {option.label}
 
                 {option.count !== undefined && (
-                    <span className="font-secondary text-input-placeholder-default font-normal whitespace-nowrap">
-                        ({option.count})
-                    </span>
+                    <span className="text-input-placeholder-default whitespace-nowrap">({option.count})</span>
                 )}
             </div>
 
