@@ -1,7 +1,7 @@
 import { DeferredLoaders } from './DeferredLoaders';
 import { DeferredSecondaryLoaders } from './DeferredSecondaryLoaders';
 import { DeferredTertiaryLoaders } from './DeferredTertiaryLoaders';
-import { Fonts, ralewayFont } from './Fonts';
+import { Fonts, interFont, ralewayFont } from './Fonts';
 import { PageHeadScripts } from './PageHeadScripts';
 import { Portal } from 'components/Basic/Portal/Portal';
 import { DeferredSymfonyDebugToolbar } from 'components/Basic/SymfonyDebugToolbar/DeferredSymfonyDebugToolbar';
@@ -36,34 +36,42 @@ type AppPageContentProps = {
 export const AppPageContent: FC<AppPageContentProps> = ({ Component, pageProps }) => {
     useCookiesStoreSync();
 
-    if (pageProps.isForbidden) {
+    const renderContent = () => {
+        if (pageProps.isForbidden) {
+            return (
+                <>
+                    <DeferredLoaders />
+                    <DeferredSecondaryLoaders />
+                    <DeferredTertiaryLoaders />
+                    <Error403Content />
+                </>
+            );
+        }
+
+        if (pageProps.isMaintenance) {
+            return <Error503Content />;
+        }
+
         return (
             <>
+                <PageHeadScripts />
                 <DeferredLoaders />
                 <DeferredSecondaryLoaders />
                 <DeferredTertiaryLoaders />
-                <Error403Content />
+                <ToastContainer autoClose={6000} position="top-center" theme="colored" transition={Slide} />
+                <Component {...pageProps} />
+                <DeferredSymfonyDebugToolbar />
+                <DeferredUserConsent url={pageProps.domainConfig.url} />
+                <Portal />
+                <DeferredGtmHeadScript gtmId={pageProps.domainConfig.gtmId} />
             </>
         );
-    }
-
-    if (pageProps.isMaintenance) {
-        return <Error503Content />;
-    }
+    };
 
     return (
-        <div className={twJoin('h-full min-h-screen', ralewayFont.variable)}>
-            <PageHeadScripts />
+        <div className={twJoin('h-full min-h-screen', interFont.variable, ralewayFont.variable)}>
             <Fonts />
-            <DeferredLoaders />
-            <DeferredSecondaryLoaders />
-            <DeferredTertiaryLoaders />
-            <ToastContainer autoClose={6000} position="top-center" theme="colored" transition={Slide} />
-            <Component {...pageProps} />
-            <DeferredSymfonyDebugToolbar />
-            <DeferredUserConsent url={pageProps.domainConfig.url} />
-            <Portal />
-            <DeferredGtmHeadScript gtmId={pageProps.domainConfig.gtmId} />
+            {renderContent()}
         </div>
     );
 };
