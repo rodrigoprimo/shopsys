@@ -13,7 +13,6 @@ use Shopsys\FrameworkBundle\Model\Order\Item\OrderItemData;
 use Shopsys\FrameworkBundle\Model\Order\Item\OrderItemPriceCalculation;
 use Shopsys\FrameworkBundle\Model\Order\Order;
 use Shopsys\FrameworkBundle\Model\Pricing\Currency\Currency;
-use Shopsys\FrameworkBundle\Model\Pricing\Currency\CurrencyFacade;
 use Shopsys\FrameworkBundle\Model\Pricing\PriceCalculation;
 use Shopsys\FrameworkBundle\Model\Pricing\PricingSetting;
 use Shopsys\FrameworkBundle\Model\Pricing\Rounding;
@@ -44,7 +43,6 @@ class OrderItemPriceCalculationTest extends TestCase
             new VatDataFactory(),
             $pricingSettingStub,
             new Rounding(),
-            $this->createCurrencyFacadeStub(),
         );
         $priceWithoutVat = $orderItemPriceCalculation->calculatePriceWithoutVatForInputPriceWithVat(
             $orderItemData,
@@ -78,7 +76,6 @@ class OrderItemPriceCalculationTest extends TestCase
             new VatDataFactory(),
             $pricingSettingMock,
             new Rounding(),
-            $this->createCurrencyFacadeStub(),
         );
 
         $order = $this->getMockBuilder(Order::class)
@@ -104,26 +101,5 @@ class OrderItemPriceCalculationTest extends TestCase
         $this->assertThat($totalPrice->getPriceWithVat(), new IsMoneyEqual(Money::create(200)));
         $this->assertThat($totalPrice->getPriceWithoutVat(), new IsMoneyEqual(Money::create(190)));
         $this->assertThat($totalPrice->getVatAmount(), new IsMoneyEqual(Money::create(10)));
-    }
-
-    private function createCurrencyStub(): Currency
-    {
-        $currency = $this->createStub(Currency::class);
-        $currency->method('getCode')->willReturn('CZK');
-        $currency->method('getRoundingType')->willReturn(Currency::DEFAULT_ROUNDING_TYPE);
-        $currency->method('getRoundingPlacesPriceWithoutVat')->willReturn(Currency::DEFAULT_ROUNDING_PLACES_PRICE_WITHOUT_VAT);
-
-        return $currency;
-    }
-
-    private function createCurrencyFacadeStub(): CurrencyFacade
-    {
-        $currencyFacadeStub = $this->createStub(CurrencyFacade::class);
-
-        $currencyFacadeStub->method('getDomainDefaultCurrencyByDomainId')->willReturn(
-            $this->createCurrencyStub(),
-        );
-
-        return $currencyFacadeStub;
     }
 }
