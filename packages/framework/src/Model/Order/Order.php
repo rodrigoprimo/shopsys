@@ -602,7 +602,7 @@ class Order
     {
         $orderPaymentData = $orderData->orderPayment;
         $this->payment = $orderPaymentData->payment;
-        $this->paymentCzkRounding = $orderData->paymentCzkRounding;
+        $this->paymentCzkRounding = $orderPaymentData->payment->isCzkRounding();
         $this->getPaymentItem()->edit($orderPaymentData);
     }
 
