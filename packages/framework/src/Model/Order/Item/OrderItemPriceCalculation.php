@@ -6,7 +6,6 @@ namespace Shopsys\FrameworkBundle\Model\Order\Item;
 
 use Shopsys\FrameworkBundle\Component\Money\Money;
 use Shopsys\FrameworkBundle\Model\Order\Item\Exception\OrderItemHasNoIdException;
-use Shopsys\FrameworkBundle\Model\Pricing\Currency\CurrencyFacade;
 use Shopsys\FrameworkBundle\Model\Pricing\Exception\InvalidInputPriceTypeException;
 use Shopsys\FrameworkBundle\Model\Pricing\Price;
 use Shopsys\FrameworkBundle\Model\Pricing\PriceCalculation;
@@ -24,7 +23,6 @@ class OrderItemPriceCalculation
         protected readonly VatDataFactory $vatDataFactory,
         protected readonly PricingSetting $pricingSetting,
         protected readonly Rounding $rounding,
-        protected readonly CurrencyFacade $currencyFacade,
     ) {
     }
 
