@@ -25,16 +25,11 @@ class Version20260310120000 extends AbstractMigration
                 currency_code = c.code,
                 currency_rounding_type = c.rounding_type,
                 currency_rounding_places_price_without_vat = c.rounding_places_price_without_vat,
-                currency_min_fraction_digits = c.min_fraction_digits
-            FROM currencies c
+                currency_min_fraction_digits = c.min_fraction_digits,
+                payment_czk_rounding = p.czk_rounding
+            FROM currencies c, payments p
             WHERE c.id = o.currency_id
-        ');
-
-        $this->sql('
-            UPDATE orders o
-            SET payment_czk_rounding = p.czk_rounding
-            FROM payments p
-            WHERE p.id = o.payment_id
+                AND p.id = o.payment_id
         ');
 
         $this->sql('ALTER TABLE orders ALTER COLUMN currency_code DROP DEFAULT');
